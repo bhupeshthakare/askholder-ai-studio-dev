@@ -1,0 +1,46 @@
+{
+  "package": "ASKHolder_Final_GitHub_Upload",
+  "source_screen_export": "stitch_askholder_investor_engagement_platform (1).zip",
+  "source_brand_kit": "ASKHolder_Brand_Kit.zip",
+  "counts": {
+    "screen_html_files": 19,
+    "brand_kit_files": 31,
+    "brand_visual_assets": 27,
+    "brand_documentation_files": 4,
+    "root_support_files": 6,
+    "total_files": 56
+  },
+  "brand_extension_counts": {
+    ".ico": 1,
+    ".jpg": 2,
+    ".json": 1,
+    ".md": 1,
+    ".pdf": 1,
+    ".png": 16,
+    ".svg": 7,
+    ".txt": 1,
+    ".webp": 1
+  },
+  "screens": [
+    "screens/admin-blog-management/AdminBlogManagement.html",
+    "screens/admin-dashboard/AdminDashboard.html",
+    "screens/admin-governance/AdminGovernance.html",
+    "screens/auth-portal/AuthPortal.html",
+    "screens/blog-article/BlogArticleDetail.html",
+    "screens/blog-category/BlogCategoryListing.html",
+    "screens/blog-search/BlogSearchResults.html",
+    "screens/company-page-builder/CompanyPageBuilder.html",
+    "screens/company-profile/CompanyProfile.html",
+    "screens/company-question-management/CompanyQuestionManagement.html",
+    "screens/company-rep-dashboard/CompanyRepDashboard.html",
+    "screens/company-team-settings/CompanyTeamSettings.html",
+    "screens/discover-companies/DiscoverCompanies.html",
+    "screens/insights-homepage/InsightsHomepage.html",
+    "screens/investor-dashboard/InvestorDashboard.html",
+    "screens/investor-profile/InvestorProfile.html",
+    "screens/public-homepage/PublicHomepage.html",
+    "screens/question-detail/QuestionDetail.html",
+    "screens/questions-feed/QuestionsFeed.html"
+  ],
+  "important_note": "No standalone page screenshots or content photos were supplied in the Stitch export. HTML image artwork is inline SVG data."
+}

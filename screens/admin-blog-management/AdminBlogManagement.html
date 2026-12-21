@@ -1,0 +1,892 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Blog &amp; Content Management — ASKHolder</title>
+  <link rel="icon" type="image/png" href="../../images/brand/favicon-32.png">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'investor-navy': 'rgb(var(--color-investor-navy) / <alpha-value>)',
+        'signal-amber': 'rgb(var(--color-signal-amber) / <alpha-value>)',
+        'slate-grey': 'rgb(var(--color-slate-grey) / <alpha-value>)',
+        'pure-white': 'rgb(var(--color-pure-white) / <alpha-value>)',
+        'primary': 'rgb(var(--color-primary) / <alpha-value>)',
+        'on-primary': 'rgb(var(--color-on-primary) / <alpha-value>)',
+        'primary-container': 'rgb(var(--color-primary-container) / <alpha-value>)',
+        'on-primary-container': 'rgb(var(--color-on-primary-container) / <alpha-value>)',
+        'secondary': 'rgb(var(--color-secondary) / <alpha-value>)',
+        'on-secondary': 'rgb(var(--color-on-secondary) / <alpha-value>)',
+        'secondary-container': 'rgb(var(--color-secondary-container) / <alpha-value>)',
+        'on-secondary-container': 'rgb(var(--color-on-secondary-container) / <alpha-value>)',
+        'surface': 'rgb(var(--color-surface) / <alpha-value>)',
+        'surface-dim': 'rgb(var(--color-surface-dim) / <alpha-value>)',
+        'surface-container-lowest': 'rgb(var(--color-surface-container-lowest) / <alpha-value>)',
+        'surface-container-low': 'rgb(var(--color-surface-container-low) / <alpha-value>)',
+        'surface-container': 'rgb(var(--color-surface-container) / <alpha-value>)',
+        'surface-container-high': 'rgb(var(--color-surface-container-high) / <alpha-value>)',
+        'on-surface': 'rgb(var(--color-on-surface) / <alpha-value>)',
+        'on-surface-variant': 'rgb(var(--color-on-surface-variant) / <alpha-value>)',
+        'outline': 'rgb(var(--color-outline) / <alpha-value>)',
+        'outline-variant': 'rgb(var(--color-outline-variant) / <alpha-value>)',
+        'success': 'rgb(var(--color-success) / <alpha-value>)',
+        'on-success': 'rgb(var(--color-on-success) / <alpha-value>)',
+        'success-container': 'rgb(var(--color-success-container) / <alpha-value>)',
+        'on-success-container': 'rgb(var(--color-on-success-container) / <alpha-value>)',
+        'error': 'rgb(var(--color-error) / <alpha-value>)',
+        'on-error': 'rgb(var(--color-on-error) / <alpha-value>)',
+        'error-container': 'rgb(var(--color-error-container) / <alpha-value>)',
+        'on-error-container': 'rgb(var(--color-on-error-container) / <alpha-value>)',
+        'info': 'rgb(var(--color-info) / <alpha-value>)',
+        'on-info': 'rgb(var(--color-on-info) / <alpha-value>)',
+        'info-container': 'rgb(var(--color-info-container) / <alpha-value>)',
+        'on-info-container': 'rgb(var(--color-on-info-container) / <alpha-value>)',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'body': ['"Manrope"', 'sans-serif'],
+        'label': ['"Manrope"', 'sans-serif'],
+        'tagline': ['"Manrope"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.8px', fontWeight: '800' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-md': ['36px', { lineHeight: '42px', letterSpacing: '-0.6px', fontWeight: '800' }],
+        'display-md-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '800' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'tagline': ['12px', { lineHeight: '16px', letterSpacing: '2.4px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <style>/* ASKHolder Theme Tokens — Light (Approved Default) & Monochrome Dark Mode */
+:root {
+  color-scheme: light;
+  --color-investor-navy: 1 25 62;
+  --color-signal-amber: 243 165 61;
+  --color-slate-grey: 100 103 111;
+  --color-pure-white: 255 255 255;
+
+  --color-primary: 1 25 62;
+  --color-on-primary: 255 255 255;
+  --color-primary-container: 216 226 255;
+  --color-on-primary-container: 1 25 62;
+
+  --color-secondary: 243 165 61;
+  --color-on-secondary: 1 25 62;
+  --color-secondary-container: 255 243 224;
+  --color-on-secondary-container: 1 25 62;
+
+  --color-surface: 255 255 255;
+  --color-surface-dim: 238 240 250;
+  --color-surface-container-lowest: 255 255 255;
+  --color-surface-container-low: 248 249 252;
+  --color-surface-container: 238 240 250;
+  --color-surface-container-high: 224 226 235;
+
+  --color-on-surface: 1 25 62;
+  --color-on-surface-variant: 100 103 111;
+  --color-outline: 100 103 111;
+  --color-outline-variant: 224 226 235;
+
+  --color-success: 0 109 48;
+  --color-on-success: 255 255 255;
+  --color-success-container: 197 255 202;
+  --color-on-success-container: 0 33 10;
+
+  --color-error: 186 26 26;
+  --color-on-error: 255 255 255;
+  --color-error-container: 255 218 214;
+  --color-on-error-container: 65 0 2;
+
+  --color-info: 0 57 181;
+  --color-on-info: 255 255 255;
+  --color-info-container: 220 225 255;
+  --color-on-info-container: 0 21 81;
+}
+
+html.dark {
+  color-scheme: dark;
+  --color-investor-navy: 0 0 0;
+  --color-signal-amber: 243 165 61;
+  --color-slate-grey: 184 184 184;
+  --color-pure-white: 255 255 255;
+
+  --color-primary: 255 255 255;
+  --color-on-primary: 0 0 0;
+  --color-primary-container: 21 21 21;
+  --color-on-primary-container: 255 255 255;
+
+  --color-secondary: 243 165 61;
+  --color-on-secondary: 0 0 0;
+  --color-secondary-container: 38 26 8;
+  --color-on-secondary-container: 243 165 61;
+
+  --color-surface: 0 0 0;
+  --color-surface-dim: 21 21 21;
+  --color-surface-container-lowest: 0 0 0;
+  --color-surface-container-low: 21 21 21;
+  --color-surface-container: 21 21 21;
+  --color-surface-container-high: 38 38 38;
+
+  --color-on-surface: 255 255 255;
+  --color-on-surface-variant: 184 184 184;
+  --color-outline: 140 140 140;
+  --color-outline-variant: 48 48 48;
+
+  --color-success: 74 222 128;
+  --color-on-success: 0 0 0;
+  --color-success-container: 12 36 20;
+  --color-on-success-container: 134 239 172;
+
+  --color-error: 248 113 113;
+  --color-on-error: 0 0 0;
+  --color-error-container: 43 15 15;
+  --color-on-error-container: 252 165 165;
+
+  --color-info: 184 184 184;
+  --color-on-info: 0 0 0;
+  --color-info-container: 21 21 21;
+  --color-on-info-container: 255 255 255;
+}
+
+/* Logo switching for light/dark headers */
+.logo-dark {
+  display: none;
+}
+html.dark .logo-light {
+  display: none;
+}
+html.dark .logo-dark {
+  display: block;
+}
+
+/* Global Amber (#F3A53D) Focus & Selection Accents */
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: #F3A53D !important;
+  outline: 2px solid #F3A53D;
+  outline-offset: 0px;
+}
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid #F3A53D;
+  outline-offset: 2px;
+}
+input[type="checkbox"]:checked,
+input[type="radio"]:checked {
+  background-color: #F3A53D !important;
+  border-color: #F3A53D !important;
+  color: #01193E !important;
+}
+aside nav a[class*="bg-on-primary/15"] {
+  border-left: 3px solid #F3A53D;
+}
+
+/* Dark mode structural overrides for dark-navy sidebars & footers */
+html.dark aside.bg-primary,
+html.dark footer.bg-primary {
+  background-color: #000000 !important;
+  color: #FFFFFF !important;
+}
+html.dark aside.bg-primary {
+  border-right: 1px solid #303030;
+}
+html.dark footer.bg-primary {
+  border-top: 1px solid #303030;
+}
+html.dark aside.bg-primary .text-primary-container,
+html.dark footer.bg-primary .text-primary-container {
+  color: #B8B8B8 !important;
+}
+html.dark aside.bg-primary .text-primary-container:hover,
+html.dark footer.bg-primary .text-primary-container:hover {
+  color: #FFFFFF !important;
+}
+html.dark aside.bg-primary .text-on-primary,
+html.dark footer.bg-primary .text-on-primary {
+  color: #FFFFFF !important;
+}
+html.dark aside.bg-primary [class*="bg-on-primary/"] {
+  background-color: #151515 !important;
+}
+html.dark aside.bg-primary [class*="border-on-primary/"] {
+  border-color: #303030 !important;
+}
+
+/* Dark mode form controls */
+html.dark input[type="text"],
+html.dark input[type="search"],
+html.dark input[type="email"],
+html.dark input[type="password"],
+html.dark select,
+html.dark textarea {
+  background-color: #151515;
+  color: #FFFFFF;
+  border-color: #303030;
+}
+html.dark input[type="checkbox"],
+html.dark input[type="radio"] {
+  background-color: #151515;
+  border-color: #484848;
+}
+html.dark input[type="checkbox"]:checked,
+html.dark input[type="radio"]:checked {
+  background-color: #F3A53D !important;
+  border-color: #F3A53D !important;
+  color: #000000 !important;
+}
+
+/* Theme switcher active state — Amber #F3A53D */
+.theme-switch-btn[aria-pressed="true"] {
+  background-color: #F3A53D;
+  color: #01193E;
+  font-weight: 700;
+}
+html.dark .theme-switch-btn[aria-pressed="true"] {
+  background-color: #F3A53D;
+  color: #000000;
+}
+.theme-switch-btn[aria-pressed="false"] {
+  color: rgb(var(--color-on-surface-variant));
+}
+.theme-switch-btn[aria-pressed="false"]:hover {
+  color: rgb(var(--color-on-surface));
+}
+
+/* ==========================================================================
+   ASKHolder YouTube-Style Monochrome Skeleton Loading System
+   ========================================================================== */
+:root {
+  --skeleton-bg: #E6E8EF;
+  --skeleton-bg-alt: #F1F3F8;
+}
+html.dark {
+  --skeleton-bg: #252525;
+  --skeleton-bg-alt: #151515;
+}
+
+@keyframes ask-skeleton-pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}
+
+.ask-skel {
+  background-color: var(--skeleton-bg);
+  border-radius: 6px;
+  animation: ask-skeleton-pulse 1.6s ease-in-out infinite;
+  pointer-events: none;
+  user-select: none;
+}
+
+.ask-skel-surface {
+  background-color: var(--skeleton-bg-alt);
+}
+
+.ask-skel-circle {
+  border-radius: 9999px;
+}
+
+.ask-skel-pill {
+  border-radius: 9999px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ask-skel {
+    animation: none !important;
+    opacity: 0.85;
+  }
+}
+
+/* ==========================================================================
+   ASKHolder Global Smooth Scrolling & Anchor Offset
+   ========================================================================== */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 96px;
+  -webkit-overflow-scrolling: touch;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+}
+
+
+</style>
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('askholder-theme') || 'light';
+        var isDark = saved === 'dark' || (saved === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        if (isDark) document.documentElement.classList.add('dark');
+      } catch (e) {}
+    })();
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body id="top" class="bg-surface-container-low text-on-surface font-body min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Admin Sidebar -->
+  <aside class="hidden lg:flex w-64 min-h-[1024px] bg-primary text-on-primary flex-col justify-between p-gutter-lg shrink-0" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div class="flex flex-col gap-gutter-xl">
+      <a href="../public-homepage/PublicHomepage.html" class="block py-1" aria-label="ASKHolder Home">
+        <img src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNTE2IiBoZWlnaHQ9IjQwMiIgdmlld0JveD0iMCAwIDE1MTYgNDAyIj4KICA8dGl0bGU+QVNLSG9sZGVyIGxvZ288L3RpdGxlPgogIDxkZXNjPkN1c3RvbSBBU0tIb2xkZXIgbG9nbywgdmVjdG9yLXRyYWNlZCBmcm9tIGFwcHJvdmVkIGFydHdvcmsuIFRleHQgaXMgb3V0bGluZWQgYXMgcGF0aHMuPC9kZXNjPgogIDxwYXRoIGQ9Ik0gMTM0MSAzNzAgTCAxMzM4IDM2OCBMIDEzMzUgMzcwIEwgMTMzNSAzNzMgTCAxMzM5IDM3NCBMIDEzNDEgMzcyIFogTSA3MDAgMzY4IEwgNjk4IDM3MCBMIDY5OCAzNzMgTCA3MDMgMzc0IEwgNzA0IDM3MCBaIE0gNjU2IDM0NSBMIDY1NCAzNDcgTCA2NTQgMzcyIEwgNjU2IDM3NCBMIDY3NCAzNzQgTCA2NzUgMzcwIEwgNjYwIDM3MCBMIDY1OSAzNjkgTCA2NTkgMzYzIEwgNjYxIDM2MSBMIDY3MiAzNjEgTCA2NzMgMzU5IEwgNjcxIDM1NyBMIDY2MCAzNTcgTCA2NTkgMzUxIEwgNjYxIDM0OSBMIDY3NCAzNDkgTCA2NzUgMzQ2IEwgNjc0IDM0NSBaIE0gNjE0IDM0NiBMIDYwOSAzNTAgTCA2MDYgMzU4IEwgNjA3IDM2NSBMIDYwOSAzNjkgTCA2MTYgMzc0IEwgNjI2IDM3NCBMIDYzMiAzNzAgTCA2MzIgMzY4IEwgNjI5IDM2NiBMIDYyNCAzNzAgTCA2MTkgMzcwIEwgNjE1IDM2OCBMIDYxMiAzNjQgTCA2MTIgMzU1IEwgNjE5IDM0OSBMIDYyMyAzNDkgTCA2MjggMzUyIEwgNjMwIDM1MiBMIDYzMiAzNDkgTCA2MjYgMzQ1IFogTSA1ODAgMzQ1IEwgNTc5IDM0NyBMIDU3OSAzNzIgTCA1ODAgMzc0IEwgNTgzIDM3NCBMIDU4NSAzNzIgTCA1ODUgMzQ3IEwgNTgzIDM0NSBaIE0gNTM4IDM0NSBMIDUzNCAzNDcgTCA1MjkgMzUzIEwgNTI4IDM1NiBMIDUyOSAzNjYgTCA1MzQgMzcyIEwgNTM4IDM3NCBMIDU0OCAzNzQgTCA1NTIgMzcyIEwgNTU3IDM2NiBMIDU1OCAzNjIgTCA1NTcgMzUzIEwgNTUyIDM0NyBMIDU0OCAzNDUgWiBNIDU0MSAzNDkgTCA1NDUgMzQ5IEwgNTQ5IDM1MSBMIDU1MiAzNTUgTCA1NTMgMzU5IEwgNTUxIDM2NiBMIDU0NSAzNzAgTCA1MzggMzY5IEwgNTMzIDM2MiBMIDUzMyAzNTcgTCA1MzUgMzUzIFogTSA0ODMgMzQ1IEwgNDgyIDM0OCBMIDQ5MyAzNzMgTCA0OTggMzc0IEwgNTEwIDM0NyBMIDUwOCAzNDUgTCA1MDYgMzQ1IEwgNTA0IDM0NyBMIDUwMyAzNTIgTCA0OTYgMzY2IEwgNDk0IDM2NCBMIDQ4NyAzNDYgWiBNIDQxNCAzNDUgTCA0MTMgMzQ2IEwgNDEzIDM3MyBMIDQxNyAzNzQgTCA0MTggMzczIEwgNDE4IDM2NCBMIDQyNCAzNjMgTCA0MzIgMzc0IEwgNDM2IDM3NCBMIDQzNyAzNzIgTCA0MzEgMzYzIEwgNDM2IDM1NyBMIDQzNSAzNDkgTCA0MjkgMzQ1IFogTSA0MTggMzUwIEwgNDE5IDM0OSBMIDQyNyAzNDkgTCA0MzAgMzUxIEwgNDMxIDM1NSBMIDQyOCAzNTkgTCA0MTkgMzU5IEwgNDE4IDM1OCBaIE0gMzY3IDM0NSBMIDM2NiAzNDcgTCAzNjYgMzYzIEwgMzY4IDM3MCBMIDM3MyAzNzQgTCAzODYgMzczIEwgMzg5IDM3MCBMIDM5MSAzNjUgTCAzOTEgMzQ3IEwgMzkwIDM0NSBMIDM4NiAzNDYgTCAzODYgMzY1IEwgMzgxIDM3MCBMIDM3NyAzNzAgTCAzNzIgMzY2IEwgMzcxIDM0NSBaIE0gMzIzIDM0NiBMIDMxOSAzNDkgTCAzMTYgMzU0IEwgMzE1IDM1OSBMIDMxNyAzNjcgTCAzMjEgMzcyIEwgMzI1IDM3NCBMIDMzOCAzNzMgTCAzNDEgMzcxIEwgMzQ1IDM2NSBMIDM0NiAzNTggTCAzNDQgMzUyIEwgMzQxIDM0OCBMIDMzNSAzNDUgWiBNIDMyOSAzNDkgTCAzMzUgMzUwIEwgMzQwIDM1NiBMIDM0MCAzNjMgTCAzMzMgMzcwIEwgMzI2IDM2OSBMIDMyMSAzNjMgTCAzMjIgMzU0IEwgMzI2IDM1MCBaIE0gMjczIDM0NSBMIDI3MiAzNDggTCAyODEgMzYxIEwgMjgyIDM3MyBMIDI4NSAzNzQgTCAyODcgMzcyIEwgMjg3IDM2MSBMIDI5NyAzNDcgTCAyOTUgMzQ1IEwgMjkzIDM0NSBMIDI4NCAzNTcgTCAyNzcgMzQ2IFogTSAxMjQ0IDM0NCBMIDEyNDMgMzQ1IEwgMTI0MyAzNzMgTCAxMjQ0IDM3NCBMIDEyNDggMzczIEwgMTI0OCAzNjQgTCAxMjQ5IDM2MyBMIDEyNTUgMzYzIEwgMTI2MyAzNzQgTCAxMjY2IDM3NCBMIDEyNjcgMzcxIEwgMTI2MiAzNjMgTCAxMjY3IDM1NyBMIDEyNjYgMzQ3IEwgMTI2MSAzNDQgWiBNIDEyNDggMzUwIEwgMTI1MCAzNDggTCAxMjU4IDM0OCBMIDEyNjIgMzUxIEwgMTI2MiAzNTUgTCAxMjU3IDM1OSBMIDEyNTAgMzU5IEwgMTI0OCAzNTcgWiBNIDExOTggMzQ0IEwgMTE5NyAzNDUgTCAxMTk3IDM3MyBMIDExOTggMzc0IEwgMTIxOCAzNzQgTCAxMjE5IDM3MCBMIDEyMTcgMzY5IEwgMTIwNSAzNjkgTCAxMjA0IDM3MCBMIDEyMDIgMzY4IEwgMTIwMyAzNjEgTCAxMjE1IDM2MSBMIDEyMTYgMzYwIEwgMTIxNSAzNTYgTCAxMjAzIDM1NiBMIDEyMDIgMzQ5IEwgMTIwMyAzNDggTCAxMjE4IDM0OCBMIDEyMTkgMzQ1IEwgMTIxOCAzNDQgWiBNIDkxNSAzNDQgTCA5MTQgMzQ1IEwgOTE0IDM3MyBMIDkxNSAzNzQgTCA5MTkgMzczIEwgOTE5IDM2NCBMIDkyMCAzNjMgTCA5MjYgMzYzIEwgOTMxIDM3MSBMIDkzNCAzNzQgTCA5MzcgMzc0IEwgOTM4IDM3MSBMIDkzMiAzNjIgTCA5MzcgMzU3IEwgOTM4IDM1NCBMIDkzNyAzNDggTCA5MzIgMzQ0IFogTSA5MTkgMzQ5IEwgOTIwIDM0OCBMIDkyOSAzNDggTCA5MzMgMzUyIEwgOTMzIDM1NCBMIDkzMCAzNTggTCA5MjEgMzU5IEwgOTE5IDM1NyBaIE0gODg2IDM0NCBMIDg4NSAzNDUgTCA4ODUgMzczIEwgODg5IDM3NCBMIDg5MCAzNzMgTCA4OTAgMzQ0IFogTSA4NDIgMzQ0IEwgODQxIDM0NSBMIDg0MSAzNzMgTCA4NDIgMzc0IEwgODYxIDM3NCBMIDg2MiAzNzAgTCA4NDcgMzcwIEwgODQ2IDM2OSBMIDg0NiAzNjIgTCA4NDcgMzYxIEwgODU5IDM2MSBMIDg2MCAzNjAgTCA4NjAgMzU3IEwgODU4IDM1NiBMIDg1NyAzNTcgTCA4NTYgMzU2IEwgODQ5IDM1NiBMIDg0OCAzNTcgTCA4NDYgMzU1IEwgODQ2IDM0OSBMIDg0NyAzNDggTCA4NjEgMzQ4IEwgODYyIDM0NSBMIDg2MSAzNDQgWiBNIDc5NSAzNDQgTCA3OTQgMzQ1IEwgNzk0IDM3MyBMIDc5NSAzNzQgTCA3OTkgMzczIEwgNzk5IDM2MiBMIDgwMCAzNjEgTCA4MTIgMzYxIEwgODEzIDM2MiBMIDgxMyAzNzIgTCA4MTUgMzc0IEwgODE3IDM3NCBMIDgxOSAzNzEgTCA4MTggMzcwIEwgODE4IDM0NSBMIDgxNyAzNDQgTCA4MTMgMzQ1IEwgODEzIDM1NSBMIDgxMSAzNTcgTCA4MTAgMzU2IEwgODAxIDM1NyBMIDc5OSAzNTUgTCA3OTkgMzQ1IFogTSA3NTEgMzQ0IEwgNzUwIDM0NSBMIDc1MSAzNDggTCA3NTggMzQ4IEwgNzU5IDM0OSBMIDc1OSAzNzMgTCA3NjMgMzc0IEwgNzY0IDM3MyBMIDc2NCAzNTAgTCA3NjYgMzQ4IEwgNzczIDM0OCBMIDc3NCAzNDYgTCA3NzMgMzQ0IFogTSAxMjk5IDM0MyBMIDEyOTQgMzQ1IEwgMTI5MSAzNDggTCAxMjkxIDM1NiBMIDEyOTcgMzYwIEwgMTMwNSAzNjIgTCAxMzA4IDM2NSBMIDEzMDggMzY3IEwgMTMwNSAzNzAgTCAxMjk4IDM3MCBMIDEyOTIgMzY2IEwgMTI5MCAzNjcgTCAxMjkwIDM3MCBMIDEyOTYgMzc0IEwgMTMwNiAzNzQgTCAxMzExIDM3MSBMIDEzMTMgMzY3IEwgMTMxMyAzNjMgTCAxMzA5IDM1OCBMIDEyOTggMzU1IEwgMTI5NiAzNTMgTCAxMjk2IDM1MCBMIDEzMDEgMzQ3IEwgMTMwOCAzNTAgTCAxMzExIDM1MCBMIDEzMTIgMzQ3IEwgMTMwNyAzNDQgWiBNIDExNzUgMzQ1IEwgMTE3MiAzNDMgTCAxMTcwIDM0NCBMIDExNjUgMzU5IEwgMTE2MiAzNjQgTCAxMTU4IDM1NiBMIDExNTUgMzQ1IEwgMTE1MiAzNDMgTCAxMTUwIDM0NCBMIDExNDQgMzYyIEwgMTE0MiAzNjQgTCAxMTM1IDM0NSBMIDExMzEgMzQ0IEwgMTEzMCAzNDggTCAxMTM2IDM2MiBMIDExMzkgMzczIEwgMTE0MyAzNzQgTCAxMTQ1IDM3MiBMIDExNTAgMzU3IEwgMTE1MiAzNTUgTCAxMTU0IDM1NyBMIDExNjAgMzc0IEwgMTE2NCAzNzQgWiBNIDEwOTQgMzQzIEwgMTA4NyAzNDggTCAxMDg2IDM1MSBMIDEwODcgMzU2IEwgMTA5MyAzNjAgTCAxMTAxIDM2MiBMIDExMDQgMzY2IEwgMTEwMCAzNzAgTCAxMDk1IDM3MCBMIDEwODggMzY2IEwgMTA4NiAzNjggTCAxMDg2IDM3MCBMIDEwOTIgMzc0IEwgMTEwMiAzNzQgTCAxMTA4IDM3MCBMIDExMDkgMzYyIEwgMTEwMyAzNTcgTCAxMDk0IDM1NSBMIDEwOTIgMzUzIEwgMTA5MiAzNTAgTCAxMDk3IDM0NyBMIDExMDYgMzUwIEwgMTEwNyAzNDYgTCAxMTAwIDM0MyBaIE0gMTAzNyAzNDQgTCAxMDM3IDM2NiBMIDEwMzYgMzY3IEwgMTAzNyAzNzMgTCAxMDQwIDM3NCBMIDEwNDIgMzcyIEwgMTA0MiAzNTUgTCAxMDQzIDM1NCBMIDEwNTUgMzcwIEwgMTA1OSAzNzQgTCAxMDYxIDM3NCBMIDEwNjMgMzcyIEwgMTA2MyAzNDYgTCAxMDYyIDM0NCBMIDEwNTggMzQ0IEwgMTA1NyAzNjIgTCAxMDU2IDM2MyBMIDEwNDIgMzQ0IEwgMTA0MCAzNDMgWiBNIDk5OSAzNDMgTCA5OTcgMzQ1IEwgOTg4IDM2NSBMIDk4NiAzNzMgTCA5ODkgMzc0IEwgOTkzIDM2NyBMIDEwMDcgMzY3IEwgMTAxMCAzNzMgTCAxMDEzIDM3NCBMIDEwMTUgMzczIEwgMTAxNSAzNzEgTCAxMDAzIDM0NCBaIE0gMTAwMCAzNTEgTCAxMDA1IDM2MCBMIDEwMDQgMzYyIEwgOTk2IDM2MiBMIDk5NSAzNjEgWiBNIDE0ODMgMTU5IEwgMTQ3MyAxNTYgTCAxNDY0IDE1NiBMIDE0NTIgMTU5IEwgMTQ0MSAxNjUgTCAxNDMyIDE3NCBMIDE0MjkgMTgwIEwgMTQyNyAxNzkgTCAxNDI3IDE3MCBMIDE0MjQgMTY0IEwgMTQxNyAxNTkgTCAxNDAzIDE1OCBMIDEzOTQgMTYzIEwgMTM5MSAxNzAgTCAxMzkxIDI4NiBMIDEzOTQgMjk0IEwgMTM5OSAyOTkgTCAxNDAxIDI5OCBMIDE0MDIgMzAwIEwgMTQwNSAyOTkgTCAxNDIxIDMwMCBMIDE0MjkgMjk0IEwgMTQzMSAyOTAgTCAxNDMxIDIxOSBMIDE0MzMgMjEwIEwgMTQzOCAyMDIgTCAxNDQ4IDE5NSBMIDE0NTYgMTkzIEwgMTQ3OSAxOTMgTCAxNDg0IDE5MSBMIDE0ODggMTg3IEwgMTQ5MCAxODMgTCAxNDkwIDE2OCBMIDE0ODggMTY0IFogTSAxMjg4IDE1OSBMIDEyNzUgMTY0IEwgMTI2NyAxNjkgTCAxMjU0IDE4MiBMIDEyNDUgMTk4IEwgMTI0MCAyMTcgTCAxMjQwIDI0MiBMIDEyNDYgMjYzIEwgMTI1NSAyNzggTCAxMjY2IDI4OSBMIDEyODQgMjk5IEwgMTMwMCAzMDMgTCAxMzIzIDMwMyBMIDEzMzUgMzAxIEwgMTM0NyAyOTcgTCAxMzYzIDI4OCBMIDEzNjkgMjgyIEwgMTM3MSAyNzggTCAxMzcxIDI2OCBMIDEzNjUgMjYwIEwgMTM1OSAyNTcgTCAxMzUwIDI1NyBMIDEzMzYgMjY3IEwgMTMyOSAyNzAgTCAxMzIxIDI3MiBMIDEzMDcgMjcyIEwgMTI5NiAyNjggTCAxMjg0IDI1NyBMIDEyODAgMjQ3IEwgMTI4MCAyNDIgTCAxMjgxIDI0MSBMIDEzNjggMjQxIEwgMTM3MSAyNDAgTCAxMzc3IDIzMyBMIDEzNzcgMjE1IEwgMTM3MiAxOTcgTCAxMzY3IDE4NyBMIDEzNTkgMTc2IEwgMTM1MSAxNjkgTCAxMzM5IDE2MiBMIDEzMjcgMTU4IEwgMTMxNSAxNTYgTCAxMzA0IDE1NiBaIE0gMTI3OCAyMTQgTCAxMjc5IDIxMyBMIDEyODAgMjE0IEwgMTI3OSAyMTUgWiBNIDEyODAgMjEwIEwgMTI4NSAxOTkgTCAxMjk1IDE5MCBMIDEzMDQgMTg3IEwgMTMxNiAxODcgTCAxMzI0IDE5MCBMIDEzMzQgMTk5IEwgMTMzOCAyMDcgTCAxMzM5IDIxNSBMIDEzMzggMjE2IEwgMTI4MSAyMTYgWiBNIDkzNiAxNTcgTCA5MjQgMTYwIEwgOTExIDE2NiBMIDkwNCAxNzEgTCA4OTAgMTg3IEwgODg0IDE5OSBMIDg4MCAyMTQgTCA4NzkgMjM5IEwgODgxIDI1MCBMIDg4NCAyNjAgTCA4OTIgMjc1IEwgOTA0IDI4OCBMIDkxMSAyOTMgTCA5MjEgMjk4IEwgOTM5IDMwMyBMIDk2NyAzMDIgTCA5ODAgMjk4IEwgOTkzIDI5MSBMIDEwMDUgMjgwIEwgMTAxMCAyNzMgTCAxMDE2IDI2MSBMIDEwMjAgMjQ3IEwgMTAyMSAyNDAgTCAxMDIwIDIxNSBMIDEwMTIgMTkyIEwgMTAwNSAxODEgTCA5OTUgMTcxIEwgOTgyIDE2MyBMIDk2OCAxNTggTCA5NTUgMTU2IFogTSA5MTggMjQwIEwgOTE5IDIzOSBMIDkyMCAyNDAgTCA5MTkgMjQxIFogTSA5MTcgMjI1IEwgOTE4IDIyNCBMIDkxOSAyMjUgTCA5MTggMjI2IFogTSA5NDMgMTkwIEwgOTU3IDE5MCBMIDk2NiAxOTQgTCA5NzQgMjAyIEwgOTc3IDIwNyBMIDk4MSAyMjEgTCA5ODEgMjM5IEwgOTc3IDI1MiBMIDk2OSAyNjMgTCA5NjMgMjY3IEwgOTU3IDI2OSBMIDk0NCAyNjkgTCA5MzQgMjY1IEwgOTI0IDI1NCBMIDkxOSAyMzggTCA5MTkgMjIwIEwgOTIyIDIwOSBMIDkzMCAxOTcgTCA5MzcgMTkyIFogTSA3MjAgMTE1IEwgNzE2IDExOSBMIDcxNCAxMjQgTCA3MTQgMjg4IEwgNzE3IDI5NCBMIDcyNSAzMDAgTCA3NDQgMzAwIEwgNzUyIDI5NCBMIDc1NSAyODcgTCA3NTUgMjIyIEwgNzU2IDIyMSBMIDgxNiAyMjEgTCA4MjMgMjIwIEwgODI1IDIyMiBMIDgyNSAyODcgTCA4MjggMjk0IEwgODM2IDMwMCBMIDg0NSAzMDAgTCA4NDYgMjk5IEwgODU1IDMwMCBMIDg1OSAyOTggTCA4NjMgMjk0IEwgODY2IDI4NiBMIDg2NiAxMjcgTCA4NjIgMTE3IEwgODU0IDExMiBMIDgzNyAxMTIgTCA4MzEgMTE1IEwgODI2IDEyMSBMIDgyNSAxMjQgTCA4MjUgMTg0IEwgODI0IDE4NSBMIDc1NiAxODUgTCA3NTUgMTg0IEwgNzU1IDEyNiBMIDc1MyAxMjAgTCA3NDcgMTE0IEwgNzQyIDExMiBMIDcyNiAxMTIgWiBNIDg2NCAyNTggTCA4NjUgMjU3IEwgODY2IDI1OCBMIDg2NSAyNTkgWiBNIDg2NCAyMzggTCA4NjUgMjM3IEwgODY2IDIzOSBMIDg2NSAyNDAgWiBNIDg2NCAyMTQgTCA4NjUgMjEzIEwgODY2IDIxNCBMIDg2NSAyMTUgWiBNIDEyMTggMTA2IEwgMTIwMCAxMDUgTCAxMTkzIDEwOSBMIDExODkgMTE3IEwgMTE4OSAxNzIgTCAxMTg4IDE3MyBMIDExNzYgMTYzIEwgMTE2NCAxNTggTCAxMTU1IDE1NiBMIDExMzQgMTU3IEwgMTEyNSAxNjAgTCAxMTExIDE2OCBMIDExMDEgMTc4IEwgMTA5MiAxOTMgTCAxMDg3IDIwOCBMIDEwODUgMjIyIEwgMTA4NiAyNDMgTCAxMDkxIDI2MiBMIDExMDIgMjgxIEwgMTExNSAyOTMgTCAxMTI4IDMwMCBMIDExNDAgMzAzIEwgMTE2MSAzMDIgTCAxMTc2IDI5NSBMIDExODYgMjg2IEwgMTE5MCAyODAgTCAxMTkxIDI4NyBMIDExOTQgMjk0IEwgMTIwMSAzMDAgTCAxMjE4IDMwMCBMIDEyMjMgMjk3IEwgMTIyNiAyOTMgTCAxMjI3IDI5MCBMIDEyMjcgMTE5IEwgMTIyMyAxMTAgWiBNIDExMzkgMzAyIEwgMTE0MCAzMDEgTCAxMTQxIDMwMiBMIDExNDAgMzAzIFogTSAxMTI1IDIxMyBMIDExMjYgMjEyIEwgMTEyNyAyMTMgTCAxMTI2IDIxNCBaIE0gMTE1MSAxODggTCAxMTY1IDE4OCBMIDExNzYgMTkzIEwgMTE4NSAyMDMgTCAxMTkwIDIxNyBMIDExOTAgMjM5IEwgMTE4NSAyNTMgTCAxMTc2IDI2MyBMIDExNjkgMjY3IEwgMTE2MSAyNjkgTCAxMTQ5IDI2OCBMIDExMzkgMjYzIEwgMTEzMCAyNTMgTCAxMTI1IDIzOCBMIDExMjUgMjE5IEwgMTEyNyAyMTEgTCAxMTMyIDIwMSBMIDExNDAgMTkzIFogTSAxMDQ1IDEwNSBMIDEwMzcgMTEwIEwgMTAzNCAxMTcgTCAxMDM0IDI4NyBMIDEwMzYgMjkzIEwgMTA0MSAyOTggTCAxMDQ1IDMwMCBMIDEwNDcgMjk5IEwgMTA2MyAzMDAgTCAxMDcwIDI5NSBMIDEwNzMgMjg4IEwgMTA3MyAyNjQgTCAxMDcyIDI2MyBMIDEwNzIgMTIwIEwgMTA2OSAxMTIgTCAxMDYyIDEwNiBaIE0gNjg2IDQwIEwgNjc3IDM2IEwgNjY1IDM2IEwgNjUyIDQyIEwgNTU0IDEzOCBMIDU1MyAxMzcgTCA1NTMgNTkgTCA1NDkgNDkgTCA1NDIgNDIgTCA1MzYgMzkgTCA1MjQgMzggTCA1MTIgNDMgTCA1MDYgNTAgTCA1MDMgNTggTCA1MDMgMjk5IEwgNTA2IDMwOCBMIDUxNCAzMTYgTCA1MjAgMzE5IEwgNTI2IDMyMCBMIDUzOCAzMTggTCA1NDkgMzA5IEwgNTUzIDI5OSBMIDU1MyAyMzQgTCA1NTQgMjMzIEwgNjQxIDMxNiBMIDY0OCAzMTkgTCA2NjIgMzE5IEwgNjcxIDMxNSBMIDY3OCAzMDggTCA2ODEgMzAwIEwgNjgxIDI4OCBMIDY3NSAyNzcgTCA1ODQgMTkwIEwgNjk1IDgxIEwgNzAwIDcwIEwgNzAwIDU5IEwgNjk1IDQ4IFogTSA1MjYgMzE5IEwgNTI3IDMxOCBMIDUzMCAzMTkgTCA1MjkgMzIwIFogTSA1MzQgMzE4IEwgNTM1IDMxNyBMIDUzNiAzMTggTCA1MzUgMzE5IFogTSA2ODEgOTMgTCA2ODIgOTIgTCA2ODMgOTMgTCA2ODIgOTQgWiBNIDY5MyA4MSBMIDY5NCA4MCBMIDY5NSA4MSBMIDY5NCA4MiBaIE0gNjk4IDYwIEwgNjk5IDU5IEwgNzAwIDYxIEwgNjk5IDYyIFogTSA2ODYgNjAgTCA2ODYgNzAgTCA2ODQgNzQgTCA2MDIgMTU0IEwgNTk3IDE1NiBMIDU5MCAxNTYgTCA1ODEgMTUxIEwgNTc3IDE0MyBMIDU3OSAxMzQgTCA2NjEgNTIgTCA2NjggNDkgTCA2NzMgNDkgTCA2ODAgNTIgWiBNIDI3IDMwMiBMIDMxIDMxMiBMIDM3IDMxOCBMIDQ1IDMyMiBMIDU2IDMyMyBMIDYxIDMyMiBMIDY5IDMxOCBMIDc2IDMxMSBMIDEwNyAyNDggTCAxMDcgMjQ2IEwgMTEzIDIzNiBMIDExOCAyNDAgTCAyNDggMjQwIEwgMjU0IDIzNiBMIDI5MSAzMTEgTCAyOTYgMzE3IEwgMzA1IDMyMiBMIDMxNyAzMjMgTCAzMjggMzE5IEwgMzM3IDMwOSBMIDMzOCAzMDMgTCAzNDAgMzAwIEwgMzQ1IDMwMyBMIDM2NyAzMTEgTCAzODkgMzE1IEwgNDEzIDMxNSBMIDQzMSAzMTEgTCA0NDQgMzA2IEwgNDU2IDI5OSBMIDQ3MSAyODYgTCA0NzkgMjc1IEwgNDg1IDI2MyBMIDQ4OSAyNDkgTCA0OTAgMjMzIEwgNDg4IDIyMCBMIDQ4NCAyMDggTCA0NzUgMTk0IEwgNDY4IDE4NyBMIDQ1NCAxNzcgTCA0MzAgMTY2IEwgMzg1IDE1MSBMIDM3MSAxNDQgTCAzNjYgMTM3IEwgMzY2IDEyOSBMIDM3MSAxMjEgTCAzNzggMTE2IEwgMzg1IDExMyBMIDM5MyAxMTEgTCA0MTQgMTExIEwgNDMyIDExNiBMIDQ0NiAxMjMgTCA0NTggMTMxIEwgNDcxIDEzMiBMIDQ4MCAxMjcgTCA0ODYgMTE4IEwgNDg3IDEwNiBMIDQ4NSAxMDAgTCA0ODAgOTMgTCA0NzMgODcgTCA0NTQgNzYgTCA0MzUgNjkgTCA0MTMgNjUgTCAzOTIgNjUgTCAzNzYgNjggTCAzNTcgNzUgTCAzNDEgODUgTCAzMjkgOTcgTCAzMjMgMTA2IEwgMzE5IDExNCBMIDMxNSAxMjcgTCAzMTUgMTM1IEwgMzE0IDEzNiBMIDMxNSAxNDggTCAzMTggMTU5IEwgMzIzIDE2OCBMIDMzMCAxNzYgTCAzMzkgMTgzIEwgMzU0IDE5MSBMIDQwNyAyMTAgTCA0MjMgMjE3IEwgNDI5IDIyMSBMIDQzOCAyMzEgTCA0MzkgMjQ1IEwgNDM1IDI1NCBMIDQyNyAyNjIgTCA0MTYgMjY4IEwgNDAwIDI3MSBMIDM4NiAyNzAgTCAzNzEgMjY2IEwgMzYxIDI2MSBMIDM0NSAyNTAgTCAzMzMgMjUwIEwgMzI2IDI1NCBMIDMyMiAyNTkgTCAzMjAgMjU3IEwgMzAzIDIyMyBMIDMwMyAyMjEgTCAyMTIgNDEgTCAyMDIgMzIgTCAxODkgMjcgTCAxNzcgMjcgTCAxNjcgMzAgTCAxNjAgMzQgTCAxNTAgNDUgTCAxNDIgNjMgTCAzMiAyODMgTCAyOCAyODkgWiBNIDM4OCAzMTQgTCAzODkgMzEzIEwgMzkwIDMxNCBMIDM4OSAzMTUgWiBNIDM2NiAzMTAgTCAzNjcgMzA5IEwgMzY4IDMxMCBMIDM2NyAzMTEgWiBNIDM2MyAzMDkgTCAzNjQgMzA4IEwgMzY1IDMwOSBMIDM2NCAzMTAgWiBNIDQ4MCAyNjkgTCA0ODEgMjY4IEwgNDgyIDI2OSBMIDQ4MSAyNzAgWiBNIDQ4MSAyNjcgTCA0ODIgMjY2IEwgNDgzIDI2NyBMIDQ4MiAyNjggWiBNIDQ4MiAyNjUgTCA0ODMgMjY0IEwgNDg0IDI2NSBMIDQ4MyAyNjYgWiBNIDI0OCAxMTYgTCAyNDkgMTE1IEwgMjUwIDExNiBMIDI0OSAxMTcgWiBNIDE4MiA5MSBMIDE5NiAxMTYgTCAyMDkgMTQ0IEwgMjE1IDE0NSBMIDIyMSAxNDggTCAyMjggMTU4IEwgMjI5IDE2NCBMIDIyOCAxNzAgTCAyMjUgMTc2IEwgMjM3IDE5OSBMIDIzNiAyMDEgTCAxMzEgMjAxIEwgMTMwIDIwMCBMIDEzOCAxODMgTCAxMzEgMTgwIEwgMTI2IDE3NSBMIDEyMyAxNjggTCAxMjQgMTU4IEwgMTI2IDE1NCBMIDEzMiAxNDggTCAxMzYgMTQ2IEwgMTU3IDE0MyBaIiBmaWxsPSIjRkZGRkZGIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiLz4gPHBhdGggZD0iTSAxMjUgMTYwIEwgMTI2IDE3MiBMIDEzMiAxNzkgTCAxNDMgMTgzIEwgMTYxIDE4MyBMIDE2MiAxODQgTCAxNjIgMTk1IEwgMTY4IDE5MSBMIDE3NiAxODMgTCAyMDkgMTgzIEwgMjE3IDE4MSBMIDIyNCAxNzUgTCAyMjcgMTY3IEwgMjI2IDE1NyBMIDIyMyAxNTIgTCAyMTggMTQ4IEwgMjA2IDE0NSBMIDE5OSAxNDUgTCAxOTggMTQ2IEwgMTk2IDE0NSBMIDE0MiAxNDYgTCAxMzIgMTUwIEwgMTI4IDE1NCBaIE0gMTk2IDE1OSBMIDE5OSAxNTkgTCAyMDMgMTY0IEwgMjAzIDE2NiBMIDE5OSAxNzAgTCAxOTYgMTcwIEwgMTkyIDE2NyBMIDE5MiAxNjMgWiBNIDE3MiAxNjIgTCAxNzYgMTU5IEwgMTc5IDE1OSBMIDE4MiAxNjEgTCAxODMgMTY2IEwgMTgxIDE2OSBMIDE3NiAxNzAgTCAxNzIgMTY3IFogTSAxNTUgMTU5IEwgMTU5IDE1OSBMIDE2MyAxNjQgTCAxNjIgMTY3IEwgMTU4IDE3MCBMIDE1NCAxNjkgTCAxNTIgMTY2IEwgMTUyIDE2MyBaIE0gNjgxIDU1IEwgNjc0IDUxIEwgNjY3IDUxIEwgNjYxIDU0IEwgNjM1IDgxIEwgNTgzIDEzMSBMIDU3OSAxMzggTCA1NzkgMTQ1IEwgNTgxIDE0OSBMIDU4OSAxNTQgTCA1OTggMTU0IEwgNjA4IDE0NyBMIDY4MiA3NCBMIDY4NSA2NCBaIiBmaWxsPSIjRjNBNTNEIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiLz4KPC9zdmc+Cg==" alt="ASKHolder" class="h-8 w-auto min-w-[160px]">
+      </a>
+
+      <nav aria-label="Admin navigation" class="flex flex-col gap-gutter-xs">
+        <a href="../admin-dashboard/AdminDashboard.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-primary-container hover:bg-on-primary/10 font-label text-label-lg">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">admin_panel_settings</span>
+          <span>Governance Overview</span>
+        </a>
+        <a href="../admin-governance/AdminGovernance.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-primary-container hover:bg-on-primary/10 font-label text-label-lg">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">policy</span>
+          <span>Compliance &amp; Controls</span>
+        </a>
+        <a href="../admin-blog-management/AdminBlogManagement.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded bg-on-primary/15 text-on-primary font-label text-label-lg">
+          <span class="material-symbols-outlined text-title-md text-secondary" aria-hidden="true">article</span>
+          <span>Blog &amp; Content</span>
+        </a>
+      </nav>
+    </div>
+
+    <div class="pt-gutter-md border-t border-on-primary/15 flex flex-col gap-gutter-xs">
+      <span class="font-label text-label-sm text-primary-container">Switch Portal (Demo)</span>
+      <a href="../insights-homepage/InsightsHomepage.html" class="font-label text-label-md text-secondary hover:underline">Public Insights →</a>
+      <a href="../investor-dashboard/InvestorDashboard.html" class="font-label text-label-md text-primary-container hover:underline">Investor Portal →</a>
+    </div>
+  </aside>
+
+  <!-- Main Workspace -->
+  <div class="flex-1 flex flex-col min-w-0">
+    <header class="bg-surface border-b border-outline-variant min-h-16 py-2 px-gutter-lg flex flex-wrap items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-sm">
+        <span class="font-label text-label-sm px-2.5 py-1 rounded-full bg-error-container text-on-error-container">Editorial CMS Prototype · Sample Data (Publishing not connected)</span>
+      </div>
+      <div class="flex flex-wrap items-center gap-gutter-md">
+        <div role="group" aria-label="Theme preference" class="inline-flex items-center p-0.5 rounded bg-surface-container-low border border-outline-variant">
+          <button type="button" data-theme-option="light" aria-pressed="false" class="theme-switch-btn inline-flex items-center gap-1 px-2 py-0.5 rounded-sm font-label text-label-sm transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-body-sm" aria-hidden="true">light_mode</span>
+            <span>Light</span>
+          </button>
+          <button type="button" data-theme-option="dark" aria-pressed="false" class="theme-switch-btn inline-flex items-center gap-1 px-2 py-0.5 rounded-sm font-label text-label-sm transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-body-sm" aria-hidden="true">dark_mode</span>
+            <span>Dark</span>
+          </button>
+          <button type="button" data-theme-option="system" aria-pressed="false" class="theme-switch-btn inline-flex items-center gap-1 px-2 py-0.5 rounded-sm font-label text-label-sm transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-body-sm" aria-hidden="true">contrast</span>
+            <span>System</span>
+          </button>
+        </div>
+        <span class="font-label text-label-md text-on-surface">Editorial &amp; Governance Desk</span>
+      </div>
+    </header>
+
+    <main class="flex-1 p-gutter-lg pb-24 max-w-7xl w-full mx-auto flex flex-col gap-gutter-lg">
+      <!-- Title & State Switcher -->
+      <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+        <div>
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Blog &amp; Insights Management</h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Create, review, schedule, publish, and audit ASKHolder Insights articles and SEO metadata (Prototype).</p>
+        </div>
+        <div class="inline-flex flex-wrap items-center gap-1 p-1 rounded bg-surface border border-outline-variant">
+          <button type="button" onclick="setCmsState(&#39;loaded&#39;)" data-state-btn="loaded" class="px-2.5 py-1 rounded-sm bg-secondary text-on-secondary font-label text-label-sm">Loaded</button>
+          <button type="button" onclick="setCmsState(&#39;loading&#39;)" data-state-btn="loading" class="px-2.5 py-1 rounded-sm text-on-surface-variant hover:text-primary font-label text-label-sm">Loading</button>
+          <button type="button" onclick="setCmsState(&#39;error&#39;)" data-state-btn="error" class="px-2.5 py-1 rounded-sm text-on-surface-variant hover:text-primary font-label text-label-sm">Error</button>
+          <button type="button" onclick="setCmsState(&#39;empty&#39;)" data-state-btn="empty" class="px-2.5 py-1 rounded-sm text-on-surface-variant hover:text-primary font-label text-label-sm">Empty</button>
+          <button type="button" onclick="setCmsState(&#39;offline&#39;)" data-state-btn="offline" class="px-2.5 py-1 rounded-sm text-on-surface-variant hover:text-primary font-label text-label-sm">Offline</button>
+        </div>
+      </div>
+
+      <!-- Loaded State -->
+      <div id="cms-loaded" class="flex flex-col gap-gutter-lg">
+        <!-- Editorial Workflow KPIs -->
+        <section class="grid grid-cols-2 lg:grid-cols-6 gap-gutter-md">
+          <div class="bg-surface border border-outline-variant rounded-lg p-gutter-md">
+            <span class="font-label text-label-sm text-on-surface-variant">Published</span>
+            <p class="font-headline text-headline-md text-on-surface tabular-nums mt-1">6</p>
+          </div>
+          <div class="bg-surface border border-outline-variant rounded-lg p-gutter-md">
+            <span class="font-label text-label-sm text-on-surface-variant">Under Review</span>
+            <p class="font-headline text-headline-md text-on-surface tabular-nums mt-1">1</p>
+          </div>
+          <div class="bg-surface border border-outline-variant rounded-lg p-gutter-md">
+            <span class="font-label text-label-sm text-on-surface-variant">Approved</span>
+            <p class="font-headline text-headline-md text-on-surface tabular-nums mt-1">1</p>
+          </div>
+          <div class="bg-surface border border-outline-variant rounded-lg p-gutter-md">
+            <span class="font-label text-label-sm text-on-surface-variant">Scheduled</span>
+            <p class="font-headline text-headline-md text-on-surface tabular-nums mt-1">1</p>
+          </div>
+          <div class="bg-surface border border-outline-variant rounded-lg p-gutter-md">
+            <span class="font-label text-label-sm text-on-surface-variant">Drafts</span>
+            <p class="font-headline text-headline-md text-on-surface tabular-nums mt-1">1</p>
+          </div>
+          <div class="bg-surface border border-outline-variant rounded-lg p-gutter-md">
+            <span class="font-label text-label-sm text-on-surface-variant">Archived</span>
+            <p class="font-headline text-headline-md text-on-surface tabular-nums mt-1">1</p>
+          </div>
+        </section>
+
+        <!-- Action Feedback Banner -->
+        <div id="cms-feedback" hidden class="p-3.5 rounded-lg bg-surface border border-secondary flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-2">
+            <span class="material-symbols-outlined text-title-md text-secondary" aria-hidden="true">check_circle</span>
+            <span id="cms-feedback-text" class="font-label text-label-md text-on-surface">Action recorded in prototype session.</span>
+          </div>
+          <button type="button" onclick="document.getElementById(&#39;cms-feedback&#39;).hidden = true" class="font-label text-label-sm text-on-surface-variant hover:text-on-surface">Dismiss</button>
+        </div>
+
+        <!-- Article Queue Table -->
+        <section class="bg-surface border border-outline-variant rounded-lg overflow-hidden">
+          <div class="px-gutter-lg py-gutter-md border-b border-outline-variant flex flex-wrap items-center justify-between gap-gutter-md">
+            <div class="flex flex-wrap items-center gap-gutter-xs">
+              <button type="button" onclick="filterCmsStatus(&#39;All&#39;)" data-cms-filter="All" class="px-2.5 py-1 rounded bg-secondary text-on-secondary font-label text-label-sm">All (6)</button>
+              <button type="button" onclick="filterCmsStatus(&#39;Draft&#39;)" data-cms-filter="Draft" class="px-2.5 py-1 rounded bg-surface-container-low text-on-surface-variant hover:text-on-surface font-label text-label-sm">Draft</button>
+              <button type="button" onclick="filterCmsStatus(&#39;Under Review&#39;)" data-cms-filter="Under Review" class="px-2.5 py-1 rounded bg-surface-container-low text-on-surface-variant hover:text-on-surface font-label text-label-sm">Under Review</button>
+              <button type="button" onclick="filterCmsStatus(&#39;Approved&#39;)" data-cms-filter="Approved" class="px-2.5 py-1 rounded bg-surface-container-low text-on-surface-variant hover:text-on-surface font-label text-label-sm">Approved</button>
+              <button type="button" onclick="filterCmsStatus(&#39;Published&#39;)" data-cms-filter="Published" class="px-2.5 py-1 rounded bg-surface-container-low text-on-surface-variant hover:text-on-surface font-label text-label-sm">Published</button>
+              <button type="button" onclick="filterCmsStatus(&#39;Scheduled&#39;)" data-cms-filter="Scheduled" class="px-2.5 py-1 rounded bg-surface-container-low text-on-surface-variant hover:text-on-surface font-label text-label-sm">Scheduled</button>
+              <button type="button" onclick="filterCmsStatus(&#39;Archived&#39;)" data-cms-filter="Archived" class="px-2.5 py-1 rounded bg-surface-container-low text-on-surface-variant hover:text-on-surface font-label text-label-sm">Archived</button>
+            </div>
+            <a href="#article-editor" class="inline-flex items-center gap-1.5 px-gutter-md py-1.5 bg-secondary text-on-secondary rounded font-label text-label-md hover:opacity-90">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">add</span>
+              <span>New Article</span>
+            </a>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-surface-container-low border-b border-outline-variant">
+                <tr>
+                  <th scope="col" class="px-gutter-lg py-3 font-label text-label-md text-on-surface-variant">Article Title</th>
+                  <th scope="col" class="px-gutter-lg py-3 font-label text-label-md text-on-surface-variant">Category</th>
+                  <th scope="col" class="px-gutter-lg py-3 font-label text-label-md text-on-surface-variant">Author / Reviewer</th>
+                  <th scope="col" class="px-gutter-lg py-3 font-label text-label-md text-on-surface-variant">Status</th>
+                  <th scope="col" class="px-gutter-lg py-3 font-label text-label-md text-on-surface-variant">Actions</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-outline-variant">
+                <tr data-status="Published" class="cms-row hover:bg-surface-container-low">
+                  <td class="px-gutter-lg py-3.5">
+                    <p class="font-label text-label-lg text-on-surface">How SEBI LODR Regulation 30 Protects Equal Access</p>
+                    <p class="font-mono text-mono-sm text-on-surface-variant">/insights/sebi-lodr-regulation-30</p>
+                  </td>
+                  <td class="px-gutter-lg py-3.5 font-body text-body-sm text-on-surface-variant">Corporate Governance</td>
+                  <td class="px-gutter-lg py-3.5 font-body text-body-sm text-on-surface-variant">Meera Deshmukh · Rev: R. Nair</td>
+                  <td class="px-gutter-lg py-3.5"><span class="px-2.5 py-0.5 rounded-full bg-secondary text-on-secondary font-label text-label-sm">Published</span></td>
+                  <td class="px-gutter-lg py-3.5">
+                    <div class="flex flex-wrap items-center gap-2">
+                      <a href="#article-editor" class="font-label text-label-sm text-primary hover:underline">Edit</a>
+                      <button type="button" onclick="notifyCms(&#39;Unpublished article back to Draft (demo).&#39;)" class="font-label text-label-sm text-on-surface-variant hover:text-error">Unpublish</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr data-status="Under Review" class="cms-row hover:bg-surface-container-low">
+                  <td class="px-gutter-lg py-3.5">
+                    <p class="font-label text-label-lg text-on-surface">Postal Ballot &amp; Electronic Voting Cut-Off Timelines</p>
+                    <p class="font-mono text-mono-sm text-on-surface-variant">/insights/postal-ballot-evoting-timelines</p>
+                  </td>
+                  <td class="px-gutter-lg py-3.5 font-body text-body-sm text-on-surface-variant">AGM &amp; Corporate Actions</td>
+                  <td class="px-gutter-lg py-3.5 font-body text-body-sm text-on-surface-variant">Rohan Kulkarni · Rev: Compliance</td>
+                  <td class="px-gutter-lg py-3.5"><span class="px-2.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm">Under Review</span></td>
+                  <td class="px-gutter-lg py-3.5">
+                    <div class="flex flex-wrap items-center gap-2">
+                      <button type="button" onclick="notifyCms(&#39;Approved &amp; published article (demo).&#39;)" class="font-label text-label-sm text-primary hover:underline">Approve &amp; Publish</button>
+                      <a href="#article-editor" class="font-label text-label-sm text-on-surface-variant hover:underline">Edit</a>
+                    </div>
+                  </td>
+                </tr>
+                <tr data-status="Approved" class="cms-row hover:bg-surface-container-low">
+                  <td class="px-gutter-lg py-3.5">
+                    <p class="font-label text-label-lg text-on-surface">Understanding Related-Party Transaction Approvals</p>
+                    <p class="font-mono text-mono-sm text-on-surface-variant">/insights/related-party-transaction-approvals</p>
+                  </td>
+                  <td class="px-gutter-lg py-3.5 font-body text-body-sm text-on-surface-variant">Understanding Annual Reports</td>
+                  <td class="px-gutter-lg py-3.5 font-body text-body-sm text-on-surface-variant">Kavita Iyer · Rev: R. Nair</td>
+                  <td class="px-gutter-lg py-3.5"><span class="px-2.5 py-0.5 rounded-full bg-surface-container border border-secondary text-on-surface font-label text-label-sm">Approved</span></td>
+                  <td class="px-gutter-lg py-3.5">
+                    <button type="button" onclick="notifyCms(&#39;Article published to Insights (demo).&#39;)" class="font-label text-label-sm text-primary hover:underline">Publish Now</button>
+                  </td>
+                </tr>
+                <tr data-status="Scheduled" class="cms-row hover:bg-surface-container-low">
+                  <td class="px-gutter-lg py-3.5">
+                    <p class="font-label text-label-lg text-on-surface">Q3 FY27 Earnings Calendar: What Disclosures to Track</p>
+                    <p class="font-mono text-mono-sm text-on-surface-variant">Scheduled: 24 Dec 2026, 09:00 IST</p>
+                  </td>
+                  <td class="px-gutter-lg py-3.5 font-body text-body-sm text-on-surface-variant">Company Disclosures</td>
+                  <td class="px-gutter-lg py-3.5 font-body text-body-sm text-on-surface-variant">Arjun Subramanian · Rev: R. Nair</td>
+                  <td class="px-gutter-lg py-3.5"><span class="px-2.5 py-0.5 rounded-full bg-surface-container text-on-surface font-label text-label-sm">Scheduled</span></td>
+                  <td class="px-gutter-lg py-3.5">
+                    <button type="button" onclick="notifyCms(&#39;Schedule updated (demo).&#39;)" class="font-label text-label-sm text-primary hover:underline">Reschedule</button>
+                  </td>
+                </tr>
+                <tr data-status="Draft" class="cms-row hover:bg-surface-container-low">
+                  <td class="px-gutter-lg py-3.5">
+                    <p class="font-label text-label-lg text-on-surface">How Independent Directors Audit Internal Controls</p>
+                    <p class="font-mono text-mono-sm text-on-surface-variant">/insights/independent-directors-internal-controls</p>
+                  </td>
+                  <td class="px-gutter-lg py-3.5 font-body text-body-sm text-on-surface-variant">Corporate Governance</td>
+                  <td class="px-gutter-lg py-3.5 font-body text-body-sm text-on-surface-variant">Meera Deshmukh · Unassigned</td>
+                  <td class="px-gutter-lg py-3.5"><span class="px-2.5 py-0.5 rounded-full bg-surface-container-low border border-outline-variant text-on-surface-variant font-label text-label-sm">Draft</span></td>
+                  <td class="px-gutter-lg py-3.5">
+                    <button type="button" onclick="notifyCms(&#39;Submitted draft for editorial review (demo).&#39;)" class="font-label text-label-sm text-primary hover:underline">Submit for Review</button>
+                  </td>
+                </tr>
+                <tr data-status="Archived" class="cms-row hover:bg-surface-container-low">
+                  <td class="px-gutter-lg py-3.5">
+                    <p class="font-label text-label-lg text-on-surface-variant">2025 AGM Season Summary (Superseded)</p>
+                    <p class="font-mono text-mono-sm text-on-surface-variant">/insights/2025-agm-season-summary</p>
+                  </td>
+                  <td class="px-gutter-lg py-3.5 font-body text-body-sm text-on-surface-variant">AGM &amp; Corporate Actions</td>
+                  <td class="px-gutter-lg py-3.5 font-body text-body-sm text-on-surface-variant">ASKHolder Desk · Rev: R. Nair</td>
+                  <td class="px-gutter-lg py-3.5"><span class="px-2.5 py-0.5 rounded-full bg-surface-container-low border border-outline-variant text-on-surface-variant font-label text-label-sm">Archived</span></td>
+                  <td class="px-gutter-lg py-3.5">
+                    <button type="button" onclick="notifyCms(&#39;Restored archived article to Draft (demo).&#39;)" class="font-label text-label-sm text-primary hover:underline">Restore Draft</button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Article Editor, SEO Metadata & Revision History -->
+        <section id="article-editor" class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+          <!-- Left: Create / Edit Form -->
+          <div class="lg:col-span-8 bg-surface border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex flex-wrap items-center justify-between gap-gutter-sm border-b border-outline-variant pb-3">
+              <div>
+                <h2 class="font-title text-title-md text-on-surface">Article Editor &amp; Editorial Review</h2>
+                <p class="font-body text-body-sm text-on-surface-variant">Edit copy, category, tags, featured diagram, and source citations.</p>
+              </div>
+              <span class="px-2.5 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm">Current Status: Draft</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+              <div class="md:col-span-2">
+                <label for="ed-title" class="block font-label text-label-md text-on-surface mb-1">Article Title</label>
+                <input id="ed-title" type="text" value="How SEBI LODR Regulation 30 Protects Equal Access to Material Events" class="w-full px-3 py-2 bg-surface border border-outline-variant rounded font-body text-body-md text-on-surface">
+              </div>
+
+              <div>
+                <label for="ed-cat" class="block font-label text-label-md text-on-surface mb-1">Category</label>
+                <select id="ed-cat" class="w-full px-3 py-2 bg-surface border border-outline-variant rounded font-body text-body-md text-on-surface">
+                  <option>Investor Education</option>
+                  <option>Shareholder Rights</option>
+                  <option selected>Corporate Governance</option>
+                  <option>Understanding Annual Reports</option>
+                  <option>AGM &amp; Corporate Actions</option>
+                  <option>Company Disclosures</option>
+                  <option>ASKHolder Updates</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="ed-tags" class="block font-label text-label-md text-on-surface mb-1">Tags (comma-separated)</label>
+                <input id="ed-tags" type="text" value="SEBI LODR, Regulation 30, Equal Access, Disclosures" class="w-full px-3 py-2 bg-surface border border-outline-variant rounded font-body text-body-md text-on-surface">
+              </div>
+
+              <div>
+                <label for="ed-author" class="block font-label text-label-md text-on-surface mb-1">Author</label>
+                <input id="ed-author" type="text" value="Meera Deshmukh — Governance &amp; Disclosures Editor" class="w-full px-3 py-2 bg-surface border border-outline-variant rounded font-body text-body-md text-on-surface">
+              </div>
+
+              <div>
+                <label for="ed-reviewer" class="block font-label text-label-md text-on-surface mb-1">Assigned Editorial Reviewer</label>
+                <input id="ed-reviewer" type="text" value="Raghavendra Nair — Compliance Desk" class="w-full px-3 py-2 bg-surface border border-outline-variant rounded font-body text-body-md text-on-surface">
+              </div>
+
+              <div class="md:col-span-2">
+                <label for="ed-visual" class="block font-label text-label-md text-on-surface mb-1">Featured Visual / Flat Diagram Preset</label>
+                <select id="ed-visual" class="w-full px-3 py-2 bg-surface border border-outline-variant rounded font-body text-body-md text-on-surface">
+                  <option selected>Diagram 01 — Reg 30 Equal-Access Disclosure Flow (Flat SVG)</option>
+                  <option>Diagram 02 — Collective Question Consolidation Flow (Flat SVG)</option>
+                  <option>Diagram 03 — Notes to Accounts Audit Checklist (Flat SVG)</option>
+                  <option>Diagram 04 — AGM Ordinary vs Special Resolution Thresholds (Flat SVG)</option>
+                </select>
+              </div>
+
+              <div class="md:col-span-2">
+                <label for="ed-body" class="block font-label text-label-md text-on-surface mb-1">Article Body (Markdown / Editorial Copy)</label>
+                <textarea id="ed-body" rows="5" class="w-full px-3 py-2 bg-surface border border-outline-variant rounded font-body text-body-md text-on-surface">Under SEBI (Listing Obligations and Disclosure Requirements) Regulations, 2015, listed entities must disclose material events to stock exchanges first so retail and institutional investors receive the same information simultaneously...</textarea>
+                <p class="font-body text-body-sm text-on-surface-variant mt-1">Compliance check: Avoid buy/sell recommendations, price targets, or fabricated statistics.</p>
+              </div>
+
+              <div class="md:col-span-2">
+                <label for="ed-sources" class="block font-label text-label-md text-on-surface mb-1">Source References</label>
+                <textarea id="ed-sources" rows="2" class="w-full px-3 py-2 bg-surface border border-outline-variant rounded font-mono text-mono-sm text-on-surface">1. SEBI (LODR) Regulations, 2015 — Regulation 30 &amp; Schedule III
+2. SEBI Master Circular on Disclosure of Material Events (July 2023)</textarea>
+              </div>
+            </div>
+
+            <!-- Workflow Action Bar -->
+            <div class="flex flex-wrap items-center justify-between gap-gutter-sm pt-3 border-t border-outline-variant">
+              <div class="flex flex-wrap items-center gap-gutter-xs">
+                <button type="button" onclick="notifyCms(&#39;Saved draft locally in prototype session.&#39;)" class="px-3.5 py-2 bg-surface border border-outline-variant hover:border-secondary rounded font-label text-label-md text-on-surface">Save Draft</button>
+                <button type="button" onclick="openPreviewModal()" class="px-3.5 py-2 bg-surface border border-outline-variant hover:border-secondary rounded font-label text-label-md text-on-surface">Preview</button>
+                <button type="button" onclick="notifyCms(&#39;Submitted article for editorial &amp; compliance review.&#39;)" class="px-3.5 py-2 bg-surface-container-low border border-outline-variant hover:border-secondary rounded font-label text-label-md text-on-surface">Submit for Review</button>
+              </div>
+              <div class="flex flex-wrap items-center gap-gutter-xs">
+                <button type="button" onclick="notifyCms(&#39;Scheduled publication for selected date/time (demo).&#39;)" class="px-3.5 py-2 bg-surface border border-outline-variant hover:border-secondary rounded font-label text-label-md text-on-surface">Schedule</button>
+                <button type="button" onclick="notifyCms(&#39;Approved &amp; published article (prototype only).&#39;)" class="px-4 py-2 bg-secondary text-on-secondary hover:opacity-90 rounded font-label text-label-md">Approve &amp; Publish</button>
+                <button type="button" onclick="notifyCms(&#39;Moved article to Archived status (demo).&#39;)" class="px-3 py-2 text-on-surface-variant hover:text-error font-label text-label-sm">Archive</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: SEO Metadata, Schedule & Revision History -->
+          <div class="lg:col-span-4 flex flex-col gap-gutter-lg">
+            <!-- SEO Metadata Card -->
+            <div class="bg-surface border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-sm">
+              <h2 class="font-title text-title-md text-on-surface">SEO &amp; Accessibility Metadata</h2>
+              <div>
+                <label for="seo-title" class="block font-label text-label-sm text-on-surface-variant mb-1">SEO Title</label>
+                <input id="seo-title" type="text" value="SEBI LODR Regulation 30 &amp; Equal Access | ASKHolder" class="w-full px-3 py-1.5 bg-surface border border-outline-variant rounded font-body text-body-sm text-on-surface">
+              </div>
+              <div>
+                <label for="seo-desc" class="block font-label text-label-sm text-on-surface-variant mb-1">Meta Description</label>
+                <textarea id="seo-desc" rows="3" class="w-full px-3 py-1.5 bg-surface border border-outline-variant rounded font-body text-body-sm text-on-surface">Learn how SEBI LODR Regulation 30 requires listed companies to disclose material events equally to all shareholders.</textarea>
+              </div>
+              <div>
+                <label for="seo-canonical" class="block font-label text-label-sm text-on-surface-variant mb-1">Canonical URL</label>
+                <input id="seo-canonical" type="url" value="https://askholder.in/insights/sebi-lodr-regulation-30" class="w-full px-3 py-1.5 bg-surface border border-outline-variant rounded font-mono text-mono-sm text-on-surface">
+              </div>
+              <div>
+                <label for="seo-alt" class="block font-label text-label-sm text-on-surface-variant mb-1">Featured Image Alt Text</label>
+                <input id="seo-alt" type="text" value="Diagram showing equal-access disclosure flow from listed company filing to exchange feed and shareholders" class="w-full px-3 py-1.5 bg-surface border border-outline-variant rounded font-body text-body-sm text-on-surface">
+              </div>
+              <div>
+                <label for="sched-dt" class="block font-label text-label-sm text-on-surface-variant mb-1">Schedule Publication Date/Time</label>
+                <input id="sched-dt" type="datetime-local" value="2026-12-24T09:00" class="w-full px-3 py-1.5 bg-surface border border-outline-variant rounded font-mono text-mono-sm text-on-surface">
+              </div>
+            </div>
+
+            <!-- Revision History -->
+            <div class="bg-surface border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-sm">
+              <h2 class="font-title text-title-md text-on-surface">Revision History</h2>
+              <ul class="flex flex-col gap-gutter-sm font-body text-body-sm">
+                <li class="pb-2 border-b border-outline-variant">
+                  <p class="font-label text-label-sm text-on-surface">v1.3 · Editorial Safeguard Verified</p>
+                  <p class="text-on-surface-variant">R. Nair · 12 Dec 2026, 11:20 IST</p>
+                </li>
+                <li class="pb-2 border-b border-outline-variant">
+                  <p class="font-label text-label-sm text-on-surface">v1.2 · Added SEBI Circular Reference</p>
+                  <p class="text-on-surface-variant">M. Deshmukh · 11 Dec 2026, 17:45 IST</p>
+                </li>
+                <li>
+                  <p class="font-label text-label-sm text-on-surface">v1.0 · Initial Draft Created</p>
+                  <p class="text-on-surface-variant">M. Deshmukh · 10 Dec 2026, 14:10 IST</p>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Skeleton Loading State -->
+      <div id="cms-loading" hidden role="status" aria-label="Loading blog management workspace" class="flex flex-col gap-gutter-lg">
+        <div class="grid grid-cols-2 lg:grid-cols-6 gap-gutter-md">
+          <div class="ask-skel-surface h-20 rounded-lg"></div>
+          <div class="ask-skel-surface h-20 rounded-lg"></div>
+          <div class="ask-skel-surface h-20 rounded-lg"></div>
+          <div class="ask-skel-surface h-20 rounded-lg"></div>
+          <div class="ask-skel-surface h-20 rounded-lg"></div>
+          <div class="ask-skel-surface h-20 rounded-lg"></div>
+        </div>
+        <div class="ask-skel-surface h-64 rounded-lg"></div>
+      </div>
+
+      <!-- Error State -->
+      <div id="cms-error" hidden class="py-section max-w-2xl mx-auto text-center">
+        <div class="bg-surface border border-outline-variant rounded-lg p-section flex flex-col items-center gap-gutter-md">
+          <span class="material-symbols-outlined text-display-md text-error" aria-hidden="true">error_outline</span>
+          <div>
+            <h2 class="font-headline text-headline-sm text-on-surface">Unable to load editorial queue</h2>
+            <p class="font-body text-body-md text-on-surface-variant mt-1">Could not retrieve CMS drafts and review items.</p>
+          </div>
+          <button type="button" onclick="retryCmsLoad()" class="px-gutter-lg py-2.5 bg-secondary text-on-secondary rounded font-label text-label-lg">Retry</button>
+        </div>
+      </div>
+
+      <!-- Empty State -->
+      <div id="cms-empty" hidden class="py-section max-w-2xl mx-auto text-center">
+        <div class="bg-surface border border-outline-variant rounded-lg p-section flex flex-col items-center gap-gutter-md">
+          <span class="material-symbols-outlined text-display-md text-outline" aria-hidden="true">edit_note</span>
+          <div>
+            <h2 class="font-headline text-headline-sm text-on-surface">No articles in editorial queue</h2>
+            <p class="font-body text-body-md text-on-surface-variant mt-1">Start a new investor education draft to populate Insights.</p>
+          </div>
+          <button type="button" onclick="setCmsState(&#39;loaded&#39;)" class="px-gutter-lg py-2.5 bg-secondary text-on-secondary rounded font-label text-label-lg">Create First Draft</button>
+        </div>
+      </div>
+
+      <!-- Offline State -->
+      <div id="cms-offline" hidden class="py-section max-w-2xl mx-auto text-center">
+        <div class="bg-surface border border-outline-variant rounded-lg p-section flex flex-col items-center gap-gutter-md">
+          <span class="material-symbols-outlined text-display-md text-outline" aria-hidden="true">wifi_off</span>
+          <div>
+            <h2 class="font-headline text-headline-sm text-on-surface">You appear to be offline</h2>
+            <p class="font-body text-body-md text-on-surface-variant mt-1">Reconnect to save drafts or publish Insights articles.</p>
+          </div>
+          <button type="button" onclick="retryCmsLoad()" class="px-gutter-lg py-2.5 bg-secondary text-on-secondary rounded font-label text-label-lg">Retry Connection</button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Preview Modal -->
+  <div id="cms-preview-modal" hidden class="fixed inset-0 z-50 bg-scrim/60 flex items-center justify-center p-gutter-lg">
+    <div class="bg-surface border border-outline-variant rounded-xl max-w-2xl w-full p-gutter-xl flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between border-b border-outline-variant pb-3">
+        <span class="px-2.5 py-0.5 rounded bg-secondary text-on-secondary font-label text-label-sm">Article Preview (Prototype)</span>
+        <button type="button" onclick="document.getElementById(&#39;cms-preview-modal&#39;).hidden = true" class="font-label text-label-md text-on-surface-variant hover:text-on-surface">Close ✕</button>
+      </div>
+      <h3 id="prev-title" class="font-display text-headline-md text-on-surface"></h3>
+      <p id="prev-body" class="font-body text-body-md text-on-surface-variant"></p>
+      <div class="pt-3 border-t border-outline-variant flex justify-end">
+        <a href="../blog-article/BlogArticleDetail.html" class="px-4 py-2 bg-secondary text-on-secondary rounded font-label text-label-md">Open Full Article Template →</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Subtle Back to Top Control -->
+  <div class="fixed bottom-6 right-6 z-20">
+    <a href="#top" aria-label="Back to top" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-full bg-surface border border-outline-variant text-on-surface hover:border-secondary font-label text-label-sm shadow-sm">
+      <span class="material-symbols-outlined text-body-md text-secondary" aria-hidden="true">arrow_upward</span>
+      <span>Top</span>
+    </a>
+  </div>
+
+  <script>
+    function filterCmsStatus(status) {
+      document.querySelectorAll('[data-cms-filter]').forEach(function (btn) {
+        var active = btn.getAttribute('data-cms-filter') === status;
+        btn.className = active
+          ? 'px-2.5 py-1 rounded bg-secondary text-on-secondary font-label text-label-sm'
+          : 'px-2.5 py-1 rounded bg-surface-container-low text-on-surface-variant hover:text-on-surface font-label text-label-sm';
+      });
+      document.querySelectorAll('.cms-row').forEach(function (row) {
+        row.hidden = status !== 'All' && row.getAttribute('data-status') !== status;
+      });
+    }
+
+    function notifyCms(msg) {
+      document.getElementById('cms-feedback-text').textContent = msg;
+      document.getElementById('cms-feedback').hidden = false;
+    }
+
+    function openPreviewModal() {
+      document.getElementById('prev-title').textContent = document.getElementById('ed-title').value;
+      document.getElementById('prev-body').textContent = document.getElementById('ed-body').value;
+      document.getElementById('cms-preview-modal').hidden = false;
+    }
+
+    function setCmsState(state) {
+      ['loaded', 'loading', 'error', 'empty', 'offline'].forEach(function (s) {
+        var el = document.getElementById('cms-' + s);
+        if (el) el.hidden = s !== state;
+      });
+      document.querySelectorAll('[data-state-btn]').forEach(function (btn) {
+        var active = btn.getAttribute('data-state-btn') === state;
+        btn.className = active
+          ? 'px-2.5 py-1 rounded-sm bg-secondary text-on-secondary font-label text-label-sm'
+          : 'px-2.5 py-1 rounded-sm text-on-surface-variant hover:text-primary font-label text-label-sm';
+      });
+    }
+
+    var _cmsTimer = null;
+    function retryCmsLoad() {
+      clearTimeout(_cmsTimer);
+      setCmsState('loading');
+      _cmsTimer = setTimeout(function () { setCmsState('loaded'); }, 450);
+    }
+
+    (function () {
+      var mq = window.matchMedia('(prefers-color-scheme: dark)');
+      function applyTheme(mode) {
+        var isDark = mode === 'dark' || (mode === 'system' && mq.matches);
+        document.documentElement.classList.toggle('dark', isDark);
+        document.querySelectorAll('[data-theme-option]').forEach(function (btn) {
+          btn.setAttribute('aria-pressed', btn.getAttribute('data-theme-option') === mode ? 'true' : 'false');
+        });
+      }
+      var current = 'light';
+      try { current = localStorage.getItem('askholder-theme') || 'light'; } catch (e) {}
+      applyTheme(current);
+      document.querySelectorAll('[data-theme-option]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          current = btn.getAttribute('data-theme-option');
+          try { localStorage.setItem('askholder-theme', current); } catch (e) {}
+          applyTheme(current);
+        });
+      });
+      mq.addEventListener('change', function () {
+        var saved = 'light';
+        try { saved = localStorage.getItem('askholder-theme') || 'light'; } catch (e) {}
+        if (saved === 'system') applyTheme('system');
+      });
+    })();
+  </script>
+
+
+</body></html>

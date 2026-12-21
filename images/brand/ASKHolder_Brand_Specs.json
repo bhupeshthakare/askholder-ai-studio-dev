@@ -1,0 +1,43 @@
+{
+  "brand": "ASKHolder",
+  "tagline": "YOUR VOICE. THEIR ANSWERS.",
+  "palette": {
+    "Investor Navy": {
+      "hex": "#01193E",
+      "rgb": "1, 25, 62",
+      "use": "Primary lettering, core identity, headings"
+    },
+    "Signal Amber": {
+      "hex": "#F3A53D",
+      "rgb": "243, 165, 61",
+      "use": "Speech-bubble accent and K detail; use sparingly"
+    },
+    "Slate Grey": {
+      "hex": "#64676F",
+      "rgb": "100, 103, 111",
+      "use": "Tagline and secondary supporting text"
+    },
+    "White": {
+      "hex": "#FFFFFF",
+      "rgb": "255, 255, 255",
+      "use": "Primary background and reverse-space"
+    }
+  },
+  "type": {
+    "logo_wordmark": "Custom stylized lettering; the approved logo artwork is outlined and does not depend on an installed font.",
+    "recommended_brand_font": "Manrope",
+    "headings": "Manrope ExtraBold / 800",
+    "subheadings": "Manrope Bold / 700",
+    "body": "Manrope Regular / 400 or Medium / 500",
+    "tagline": "Manrope Medium / 500, uppercase, letter spacing approximately 0.22em",
+    "fallback": "Arial, sans-serif"
+  },
+  "guidance": {
+    "clear_space": "Keep at least the height of the orange speech bubble clear on every side of the complete logo.",
+    "minimum_width": "160 px digital for full lockup; use standalone ASK mark for smaller applications.",
+    "backgrounds": "Use transparent or white logo on light backgrounds; use white-and-amber reverse logo on deep navy backgrounds.",
+    "avoid": "Do not stretch, skew, rotate, add shadows, introduce gradients, change spacing between ASK and Holder, or add extra icons."
+  },
+  "color_note": "HEX values are sampled/normalized from the approved raster artwork and serve as the official working palette for this brand kit.",
+  "font_note": "The supplied image does not contain font metadata. Manrope is a recommended supporting typeface, not a claim about the exact font used to create the custom logo lettering."
+}

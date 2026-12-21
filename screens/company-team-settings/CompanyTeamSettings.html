@@ -1,0 +1,779 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Company Onboarding, Team &amp; Analytics — ASKHolder</title>
+  <link rel="icon" type="image/png" href="../../images/brand/favicon-32.png">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'investor-navy': 'rgb(var(--color-investor-navy) / <alpha-value>)',
+        'signal-amber': 'rgb(var(--color-signal-amber) / <alpha-value>)',
+        'slate-grey': 'rgb(var(--color-slate-grey) / <alpha-value>)',
+        'pure-white': 'rgb(var(--color-pure-white) / <alpha-value>)',
+        'primary': 'rgb(var(--color-primary) / <alpha-value>)',
+        'on-primary': 'rgb(var(--color-on-primary) / <alpha-value>)',
+        'primary-container': 'rgb(var(--color-primary-container) / <alpha-value>)',
+        'on-primary-container': 'rgb(var(--color-on-primary-container) / <alpha-value>)',
+        'secondary': 'rgb(var(--color-secondary) / <alpha-value>)',
+        'on-secondary': 'rgb(var(--color-on-secondary) / <alpha-value>)',
+        'secondary-container': 'rgb(var(--color-secondary-container) / <alpha-value>)',
+        'on-secondary-container': 'rgb(var(--color-on-secondary-container) / <alpha-value>)',
+        'surface': 'rgb(var(--color-surface) / <alpha-value>)',
+        'surface-dim': 'rgb(var(--color-surface-dim) / <alpha-value>)',
+        'surface-container-lowest': 'rgb(var(--color-surface-container-lowest) / <alpha-value>)',
+        'surface-container-low': 'rgb(var(--color-surface-container-low) / <alpha-value>)',
+        'surface-container': 'rgb(var(--color-surface-container) / <alpha-value>)',
+        'surface-container-high': 'rgb(var(--color-surface-container-high) / <alpha-value>)',
+        'on-surface': 'rgb(var(--color-on-surface) / <alpha-value>)',
+        'on-surface-variant': 'rgb(var(--color-on-surface-variant) / <alpha-value>)',
+        'outline': 'rgb(var(--color-outline) / <alpha-value>)',
+        'outline-variant': 'rgb(var(--color-outline-variant) / <alpha-value>)',
+        'success': 'rgb(var(--color-success) / <alpha-value>)',
+        'on-success': 'rgb(var(--color-on-success) / <alpha-value>)',
+        'success-container': 'rgb(var(--color-success-container) / <alpha-value>)',
+        'on-success-container': 'rgb(var(--color-on-success-container) / <alpha-value>)',
+        'error': 'rgb(var(--color-error) / <alpha-value>)',
+        'on-error': 'rgb(var(--color-on-error) / <alpha-value>)',
+        'error-container': 'rgb(var(--color-error-container) / <alpha-value>)',
+        'on-error-container': 'rgb(var(--color-on-error-container) / <alpha-value>)',
+        'info': 'rgb(var(--color-info) / <alpha-value>)',
+        'on-info': 'rgb(var(--color-on-info) / <alpha-value>)',
+        'info-container': 'rgb(var(--color-info-container) / <alpha-value>)',
+        'on-info-container': 'rgb(var(--color-on-info-container) / <alpha-value>)',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'body': ['"Manrope"', 'sans-serif'],
+        'label': ['"Manrope"', 'sans-serif'],
+        'tagline': ['"Manrope"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.8px', fontWeight: '800' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-md': ['36px', { lineHeight: '42px', letterSpacing: '-0.6px', fontWeight: '800' }],
+        'display-md-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '800' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'tagline': ['12px', { lineHeight: '16px', letterSpacing: '2.4px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <style>/* ASKHolder Theme Tokens — Light (Approved Default) & Monochrome Dark Mode */
+:root {
+  color-scheme: light;
+  --color-investor-navy: 1 25 62;
+  --color-signal-amber: 243 165 61;
+  --color-slate-grey: 100 103 111;
+  --color-pure-white: 255 255 255;
+
+  --color-primary: 1 25 62;
+  --color-on-primary: 255 255 255;
+  --color-primary-container: 216 226 255;
+  --color-on-primary-container: 1 25 62;
+
+  --color-secondary: 243 165 61;
+  --color-on-secondary: 1 25 62;
+  --color-secondary-container: 255 243 224;
+  --color-on-secondary-container: 1 25 62;
+
+  --color-surface: 255 255 255;
+  --color-surface-dim: 238 240 250;
+  --color-surface-container-lowest: 255 255 255;
+  --color-surface-container-low: 248 249 252;
+  --color-surface-container: 238 240 250;
+  --color-surface-container-high: 224 226 235;
+
+  --color-on-surface: 1 25 62;
+  --color-on-surface-variant: 100 103 111;
+  --color-outline: 100 103 111;
+  --color-outline-variant: 224 226 235;
+
+  --color-success: 0 109 48;
+  --color-on-success: 255 255 255;
+  --color-success-container: 197 255 202;
+  --color-on-success-container: 0 33 10;
+
+  --color-error: 186 26 26;
+  --color-on-error: 255 255 255;
+  --color-error-container: 255 218 214;
+  --color-on-error-container: 65 0 2;
+
+  --color-info: 0 57 181;
+  --color-on-info: 255 255 255;
+  --color-info-container: 220 225 255;
+  --color-on-info-container: 0 21 81;
+}
+
+html.dark {
+  color-scheme: dark;
+  --color-investor-navy: 0 0 0;
+  --color-signal-amber: 243 165 61;
+  --color-slate-grey: 184 184 184;
+  --color-pure-white: 255 255 255;
+
+  --color-primary: 255 255 255;
+  --color-on-primary: 0 0 0;
+  --color-primary-container: 21 21 21;
+  --color-on-primary-container: 255 255 255;
+
+  --color-secondary: 243 165 61;
+  --color-on-secondary: 0 0 0;
+  --color-secondary-container: 38 26 8;
+  --color-on-secondary-container: 243 165 61;
+
+  --color-surface: 0 0 0;
+  --color-surface-dim: 21 21 21;
+  --color-surface-container-lowest: 0 0 0;
+  --color-surface-container-low: 21 21 21;
+  --color-surface-container: 21 21 21;
+  --color-surface-container-high: 38 38 38;
+
+  --color-on-surface: 255 255 255;
+  --color-on-surface-variant: 184 184 184;
+  --color-outline: 140 140 140;
+  --color-outline-variant: 48 48 48;
+
+  --color-success: 74 222 128;
+  --color-on-success: 0 0 0;
+  --color-success-container: 12 36 20;
+  --color-on-success-container: 134 239 172;
+
+  --color-error: 248 113 113;
+  --color-on-error: 0 0 0;
+  --color-error-container: 43 15 15;
+  --color-on-error-container: 252 165 165;
+
+  --color-info: 184 184 184;
+  --color-on-info: 0 0 0;
+  --color-info-container: 21 21 21;
+  --color-on-info-container: 255 255 255;
+}
+
+/* Logo switching for light/dark headers */
+.logo-dark {
+  display: none;
+}
+html.dark .logo-light {
+  display: none;
+}
+html.dark .logo-dark {
+  display: block;
+}
+
+/* Global Amber (#F3A53D) Focus & Selection Accents */
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: #F3A53D !important;
+  outline: 2px solid #F3A53D;
+  outline-offset: 0px;
+}
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid #F3A53D;
+  outline-offset: 2px;
+}
+input[type="checkbox"]:checked,
+input[type="radio"]:checked {
+  background-color: #F3A53D !important;
+  border-color: #F3A53D !important;
+  color: #01193E !important;
+}
+aside nav a[class*="bg-on-primary/15"] {
+  border-left: 3px solid #F3A53D;
+}
+
+/* Dark mode structural overrides for dark-navy sidebars & footers */
+html.dark aside.bg-primary,
+html.dark footer.bg-primary {
+  background-color: #000000 !important;
+  color: #FFFFFF !important;
+}
+html.dark aside.bg-primary {
+  border-right: 1px solid #303030;
+}
+html.dark footer.bg-primary {
+  border-top: 1px solid #303030;
+}
+html.dark aside.bg-primary .text-primary-container,
+html.dark footer.bg-primary .text-primary-container {
+  color: #B8B8B8 !important;
+}
+html.dark aside.bg-primary .text-primary-container:hover,
+html.dark footer.bg-primary .text-primary-container:hover {
+  color: #FFFFFF !important;
+}
+html.dark aside.bg-primary .text-on-primary,
+html.dark footer.bg-primary .text-on-primary {
+  color: #FFFFFF !important;
+}
+html.dark aside.bg-primary [class*="bg-on-primary/"] {
+  background-color: #151515 !important;
+}
+html.dark aside.bg-primary [class*="border-on-primary/"] {
+  border-color: #303030 !important;
+}
+
+/* Dark mode form controls */
+html.dark input[type="text"],
+html.dark input[type="search"],
+html.dark input[type="email"],
+html.dark input[type="password"],
+html.dark select,
+html.dark textarea {
+  background-color: #151515;
+  color: #FFFFFF;
+  border-color: #303030;
+}
+html.dark input[type="checkbox"],
+html.dark input[type="radio"] {
+  background-color: #151515;
+  border-color: #484848;
+}
+html.dark input[type="checkbox"]:checked,
+html.dark input[type="radio"]:checked {
+  background-color: #F3A53D !important;
+  border-color: #F3A53D !important;
+  color: #000000 !important;
+}
+
+/* Theme switcher active state — Amber #F3A53D */
+.theme-switch-btn[aria-pressed="true"] {
+  background-color: #F3A53D;
+  color: #01193E;
+  font-weight: 700;
+}
+html.dark .theme-switch-btn[aria-pressed="true"] {
+  background-color: #F3A53D;
+  color: #000000;
+}
+.theme-switch-btn[aria-pressed="false"] {
+  color: rgb(var(--color-on-surface-variant));
+}
+.theme-switch-btn[aria-pressed="false"]:hover {
+  color: rgb(var(--color-on-surface));
+}
+
+/* ==========================================================================
+   ASKHolder YouTube-Style Monochrome Skeleton Loading System
+   ========================================================================== */
+:root {
+  --skeleton-bg: #E6E8EF;
+  --skeleton-bg-alt: #F1F3F8;
+}
+html.dark {
+  --skeleton-bg: #252525;
+  --skeleton-bg-alt: #151515;
+}
+
+@keyframes ask-skeleton-pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}
+
+.ask-skel {
+  background-color: var(--skeleton-bg);
+  border-radius: 6px;
+  animation: ask-skeleton-pulse 1.6s ease-in-out infinite;
+  pointer-events: none;
+  user-select: none;
+}
+
+.ask-skel-surface {
+  background-color: var(--skeleton-bg-alt);
+}
+
+.ask-skel-circle {
+  border-radius: 9999px;
+}
+
+.ask-skel-pill {
+  border-radius: 9999px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ask-skel {
+    animation: none !important;
+    opacity: 0.85;
+  }
+}
+
+/* ==========================================================================
+   ASKHolder Global Smooth Scrolling & Anchor Offset
+   ========================================================================== */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 96px;
+  -webkit-overflow-scrolling: touch;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+}
+
+
+</style>
+  <script>
+    (function () {
+      var saved = localStorage.getItem('askholder-theme') || 'light';
+      var isDark = saved === 'dark' || (saved === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      if (isDark) document.documentElement.classList.add('dark');
+    })();
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface-container-low text-on-surface font-body min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Company IR Sidebar -->
+  <aside class="hidden lg:flex w-64 min-h-[1024px] bg-primary text-on-primary flex-col justify-between p-gutter-lg shrink-0" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div class="flex flex-col gap-gutter-xl">
+      <a href="../public-homepage/PublicHomepage.html" class="block py-1" aria-label="ASKHolder Home">
+        <img src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNTE2IiBoZWlnaHQ9IjQwMiIgdmlld0JveD0iMCAwIDE1MTYgNDAyIj4KICA8dGl0bGU+QVNLSG9sZGVyIGxvZ288L3RpdGxlPgogIDxkZXNjPkN1c3RvbSBBU0tIb2xkZXIgbG9nbywgdmVjdG9yLXRyYWNlZCBmcm9tIGFwcHJvdmVkIGFydHdvcmsuIFRleHQgaXMgb3V0bGluZWQgYXMgcGF0aHMuPC9kZXNjPgogIDxwYXRoIGQ9Ik0gMTM0MSAzNzAgTCAxMzM4IDM2OCBMIDEzMzUgMzcwIEwgMTMzNSAzNzMgTCAxMzM5IDM3NCBMIDEzNDEgMzcyIFogTSA3MDAgMzY4IEwgNjk4IDM3MCBMIDY5OCAzNzMgTCA3MDMgMzc0IEwgNzA0IDM3MCBaIE0gNjU2IDM0NSBMIDY1NCAzNDcgTCA2NTQgMzcyIEwgNjU2IDM3NCBMIDY3NCAzNzQgTCA2NzUgMzcwIEwgNjYwIDM3MCBMIDY1OSAzNjkgTCA2NTkgMzYzIEwgNjYxIDM2MSBMIDY3MiAzNjEgTCA2NzMgMzU5IEwgNjcxIDM1NyBMIDY2MCAzNTcgTCA2NTkgMzUxIEwgNjYxIDM0OSBMIDY3NCAzNDkgTCA2NzUgMzQ2IEwgNjc0IDM0NSBaIE0gNjE0IDM0NiBMIDYwOSAzNTAgTCA2MDYgMzU4IEwgNjA3IDM2NSBMIDYwOSAzNjkgTCA2MTYgMzc0IEwgNjI2IDM3NCBMIDYzMiAzNzAgTCA2MzIgMzY4IEwgNjI5IDM2NiBMIDYyNCAzNzAgTCA2MTkgMzcwIEwgNjE1IDM2OCBMIDYxMiAzNjQgTCA2MTIgMzU1IEwgNjE5IDM0OSBMIDYyMyAzNDkgTCA2MjggMzUyIEwgNjMwIDM1MiBMIDYzMiAzNDkgTCA2MjYgMzQ1IFogTSA1ODAgMzQ1IEwgNTc5IDM0NyBMIDU3OSAzNzIgTCA1ODAgMzc0IEwgNTgzIDM3NCBMIDU4NSAzNzIgTCA1ODUgMzQ3IEwgNTgzIDM0NSBaIE0gNTM4IDM0NSBMIDUzNCAzNDcgTCA1MjkgMzUzIEwgNTI4IDM1NiBMIDUyOSAzNjYgTCA1MzQgMzcyIEwgNTM4IDM3NCBMIDU0OCAzNzQgTCA1NTIgMzcyIEwgNTU3IDM2NiBMIDU1OCAzNjIgTCA1NTcgMzUzIEwgNTUyIDM0NyBMIDU0OCAzNDUgWiBNIDU0MSAzNDkgTCA1NDUgMzQ5IEwgNTQ5IDM1MSBMIDU1MiAzNTUgTCA1NTMgMzU5IEwgNTUxIDM2NiBMIDU0NSAzNzAgTCA1MzggMzY5IEwgNTMzIDM2MiBMIDUzMyAzNTcgTCA1MzUgMzUzIFogTSA0ODMgMzQ1IEwgNDgyIDM0OCBMIDQ5MyAzNzMgTCA0OTggMzc0IEwgNTEwIDM0NyBMIDUwOCAzNDUgTCA1MDYgMzQ1IEwgNTA0IDM0NyBMIDUwMyAzNTIgTCA0OTYgMzY2IEwgNDk0IDM2NCBMIDQ4NyAzNDYgWiBNIDQxNCAzNDUgTCA0MTMgMzQ2IEwgNDEzIDM3MyBMIDQxNyAzNzQgTCA0MTggMzczIEwgNDE4IDM2NCBMIDQyNCAzNjMgTCA0MzIgMzc0IEwgNDM2IDM3NCBMIDQzNyAzNzIgTCA0MzEgMzYzIEwgNDM2IDM1NyBMIDQzNSAzNDkgTCA0MjkgMzQ1IFogTSA0MTggMzUwIEwgNDE5IDM0OSBMIDQyNyAzNDkgTCA0MzAgMzUxIEwgNDMxIDM1NSBMIDQyOCAzNTkgTCA0MTkgMzU5IEwgNDE4IDM1OCBaIE0gMzY3IDM0NSBMIDM2NiAzNDcgTCAzNjYgMzYzIEwgMzY4IDM3MCBMIDM3MyAzNzQgTCAzODYgMzczIEwgMzg5IDM3MCBMIDM5MSAzNjUgTCAzOTEgMzQ3IEwgMzkwIDM0NSBMIDM4NiAzNDYgTCAzODYgMzY1IEwgMzgxIDM3MCBMIDM3NyAzNzAgTCAzNzIgMzY2IEwgMzcxIDM0NSBaIE0gMzIzIDM0NiBMIDMxOSAzNDkgTCAzMTYgMzU0IEwgMzE1IDM1OSBMIDMxNyAzNjcgTCAzMjEgMzcyIEwgMzI1IDM3NCBMIDMzOCAzNzMgTCAzNDEgMzcxIEwgMzQ1IDM2NSBMIDM0NiAzNTggTCAzNDQgMzUyIEwgMzQxIDM0OCBMIDMzNSAzNDUgWiBNIDMyOSAzNDkgTCAzMzUgMzUwIEwgMzQwIDM1NiBMIDM0MCAzNjMgTCAzMzMgMzcwIEwgMzI2IDM2OSBMIDMyMSAzNjMgTCAzMjIgMzU0IEwgMzI2IDM1MCBaIE0gMjczIDM0NSBMIDI3MiAzNDggTCAyODEgMzYxIEwgMjgyIDM3MyBMIDI4NSAzNzQgTCAyODcgMzcyIEwgMjg3IDM2MSBMIDI5NyAzNDcgTCAyOTUgMzQ1IEwgMjkzIDM0NSBMIDI4NCAzNTcgTCAyNzcgMzQ2IFogTSAxMjQ0IDM0NCBMIDEyNDMgMzQ1IEwgMTI0MyAzNzMgTCAxMjQ0IDM3NCBMIDEyNDggMzczIEwgMTI0OCAzNjQgTCAxMjQ5IDM2MyBMIDEyNTUgMzYzIEwgMTI2MyAzNzQgTCAxMjY2IDM3NCBMIDEyNjcgMzcxIEwgMTI2MiAzNjMgTCAxMjY3IDM1NyBMIDEyNjYgMzQ3IEwgMTI2MSAzNDQgWiBNIDEyNDggMzUwIEwgMTI1MCAzNDggTCAxMjU4IDM0OCBMIDEyNjIgMzUxIEwgMTI2MiAzNTUgTCAxMjU3IDM1OSBMIDEyNTAgMzU5IEwgMTI0OCAzNTcgWiBNIDExOTggMzQ0IEwgMTE5NyAzNDUgTCAxMTk3IDM3MyBMIDExOTggMzc0IEwgMTIxOCAzNzQgTCAxMjE5IDM3MCBMIDEyMTcgMzY5IEwgMTIwNSAzNjkgTCAxMjA0IDM3MCBMIDEyMDIgMzY4IEwgMTIwMyAzNjEgTCAxMjE1IDM2MSBMIDEyMTYgMzYwIEwgMTIxNSAzNTYgTCAxMjAzIDM1NiBMIDEyMDIgMzQ5IEwgMTIwMyAzNDggTCAxMjE4IDM0OCBMIDEyMTkgMzQ1IEwgMTIxOCAzNDQgWiBNIDkxNSAzNDQgTCA5MTQgMzQ1IEwgOTE0IDM3MyBMIDkxNSAzNzQgTCA5MTkgMzczIEwgOTE5IDM2NCBMIDkyMCAzNjMgTCA5MjYgMzYzIEwgOTMxIDM3MSBMIDkzNCAzNzQgTCA5MzcgMzc0IEwgOTM4IDM3MSBMIDkzMiAzNjIgTCA5MzcgMzU3IEwgOTM4IDM1NCBMIDkzNyAzNDggTCA5MzIgMzQ0IFogTSA5MTkgMzQ5IEwgOTIwIDM0OCBMIDkyOSAzNDggTCA5MzMgMzUyIEwgOTMzIDM1NCBMIDkzMCAzNTggTCA5MjEgMzU5IEwgOTE5IDM1NyBaIE0gODg2IDM0NCBMIDg4NSAzNDUgTCA4ODUgMzczIEwgODg5IDM3NCBMIDg5MCAzNzMgTCA4OTAgMzQ0IFogTSA4NDIgMzQ0IEwgODQxIDM0NSBMIDg0MSAzNzMgTCA4NDIgMzc0IEwgODYxIDM3NCBMIDg2MiAzNzAgTCA4NDcgMzcwIEwgODQ2IDM2OSBMIDg0NiAzNjIgTCA4NDcgMzYxIEwgODU5IDM2MSBMIDg2MCAzNjAgTCA4NjAgMzU3IEwgODU4IDM1NiBMIDg1NyAzNTcgTCA4NTYgMzU2IEwgODQ5IDM1NiBMIDg0OCAzNTcgTCA4NDYgMzU1IEwgODQ2IDM0OSBMIDg0NyAzNDggTCA4NjEgMzQ4IEwgODYyIDM0NSBMIDg2MSAzNDQgWiBNIDc5NSAzNDQgTCA3OTQgMzQ1IEwgNzk0IDM3MyBMIDc5NSAzNzQgTCA3OTkgMzczIEwgNzk5IDM2MiBMIDgwMCAzNjEgTCA4MTIgMzYxIEwgODEzIDM2MiBMIDgxMyAzNzIgTCA4MTUgMzc0IEwgODE3IDM3NCBMIDgxOSAzNzEgTCA4MTggMzcwIEwgODE4IDM0NSBMIDgxNyAzNDQgTCA4MTMgMzQ1IEwgODEzIDM1NSBMIDgxMSAzNTcgTCA4MTAgMzU2IEwgODAxIDM1NyBMIDc5OSAzNTUgTCA3OTkgMzQ1IFogTSA3NTEgMzQ0IEwgNzUwIDM0NSBMIDc1MSAzNDggTCA3NTggMzQ4IEwgNzU5IDM0OSBMIDc1OSAzNzMgTCA3NjMgMzc0IEwgNzY0IDM3MyBMIDc2NCAzNTAgTCA3NjYgMzQ4IEwgNzczIDM0OCBMIDc3NCAzNDYgTCA3NzMgMzQ0IFogTSAxMjk5IDM0MyBMIDEyOTQgMzQ1IEwgMTI5MSAzNDggTCAxMjkxIDM1NiBMIDEyOTcgMzYwIEwgMTMwNSAzNjIgTCAxMzA4IDM2NSBMIDEzMDggMzY3IEwgMTMwNSAzNzAgTCAxMjk4IDM3MCBMIDEyOTIgMzY2IEwgMTI5MCAzNjcgTCAxMjkwIDM3MCBMIDEyOTYgMzc0IEwgMTMwNiAzNzQgTCAxMzExIDM3MSBMIDEzMTMgMzY3IEwgMTMxMyAzNjMgTCAxMzA5IDM1OCBMIDEyOTggMzU1IEwgMTI5NiAzNTMgTCAxMjk2IDM1MCBMIDEzMDEgMzQ3IEwgMTMwOCAzNTAgTCAxMzExIDM1MCBMIDEzMTIgMzQ3IEwgMTMwNyAzNDQgWiBNIDExNzUgMzQ1IEwgMTE3MiAzNDMgTCAxMTcwIDM0NCBMIDExNjUgMzU5IEwgMTE2MiAzNjQgTCAxMTU4IDM1NiBMIDExNTUgMzQ1IEwgMTE1MiAzNDMgTCAxMTUwIDM0NCBMIDExNDQgMzYyIEwgMTE0MiAzNjQgTCAxMTM1IDM0NSBMIDExMzEgMzQ0IEwgMTEzMCAzNDggTCAxMTM2IDM2MiBMIDExMzkgMzczIEwgMTE0MyAzNzQgTCAxMTQ1IDM3MiBMIDExNTAgMzU3IEwgMTE1MiAzNTUgTCAxMTU0IDM1NyBMIDExNjAgMzc0IEwgMTE2NCAzNzQgWiBNIDEwOTQgMzQzIEwgMTA4NyAzNDggTCAxMDg2IDM1MSBMIDEwODcgMzU2IEwgMTA5MyAzNjAgTCAxMTAxIDM2MiBMIDExMDQgMzY2IEwgMTEwMCAzNzAgTCAxMDk1IDM3MCBMIDEwODggMzY2IEwgMTA4NiAzNjggTCAxMDg2IDM3MCBMIDEwOTIgMzc0IEwgMTEwMiAzNzQgTCAxMTA4IDM3MCBMIDExMDkgMzYyIEwgMTEwMyAzNTcgTCAxMDk0IDM1NSBMIDEwOTIgMzUzIEwgMTA5MiAzNTAgTCAxMDk3IDM0NyBMIDExMDYgMzUwIEwgMTEwNyAzNDYgTCAxMTAwIDM0MyBaIE0gMTAzNyAzNDQgTCAxMDM3IDM2NiBMIDEwMzYgMzY3IEwgMTAzNyAzNzMgTCAxMDQwIDM3NCBMIDEwNDIgMzcyIEwgMTA0MiAzNTUgTCAxMDQzIDM1NCBMIDEwNTUgMzcwIEwgMTA1OSAzNzQgTCAxMDYxIDM3NCBMIDEwNjMgMzcyIEwgMTA2MyAzNDYgTCAxMDYyIDM0NCBMIDEwNTggMzQ0IEwgMTA1NyAzNjIgTCAxMDU2IDM2MyBMIDEwNDIgMzQ0IEwgMTA0MCAzNDMgWiBNIDk5OSAzNDMgTCA5OTcgMzQ1IEwgOTg4IDM2NSBMIDk4NiAzNzMgTCA5ODkgMzc0IEwgOTkzIDM2NyBMIDEwMDcgMzY3IEwgMTAxMCAzNzMgTCAxMDEzIDM3NCBMIDEwMTUgMzczIEwgMTAxNSAzNzEgTCAxMDAzIDM0NCBaIE0gMTAwMCAzNTEgTCAxMDA1IDM2MCBMIDEwMDQgMzYyIEwgOTk2IDM2MiBMIDk5NSAzNjEgWiBNIDE0ODMgMTU5IEwgMTQ3MyAxNTYgTCAxNDY0IDE1NiBMIDE0NTIgMTU5IEwgMTQ0MSAxNjUgTCAxNDMyIDE3NCBMIDE0MjkgMTgwIEwgMTQyNyAxNzkgTCAxNDI3IDE3MCBMIDE0MjQgMTY0IEwgMTQxNyAxNTkgTCAxNDAzIDE1OCBMIDEzOTQgMTYzIEwgMTM5MSAxNzAgTCAxMzkxIDI4NiBMIDEzOTQgMjk0IEwgMTM5OSAyOTkgTCAxNDAxIDI5OCBMIDE0MDIgMzAwIEwgMTQwNSAyOTkgTCAxNDIxIDMwMCBMIDE0MjkgMjk0IEwgMTQzMSAyOTAgTCAxNDMxIDIxOSBMIDE0MzMgMjEwIEwgMTQzOCAyMDIgTCAxNDQ4IDE5NSBMIDE0NTYgMTkzIEwgMTQ3OSAxOTMgTCAxNDg0IDE5MSBMIDE0ODggMTg3IEwgMTQ5MCAxODMgTCAxNDkwIDE2OCBMIDE0ODggMTY0IFogTSAxMjg4IDE1OSBMIDEyNzUgMTY0IEwgMTI2NyAxNjkgTCAxMjU0IDE4MiBMIDEyNDUgMTk4IEwgMTI0MCAyMTcgTCAxMjQwIDI0MiBMIDEyNDYgMjYzIEwgMTI1NSAyNzggTCAxMjY2IDI4OSBMIDEyODQgMjk5IEwgMTMwMCAzMDMgTCAxMzIzIDMwMyBMIDEzMzUgMzAxIEwgMTM0NyAyOTcgTCAxMzYzIDI4OCBMIDEzNjkgMjgyIEwgMTM3MSAyNzggTCAxMzcxIDI2OCBMIDEzNjUgMjYwIEwgMTM1OSAyNTcgTCAxMzUwIDI1NyBMIDEzMzYgMjY3IEwgMTMyOSAyNzAgTCAxMzIxIDI3MiBMIDEzMDcgMjcyIEwgMTI5NiAyNjggTCAxMjg0IDI1NyBMIDEyODAgMjQ3IEwgMTI4MCAyNDIgTCAxMjgxIDI0MSBMIDEzNjggMjQxIEwgMTM3MSAyNDAgTCAxMzc3IDIzMyBMIDEzNzcgMjE1IEwgMTM3MiAxOTcgTCAxMzY3IDE4NyBMIDEzNTkgMTc2IEwgMTM1MSAxNjkgTCAxMzM5IDE2MiBMIDEzMjcgMTU4IEwgMTMxNSAxNTYgTCAxMzA0IDE1NiBaIE0gMTI3OCAyMTQgTCAxMjc5IDIxMyBMIDEyODAgMjE0IEwgMTI3OSAyMTUgWiBNIDEyODAgMjEwIEwgMTI4NSAxOTkgTCAxMjk1IDE5MCBMIDEzMDQgMTg3IEwgMTMxNiAxODcgTCAxMzI0IDE5MCBMIDEzMzQgMTk5IEwgMTMzOCAyMDcgTCAxMzM5IDIxNSBMIDEzMzggMjE2IEwgMTI4MSAyMTYgWiBNIDkzNiAxNTcgTCA5MjQgMTYwIEwgOTExIDE2NiBMIDkwNCAxNzEgTCA4OTAgMTg3IEwgODg0IDE5OSBMIDg4MCAyMTQgTCA4NzkgMjM5IEwgODgxIDI1MCBMIDg4NCAyNjAgTCA4OTIgMjc1IEwgOTA0IDI4OCBMIDkxMSAyOTMgTCA5MjEgMjk4IEwgOTM5IDMwMyBMIDk2NyAzMDIgTCA5ODAgMjk4IEwgOTkzIDI5MSBMIDEwMDUgMjgwIEwgMTAxMCAyNzMgTCAxMDE2IDI2MSBMIDEwMjAgMjQ3IEwgMTAyMSAyNDAgTCAxMDIwIDIxNSBMIDEwMTIgMTkyIEwgMTAwNSAxODEgTCA5OTUgMTcxIEwgOTgyIDE2MyBMIDk2OCAxNTggTCA5NTUgMTU2IFogTSA5MTggMjQwIEwgOTE5IDIzOSBMIDkyMCAyNDAgTCA5MTkgMjQxIFogTSA5MTcgMjI1IEwgOTE4IDIyNCBMIDkxOSAyMjUgTCA5MTggMjI2IFogTSA5NDMgMTkwIEwgOTU3IDE5MCBMIDk2NiAxOTQgTCA5NzQgMjAyIEwgOTc3IDIwNyBMIDk4MSAyMjEgTCA5ODEgMjM5IEwgOTc3IDI1MiBMIDk2OSAyNjMgTCA5NjMgMjY3IEwgOTU3IDI2OSBMIDk0NCAyNjkgTCA5MzQgMjY1IEwgOTI0IDI1NCBMIDkxOSAyMzggTCA5MTkgMjIwIEwgOTIyIDIwOSBMIDkzMCAxOTcgTCA5MzcgMTkyIFogTSA3MjAgMTE1IEwgNzE2IDExOSBMIDcxNCAxMjQgTCA3MTQgMjg4IEwgNzE3IDI5NCBMIDcyNSAzMDAgTCA3NDQgMzAwIEwgNzUyIDI5NCBMIDc1NSAyODcgTCA3NTUgMjIyIEwgNzU2IDIyMSBMIDgxNiAyMjEgTCA4MjMgMjIwIEwgODI1IDIyMiBMIDgyNSAyODcgTCA4MjggMjk0IEwgODM2IDMwMCBMIDg0NSAzMDAgTCA4NDYgMjk5IEwgODU1IDMwMCBMIDg1OSAyOTggTCA4NjMgMjk0IEwgODY2IDI4NiBMIDg2NiAxMjcgTCA4NjIgMTE3IEwgODU0IDExMiBMIDgzNyAxMTIgTCA4MzEgMTE1IEwgODI2IDEyMSBMIDgyNSAxMjQgTCA4MjUgMTg0IEwgODI0IDE4NSBMIDc1NiAxODUgTCA3NTUgMTg0IEwgNzU1IDEyNiBMIDc1MyAxMjAgTCA3NDcgMTE0IEwgNzQyIDExMiBMIDcyNiAxMTIgWiBNIDg2NCAyNTggTCA4NjUgMjU3IEwgODY2IDI1OCBMIDg2NSAyNTkgWiBNIDg2NCAyMzggTCA4NjUgMjM3IEwgODY2IDIzOSBMIDg2NSAyNDAgWiBNIDg2NCAyMTQgTCA4NjUgMjEzIEwgODY2IDIxNCBMIDg2NSAyMTUgWiBNIDEyMTggMTA2IEwgMTIwMCAxMDUgTCAxMTkzIDEwOSBMIDExODkgMTE3IEwgMTE4OSAxNzIgTCAxMTg4IDE3MyBMIDExNzYgMTYzIEwgMTE2NCAxNTggTCAxMTU1IDE1NiBMIDExMzQgMTU3IEwgMTEyNSAxNjAgTCAxMTExIDE2OCBMIDExMDEgMTc4IEwgMTA5MiAxOTMgTCAxMDg3IDIwOCBMIDEwODUgMjIyIEwgMTA4NiAyNDMgTCAxMDkxIDI2MiBMIDExMDIgMjgxIEwgMTExNSAyOTMgTCAxMTI4IDMwMCBMIDExNDAgMzAzIEwgMTE2MSAzMDIgTCAxMTc2IDI5NSBMIDExODYgMjg2IEwgMTE5MCAyODAgTCAxMTkxIDI4NyBMIDExOTQgMjk0IEwgMTIwMSAzMDAgTCAxMjE4IDMwMCBMIDEyMjMgMjk3IEwgMTIyNiAyOTMgTCAxMjI3IDI5MCBMIDEyMjcgMTE5IEwgMTIyMyAxMTAgWiBNIDExMzkgMzAyIEwgMTE0MCAzMDEgTCAxMTQxIDMwMiBMIDExNDAgMzAzIFogTSAxMTI1IDIxMyBMIDExMjYgMjEyIEwgMTEyNyAyMTMgTCAxMTI2IDIxNCBaIE0gMTE1MSAxODggTCAxMTY1IDE4OCBMIDExNzYgMTkzIEwgMTE4NSAyMDMgTCAxMTkwIDIxNyBMIDExOTAgMjM5IEwgMTE4NSAyNTMgTCAxMTc2IDI2MyBMIDExNjkgMjY3IEwgMTE2MSAyNjkgTCAxMTQ5IDI2OCBMIDExMzkgMjYzIEwgMTEzMCAyNTMgTCAxMTI1IDIzOCBMIDExMjUgMjE5IEwgMTEyNyAyMTEgTCAxMTMyIDIwMSBMIDExNDAgMTkzIFogTSAxMDQ1IDEwNSBMIDEwMzcgMTEwIEwgMTAzNCAxMTcgTCAxMDM0IDI4NyBMIDEwMzYgMjkzIEwgMTA0MSAyOTggTCAxMDQ1IDMwMCBMIDEwNDcgMjk5IEwgMTA2MyAzMDAgTCAxMDcwIDI5NSBMIDEwNzMgMjg4IEwgMTA3MyAyNjQgTCAxMDcyIDI2MyBMIDEwNzIgMTIwIEwgMTA2OSAxMTIgTCAxMDYyIDEwNiBaIE0gNjg2IDQwIEwgNjc3IDM2IEwgNjY1IDM2IEwgNjUyIDQyIEwgNTU0IDEzOCBMIDU1MyAxMzcgTCA1NTMgNTkgTCA1NDkgNDkgTCA1NDIgNDIgTCA1MzYgMzkgTCA1MjQgMzggTCA1MTIgNDMgTCA1MDYgNTAgTCA1MDMgNTggTCA1MDMgMjk5IEwgNTA2IDMwOCBMIDUxNCAzMTYgTCA1MjAgMzE5IEwgNTI2IDMyMCBMIDUzOCAzMTggTCA1NDkgMzA5IEwgNTUzIDI5OSBMIDU1MyAyMzQgTCA1NTQgMjMzIEwgNjQxIDMxNiBMIDY0OCAzMTkgTCA2NjIgMzE5IEwgNjcxIDMxNSBMIDY3OCAzMDggTCA2ODEgMzAwIEwgNjgxIDI4OCBMIDY3NSAyNzcgTCA1ODQgMTkwIEwgNjk1IDgxIEwgNzAwIDcwIEwgNzAwIDU5IEwgNjk1IDQ4IFogTSA1MjYgMzE5IEwgNTI3IDMxOCBMIDUzMCAzMTkgTCA1MjkgMzIwIFogTSA1MzQgMzE4IEwgNTM1IDMxNyBMIDUzNiAzMTggTCA1MzUgMzE5IFogTSA2ODEgOTMgTCA2ODIgOTIgTCA2ODMgOTMgTCA2ODIgOTQgWiBNIDY5MyA4MSBMIDY5NCA4MCBMIDY5NSA4MSBMIDY5NCA4MiBaIE0gNjk4IDYwIEwgNjk5IDU5IEwgNzAwIDYxIEwgNjk5IDYyIFogTSA2ODYgNjAgTCA2ODYgNzAgTCA2ODQgNzQgTCA2MDIgMTU0IEwgNTk3IDE1NiBMIDU5MCAxNTYgTCA1ODEgMTUxIEwgNTc3IDE0MyBMIDU3OSAxMzQgTCA2NjEgNTIgTCA2NjggNDkgTCA2NzMgNDkgTCA2ODAgNTIgWiBNIDI3IDMwMiBMIDMxIDMxMiBMIDM3IDMxOCBMIDQ1IDMyMiBMIDU2IDMyMyBMIDYxIDMyMiBMIDY5IDMxOCBMIDc2IDMxMSBMIDEwNyAyNDggTCAxMDcgMjQ2IEwgMTEzIDIzNiBMIDExOCAyNDAgTCAyNDggMjQwIEwgMjU0IDIzNiBMIDI5MSAzMTEgTCAyOTYgMzE3IEwgMzA1IDMyMiBMIDMxNyAzMjMgTCAzMjggMzE5IEwgMzM3IDMwOSBMIDMzOCAzMDMgTCAzNDAgMzAwIEwgMzQ1IDMwMyBMIDM2NyAzMTEgTCAzODkgMzE1IEwgNDEzIDMxNSBMIDQzMSAzMTEgTCA0NDQgMzA2IEwgNDU2IDI5OSBMIDQ3MSAyODYgTCA0NzkgMjc1IEwgNDg1IDI2MyBMIDQ4OSAyNDkgTCA0OTAgMjMzIEwgNDg4IDIyMCBMIDQ4NCAyMDggTCA0NzUgMTk0IEwgNDY4IDE4NyBMIDQ1NCAxNzcgTCA0MzAgMTY2IEwgMzg1IDE1MSBMIDM3MSAxNDQgTCAzNjYgMTM3IEwgMzY2IDEyOSBMIDM3MSAxMjEgTCAzNzggMTE2IEwgMzg1IDExMyBMIDM5MyAxMTEgTCA0MTQgMTExIEwgNDMyIDExNiBMIDQ0NiAxMjMgTCA0NTggMTMxIEwgNDcxIDEzMiBMIDQ4MCAxMjcgTCA0ODYgMTE4IEwgNDg3IDEwNiBMIDQ4NSAxMDAgTCA0ODAgOTMgTCA0NzMgODcgTCA0NTQgNzYgTCA0MzUgNjkgTCA0MTMgNjUgTCAzOTIgNjUgTCAzNzYgNjggTCAzNTcgNzUgTCAzNDEgODUgTCAzMjkgOTcgTCAzMjMgMTA2IEwgMzE5IDExNCBMIDMxNSAxMjcgTCAzMTUgMTM1IEwgMzE0IDEzNiBMIDMxNSAxNDggTCAzMTggMTU5IEwgMzIzIDE2OCBMIDMzMCAxNzYgTCAzMzkgMTgzIEwgMzU0IDE5MSBMIDQwNyAyMTAgTCA0MjMgMjE3IEwgNDI5IDIyMSBMIDQzOCAyMzEgTCA0MzkgMjQ1IEwgNDM1IDI1NCBMIDQyNyAyNjIgTCA0MTYgMjY4IEwgNDAwIDI3MSBMIDM4NiAyNzAgTCAzNzEgMjY2IEwgMzYxIDI2MSBMIDM0NSAyNTAgTCAzMzMgMjUwIEwgMzI2IDI1NCBMIDMyMiAyNTkgTCAzMjAgMjU3IEwgMzAzIDIyMyBMIDMwMyAyMjEgTCAyMTIgNDEgTCAyMDIgMzIgTCAxODkgMjcgTCAxNzcgMjcgTCAxNjcgMzAgTCAxNjAgMzQgTCAxNTAgNDUgTCAxNDIgNjMgTCAzMiAyODMgTCAyOCAyODkgWiBNIDM4OCAzMTQgTCAzODkgMzEzIEwgMzkwIDMxNCBMIDM4OSAzMTUgWiBNIDM2NiAzMTAgTCAzNjcgMzA5IEwgMzY4IDMxMCBMIDM2NyAzMTEgWiBNIDM2MyAzMDkgTCAzNjQgMzA4IEwgMzY1IDMwOSBMIDM2NCAzMTAgWiBNIDQ4MCAyNjkgTCA0ODEgMjY4IEwgNDgyIDI2OSBMIDQ4MSAyNzAgWiBNIDQ4MSAyNjcgTCA0ODIgMjY2IEwgNDgzIDI2NyBMIDQ4MiAyNjggWiBNIDQ4MiAyNjUgTCA0ODMgMjY0IEwgNDg0IDI2NSBMIDQ4MyAyNjYgWiBNIDI0OCAxMTYgTCAyNDkgMTE1IEwgMjUwIDExNiBMIDI0OSAxMTcgWiBNIDE4MiA5MSBMIDE5NiAxMTYgTCAyMDkgMTQ0IEwgMjE1IDE0NSBMIDIyMSAxNDggTCAyMjggMTU4IEwgMjI5IDE2NCBMIDIyOCAxNzAgTCAyMjUgMTc2IEwgMjM3IDE5OSBMIDIzNiAyMDEgTCAxMzEgMjAxIEwgMTMwIDIwMCBMIDEzOCAxODMgTCAxMzEgMTgwIEwgMTI2IDE3NSBMIDEyMyAxNjggTCAxMjQgMTU4IEwgMTI2IDE1NCBMIDEzMiAxNDggTCAxMzYgMTQ2IEwgMTU3IDE0MyBaIiBmaWxsPSIjRkZGRkZGIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiLz4gPHBhdGggZD0iTSAxMjUgMTYwIEwgMTI2IDE3MiBMIDEzMiAxNzkgTCAxNDMgMTgzIEwgMTYxIDE4MyBMIDE2MiAxODQgTCAxNjIgMTk1IEwgMTY4IDE5MSBMIDE3NiAxODMgTCAyMDkgMTgzIEwgMjE3IDE4MSBMIDIyNCAxNzUgTCAyMjcgMTY3IEwgMjI2IDE1NyBMIDIyMyAxNTIgTCAyMTggMTQ4IEwgMjA2IDE0NSBMIDE5OSAxNDUgTCAxOTggMTQ2IEwgMTk2IDE0NSBMIDE0MiAxNDYgTCAxMzIgMTUwIEwgMTI4IDE1NCBaIE0gMTk2IDE1OSBMIDE5OSAxNTkgTCAyMDMgMTY0IEwgMjAzIDE2NiBMIDE5OSAxNzAgTCAxOTYgMTcwIEwgMTkyIDE2NyBMIDE5MiAxNjMgWiBNIDE3MiAxNjIgTCAxNzYgMTU5IEwgMTc5IDE1OSBMIDE4MiAxNjEgTCAxODMgMTY2IEwgMTgxIDE2OSBMIDE3NiAxNzAgTCAxNzIgMTY3IFogTSAxNTUgMTU5IEwgMTU5IDE1OSBMIDE2MyAxNjQgTCAxNjIgMTY3IEwgMTU4IDE3MCBMIDE1NCAxNjkgTCAxNTIgMTY2IEwgMTUyIDE2MyBaIE0gNjgxIDU1IEwgNjc0IDUxIEwgNjY3IDUxIEwgNjYxIDU0IEwgNjM1IDgxIEwgNTgzIDEzMSBMIDU3OSAxMzggTCA1NzkgMTQ1IEwgNTgxIDE0OSBMIDU4OSAxNTQgTCA1OTggMTU0IEwgNjA4IDE0NyBMIDY4MiA3NCBMIDY4NSA2NCBaIiBmaWxsPSIjRjNBNTNEIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiLz4KPC9zdmc+Cg==" alt="ASKHolder" class="h-8 w-auto min-w-[160px]">
+      </a>
+
+      <nav aria-label="Company IR navigation" class="flex flex-col gap-gutter-xs">
+        <a href="../company-rep-dashboard/CompanyRepDashboard.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-primary-container hover:bg-on-primary/10 font-label text-label-lg">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">analytics</span>
+          <span>IR Overview</span>
+        </a>
+        <a href="../company-question-management/CompanyQuestionManagement.html" class="flex items-center justify-between px-3 py-2.5 rounded text-primary-container hover:bg-on-primary/10 font-label text-label-lg">
+          <span class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">inbox</span>
+            <span>Question Queue</span>
+          </span>
+          <span class="px-2 py-0.5 rounded-full bg-secondary text-on-secondary font-label text-label-sm tabular-nums">8</span>
+        </a>
+        <a href="../company-page-builder/CompanyPageBuilder.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-primary-container hover:bg-on-primary/10 font-label text-label-lg">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">design_services</span>
+          <span>Page Builder</span>
+        </a>
+        <a href="../company-team-settings/CompanyTeamSettings.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded bg-on-primary/15 text-on-primary font-label text-label-lg">
+          <span class="material-symbols-outlined text-title-md text-secondary" aria-hidden="true">group</span>
+          <span>Team &amp; Onboarding</span>
+        </a>
+        <a href="../company-profile/CompanyProfile.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-primary-container hover:bg-on-primary/10 font-label text-label-lg">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">public</span>
+          <span>Public Profile</span>
+        </a>
+      </nav>
+    </div>
+
+    <div class="pt-gutter-md border-t border-on-primary/15 flex flex-col gap-gutter-xs">
+      <span class="font-label text-label-sm text-primary-container">Company Portal (Demo)</span>
+      <a href="../public-homepage/PublicHomepage.html" class="font-label text-label-md text-secondary hover:underline">Public Directory →</a>
+    </div>
+  </aside>
+
+  <!-- Main Workspace -->
+  <div class="flex-1 flex flex-col min-w-0">
+    <header class="bg-surface border-b border-outline-variant min-h-16 py-2 px-gutter-lg flex flex-wrap items-center justify-between gap-gutter-md">
+      <div class="flex flex-wrap items-center gap-gutter-sm">
+        <span class="font-mono text-mono-sm text-primary bg-primary-container px-2.5 py-0.5 rounded">MERIDIAN (Fictional Demo)</span>
+        <span class="px-2.5 py-1 rounded-full bg-surface-container text-on-surface-variant font-label text-label-sm">Entity Onboarding: Pending Verification</span>
+      </div>
+      <div class="flex flex-wrap items-center gap-gutter-md">
+        <div role="group" aria-label="Theme preference" class="inline-flex items-center p-0.5 rounded bg-surface-container-low border border-outline-variant">
+          <button type="button" data-theme-option="light" aria-pressed="false" class="theme-switch-btn inline-flex items-center gap-1 px-2 py-0.5 rounded-sm font-label text-label-sm transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-body-sm" aria-hidden="true">light_mode</span>
+            <span>Light</span>
+          </button>
+          <button type="button" data-theme-option="dark" aria-pressed="false" class="theme-switch-btn inline-flex items-center gap-1 px-2 py-0.5 rounded-sm font-label text-label-sm transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-body-sm" aria-hidden="true">dark_mode</span>
+            <span>Dark</span>
+          </button>
+          <button type="button" data-theme-option="system" aria-pressed="false" class="theme-switch-btn inline-flex items-center gap-1 px-2 py-0.5 rounded-sm font-label text-label-sm transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-body-sm" aria-hidden="true">contrast</span>
+            <span>System</span>
+          </button>
+        </div>
+        <span class="font-label text-label-md text-on-surface">Vikramaditya Rao · Demo IR Head</span>
+      </div>
+    </header>
+
+    <main class="flex-1 p-gutter-lg max-w-7xl w-full mx-auto flex flex-col gap-gutter-lg">
+      <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+        <div>
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Company Onboarding, Team &amp; Analytics</h1>
+          <p class="font-body text-body-md text-on-surface-variant">Manage corporate verification, multiple authorised representatives, role permissions, and investor engagement analytics (Fictional Demo Data).</p>
+        </div>
+        <div class="inline-flex items-center gap-gutter-xs p-1 rounded bg-surface border border-outline-variant">
+          <button type="button" onclick="setCtsState(&#39;loaded&#39;)" id="cts-btn-loaded" class="px-2.5 py-1 rounded-sm bg-secondary text-on-secondary font-label text-label-sm">Loaded</button>
+          <button type="button" onclick="setCtsState(&#39;loading&#39;)" id="cts-btn-loading" class="px-2.5 py-1 rounded-sm text-on-surface-variant hover:text-primary font-label text-label-sm">Loading</button>
+          <button type="button" onclick="setCtsState(&#39;error&#39;)" id="cts-btn-error" class="px-2.5 py-1 rounded-sm text-on-surface-variant hover:text-primary font-label text-label-sm">Error</button>
+          <button type="button" onclick="setCtsState(&#39;empty&#39;)" id="cts-btn-empty" class="px-2.5 py-1 rounded-sm text-on-surface-variant hover:text-primary font-label text-label-sm">Empty</button>
+          <button type="button" onclick="setCtsState(&#39;offline&#39;)" id="cts-btn-offline" class="px-2.5 py-1 rounded-sm text-on-surface-variant hover:text-primary font-label text-label-sm">Offline</button>
+        </div>
+      </div>
+
+      <div id="cts-state-loaded" class="flex flex-col gap-gutter-lg">
+      <!-- Company Analytics (Illustrative Demo) -->
+      <section class="grid grid-cols-2 lg:grid-cols-4 gap-gutter-md">
+        <div class="bg-surface border border-outline-variant rounded-lg p-gutter-md">
+          <span class="font-label text-label-sm text-on-surface-variant">Consolidated Questions (Demo)</span>
+          <p class="font-headline text-headline-lg text-on-surface tabular-nums mt-1">14</p>
+        </div>
+        <div class="bg-surface border border-outline-variant rounded-lg p-gutter-md">
+          <span class="font-label text-label-sm text-on-surface-variant">Distinct Participating Investors (Demo)</span>
+          <p class="font-headline text-headline-lg text-on-surface tabular-nums mt-1">186</p>
+        </div>
+        <div class="bg-surface border border-outline-variant rounded-lg p-gutter-md">
+          <span class="font-label text-label-sm text-on-surface-variant">Median Draft Turnaround (Demo)</span>
+          <p class="font-headline text-headline-lg text-on-surface tabular-nums mt-1">3.4 Days</p>
+        </div>
+        <div class="bg-surface border border-outline-variant rounded-lg p-gutter-md">
+          <span class="font-label text-label-sm text-on-surface-variant">Authorised Representatives</span>
+          <p class="font-headline text-headline-lg text-on-surface tabular-nums mt-1">3 (Demo)</p>
+        </div>
+      </section>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+        <!-- Company Onboarding & Verification -->
+        <section class="lg:col-span-5 bg-surface border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+          <h2 class="font-title text-title-md text-on-surface border-b border-outline-variant pb-gutter-xs">Company Onboarding &amp; Verification</h2>
+          <form onsubmit="event.preventDefault(); document.getElementById(&#39;onboard-toast&#39;).hidden = false;" class="flex flex-col gap-gutter-sm">
+            <label class="flex flex-col gap-1">
+              <span class="font-label text-label-sm text-on-surface">Legal Entity Name</span>
+              <input type="text" value="Meridian Tech Systems Ltd (Demo)" class="px-3 py-2 bg-surface border border-outline-variant rounded font-body text-body-sm">
+            </label>
+            <div class="grid grid-cols-2 gap-gutter-sm">
+              <label class="flex flex-col gap-1">
+                <span class="font-label text-label-sm text-on-surface">Demo CIN</span>
+                <input type="text" value="L72900MH2026DEMO01" class="px-3 py-2 bg-surface-container-low border border-outline-variant rounded font-mono text-mono-sm">
+              </label>
+              <label class="flex flex-col gap-1">
+                <span class="font-label text-label-sm text-on-surface">Corporate Domain</span>
+                <input type="text" value="meridian-demo.in" class="px-3 py-2 bg-surface-container-low border border-outline-variant rounded font-mono text-mono-sm">
+              </label>
+            </div>
+            <label class="flex flex-col gap-1">
+              <span class="font-label text-label-sm text-on-surface">Board Resolution / Authorization (Demo)</span>
+              <input type="text" value="Sample_Board_Auth_2026.pdf (Pending)" readonly class="px-3 py-2 bg-surface-container-low border border-outline-variant rounded font-body text-body-sm text-on-surface-variant">
+            </label>
+            <button type="submit" class="mt-2 py-2 bg-secondary text-on-secondary hover:opacity-90 rounded font-label text-label-md">Update Verification Dossier (Demo)</button>
+          </form>
+          <div id="onboard-toast" hidden role="status" class="p-2.5 rounded bg-surface-container text-on-surface font-label text-label-sm border border-outline-variant">
+            Demo dossier updated. Manual compliance review required before live status.
+          </div>
+        </section>
+
+        <!-- Multiple Authorised Representatives & Role Permissions -->
+        <section class="lg:col-span-7 bg-surface border border-outline-variant rounded-lg overflow-hidden">
+          <div class="px-gutter-lg py-gutter-md border-b border-outline-variant flex items-center justify-between gap-2">
+            <h2 class="font-title text-title-md text-on-surface">Authorised Representatives &amp; Role Permissions</h2>
+            <button type="button" onclick="document.getElementById(&#39;invite-modal&#39;).hidden = false" class="px-3 py-1.5 bg-secondary text-on-secondary hover:opacity-90 rounded font-label text-label-sm">+ Add Representative</button>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-surface-container-low border-b border-outline-variant">
+                <tr>
+                  <th scope="col" class="px-gutter-md py-3 font-label text-label-sm text-on-surface-variant">Representative (Demo)</th>
+                  <th scope="col" class="px-gutter-md py-3 font-label text-label-sm text-on-surface-variant">Role Permission</th>
+                  <th scope="col" class="px-gutter-md py-3 font-label text-label-sm text-on-surface-variant">Capabilities</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-outline-variant">
+                <tr>
+                  <td class="px-gutter-md py-3">
+                    <p class="font-label text-label-md text-on-surface">Vikramaditya Rao</p>
+                    <p class="font-body text-body-sm text-on-surface-variant">v.rao@meridian-demo.in</p>
+                  </td>
+                  <td class="px-gutter-md py-3">
+                    <select aria-label="Role for Vikramaditya Rao" class="px-2.5 py-1 bg-surface border border-outline-variant rounded font-label text-label-sm">
+                      <option selected>IR Head (Publish &amp; Assign)</option>
+                      <option>Compliance Approver</option>
+                      <option>IR Drafter</option>
+                      <option>Read-Only Analyst</option>
+                    </select>
+                  </td>
+                  <td class="px-gutter-md py-3 font-body text-body-sm text-on-surface-variant">Draft, Assign, Approve, Publish</td>
+                </tr>
+                <tr>
+                  <td class="px-gutter-md py-3">
+                    <p class="font-label text-label-md text-on-surface">Meenakshi Iyer</p>
+                    <p class="font-body text-body-sm text-on-surface-variant">cs@meridian-demo.in</p>
+                  </td>
+                  <td class="px-gutter-md py-3">
+                    <select aria-label="Role for Meenakshi Iyer" class="px-2.5 py-1 bg-surface border border-outline-variant rounded font-label text-label-sm">
+                      <option>IR Head (Publish &amp; Assign)</option>
+                      <option selected>Compliance Approver</option>
+                      <option>IR Drafter</option>
+                      <option>Read-Only Analyst</option>
+                    </select>
+                  </td>
+                  <td class="px-gutter-md py-3 font-body text-body-sm text-on-surface-variant">Approve &amp; Audit Responses</td>
+                </tr>
+                <tr>
+                  <td class="px-gutter-md py-3">
+                    <p class="font-label text-label-md text-on-surface">Karan Malhotra</p>
+                    <p class="font-body text-body-sm text-on-surface-variant">analyst.ir@meridian-demo.in</p>
+                  </td>
+                  <td class="px-gutter-md py-3">
+                    <select aria-label="Role for Karan Malhotra" class="px-2.5 py-1 bg-surface border border-outline-variant rounded font-label text-label-sm">
+                      <option>IR Head (Publish &amp; Assign)</option>
+                      <option>Compliance Approver</option>
+                      <option selected>IR Drafter</option>
+                      <option>Read-Only Analyst</option>
+                    </select>
+                  </td>
+                  <td class="px-gutter-md py-3 font-body text-body-sm text-on-surface-variant">Draft Only (Cannot Publish)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+
+      <!-- Engagement Analytics Chart & Team Activity Log -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+        <section class="lg:col-span-6 bg-surface border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between border-b border-outline-variant pb-gutter-xs">
+            <h2 class="font-title text-title-md text-on-surface">Investor Question Volume (Illustrative Demo)</h2>
+            <span class="font-label text-label-sm text-on-surface-variant">Q1–Q4 FY26</span>
+          </div>
+          <div class="grid grid-cols-4 gap-gutter-md items-end h-36 pt-gutter-md px-gutter-sm bg-surface-container-low border border-outline-variant rounded-lg">
+            <div class="flex flex-col items-center gap-1.5 h-full justify-end">
+              <div class="w-full max-w-[44px] bg-primary rounded-t" style="height: 45%;"></div>
+              <span class="font-label text-label-sm text-on-surface-variant">Q1</span>
+            </div>
+            <div class="flex flex-col items-center gap-1.5 h-full justify-end">
+              <div class="w-full max-w-[44px] bg-primary rounded-t" style="height: 62%;"></div>
+              <span class="font-label text-label-sm text-on-surface-variant">Q2</span>
+            </div>
+            <div class="flex flex-col items-center gap-1.5 h-full justify-end">
+              <div class="w-full max-w-[44px] bg-secondary rounded-t" style="height: 85%;"></div>
+              <span class="font-label text-label-sm text-on-surface">Q3</span>
+            </div>
+            <div class="flex flex-col items-center gap-1.5 h-full justify-end">
+              <div class="w-full max-w-[44px] bg-primary rounded-t" style="height: 70%;"></div>
+              <span class="font-label text-label-sm text-on-surface-variant">Q4</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="lg:col-span-6 bg-surface border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between border-b border-outline-variant pb-gutter-xs">
+            <h2 class="font-title text-title-md text-on-surface">Team Activity &amp; Permission Log (Demo)</h2>
+            <span class="font-label text-label-sm text-on-surface-variant">Last 7 Days</span>
+          </div>
+          <div class="divide-y divide-outline-variant font-body text-body-sm text-on-surface-variant">
+            <p class="py-2"><strong class="text-on-surface">Vikramaditya Rao</strong> updated role permissions for <span class="text-on-surface">Karan Malhotra (IR Drafter)</span> · 19 Dec 2026</p>
+            <p class="py-2"><strong class="text-on-surface">Meenakshi Iyer</strong> approved compliance checklist for <span class="text-on-surface">#Q-4839</span> · 18 Dec 2026</p>
+            <p class="py-2"><strong class="text-on-surface">Vikramaditya Rao</strong> uploaded <span class="font-mono text-on-surface">Sample_Board_Auth_2026.pdf</span> · 16 Dec 2026</p>
+          </div>
+        </section>
+      </div>
+      </div>
+
+      <!-- YouTube-Style Dashboard Metrics, Team Table & Analytics Chart Skeletons -->
+      <div id="cts-state-loading" hidden role="status" aria-label="Loading company team and analytics" class="flex flex-col gap-gutter-lg">
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-gutter-md">
+          <div class="bg-surface border border-outline-variant rounded-lg p-gutter-md flex flex-col gap-2"><div class="ask-skel h-3 w-28"></div><div class="ask-skel h-7 w-16"></div></div>
+          <div class="bg-surface border border-outline-variant rounded-lg p-gutter-md flex flex-col gap-2"><div class="ask-skel h-3 w-32"></div><div class="ask-skel h-7 w-20"></div></div>
+          <div class="bg-surface border border-outline-variant rounded-lg p-gutter-md flex flex-col gap-2"><div class="ask-skel h-3 w-28"></div><div class="ask-skel h-7 w-20"></div></div>
+          <div class="bg-surface border border-outline-variant rounded-lg p-gutter-md flex flex-col gap-2"><div class="ask-skel h-3 w-32"></div><div class="ask-skel h-7 w-20"></div></div>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg">
+          <div class="lg:col-span-5 bg-surface border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-3">
+            <div class="ask-skel h-5 w-52"></div>
+            <div class="ask-skel h-10 w-full"></div>
+            <div class="ask-skel h-10 w-full"></div>
+            <div class="ask-skel h-10 w-full"></div>
+          </div>
+          <div class="lg:col-span-7 bg-surface border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-3">
+            <div class="ask-skel h-5 w-60"></div>
+            <div class="ask-skel h-12 w-full"></div>
+            <div class="ask-skel h-12 w-full"></div>
+            <div class="ask-skel h-12 w-full"></div>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg">
+          <div class="lg:col-span-6 bg-surface border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-3">
+            <div class="ask-skel h-5 w-56"></div>
+            <div class="ask-skel-surface h-36 w-full rounded-lg"></div>
+          </div>
+          <div class="lg:col-span-6 bg-surface border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-3">
+            <div class="ask-skel h-5 w-52"></div>
+            <div class="ask-skel h-10 w-full"></div>
+            <div class="ask-skel h-10 w-full"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Error State -->
+      <section id="cts-state-error" hidden class="bg-surface border border-outline-variant rounded-lg p-section text-center flex flex-col items-center gap-gutter-md">
+        <span class="material-symbols-outlined text-display-md text-error" aria-hidden="true">error_outline</span>
+        <div>
+          <h2 class="font-headline text-headline-sm text-on-surface">Unable to load team &amp; analytics</h2>
+          <p class="font-body text-body-md text-on-surface-variant mt-1">Could not retrieve representative permissions and engagement metrics.</p>
+        </div>
+        <button type="button" onclick="retryCtsLoad()" class="inline-flex items-center gap-2 px-gutter-lg py-2.5 bg-secondary text-on-secondary hover:opacity-90 rounded font-label text-label-lg">
+          <span class="material-symbols-outlined text-body-md">refresh</span>
+          <span>Retry</span>
+        </button>
+      </section>
+
+      <!-- Empty State -->
+      <section id="cts-state-empty" hidden class="bg-surface border border-outline-variant rounded-lg p-section text-center flex flex-col items-center gap-gutter-md">
+        <span class="material-symbols-outlined text-display-md text-outline" aria-hidden="true">group</span>
+        <div class="max-w-md flex flex-col gap-gutter-xs">
+          <h2 class="font-headline text-headline-sm text-on-surface">No authorised representatives added yet</h2>
+          <p class="font-body text-body-md text-on-surface-variant">Invite your Investor Relations and Compliance officers to manage official shareholder responses.</p>
+        </div>
+        <button type="button" onclick="setCtsState(&#39;loaded&#39;)" class="px-gutter-lg py-2.5 bg-secondary text-on-secondary hover:opacity-90 rounded font-label text-label-lg">View Sample Team</button>
+      </section>
+
+      <!-- Offline State -->
+      <section id="cts-state-offline" hidden class="bg-surface border border-outline-variant rounded-lg p-section text-center flex flex-col items-center gap-gutter-md">
+        <span class="material-symbols-outlined text-display-md text-outline" aria-hidden="true">wifi_off</span>
+        <div>
+          <h2 class="font-headline text-headline-sm text-on-surface">Offline — Team &amp; Onboarding paused</h2>
+          <p class="font-body text-body-md text-on-surface-variant mt-1">Reconnect to update representative permissions or view engagement analytics.</p>
+        </div>
+        <button type="button" onclick="retryCtsLoad()" class="inline-flex items-center gap-2 px-gutter-lg py-2.5 bg-secondary text-on-secondary hover:opacity-90 rounded font-label text-label-lg">
+          <span class="material-symbols-outlined text-body-md">refresh</span>
+          <span>Retry Connection</span>
+        </button>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    function setCtsState(state) {
+      document.getElementById('cts-state-loaded').hidden = state !== 'loaded';
+      document.getElementById('cts-state-loading').hidden = state !== 'loading';
+      document.getElementById('cts-state-error').hidden = state !== 'error';
+      document.getElementById('cts-state-empty').hidden = state !== 'empty';
+      document.getElementById('cts-state-offline').hidden = state !== 'offline';
+      ['loaded', 'loading', 'error', 'empty', 'offline'].forEach(function (s) {
+        var btn = document.getElementById('cts-btn-' + s);
+        if (btn) {
+          btn.className = s === state
+            ? 'px-2.5 py-1 rounded-sm bg-secondary text-on-secondary font-label text-label-sm'
+            : 'px-2.5 py-1 rounded-sm text-on-surface-variant hover:text-primary font-label text-label-sm';
+        }
+      });
+    }
+    var _ctsTimer = null;
+    function retryCtsLoad() {
+      clearTimeout(_ctsTimer);
+      setCtsState('loading');
+      _ctsTimer = setTimeout(function () { setCtsState('loaded'); }, 450);
+    }
+  </script>
+
+  <!-- Add Representative Modal -->
+  <div id="invite-modal" hidden class="fixed inset-0 z-50 bg-primary/40 flex items-center justify-center p-gutter-md">
+    <div class="bg-surface border border-outline-variant rounded-xl max-w-md w-full p-gutter-lg flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between border-b border-outline-variant pb-gutter-xs">
+        <h2 class="font-headline text-headline-sm text-on-surface">Invite Authorised Representative</h2>
+        <button type="button" onclick="document.getElementById(&#39;invite-modal&#39;).hidden = true" aria-label="Close"><span class="material-symbols-outlined">close</span></button>
+      </div>
+      <form onsubmit="event.preventDefault(); document.getElementById(&#39;invite-modal&#39;).hidden = true;" class="flex flex-col gap-gutter-sm">
+        <label class="flex flex-col gap-1">
+          <span class="font-label text-label-sm text-on-surface">Corporate Email</span>
+          <input type="email" required placeholder="colleague@meridian-demo.in" class="px-3 py-2 bg-surface border border-outline-variant rounded font-body text-body-md">
+        </label>
+        <label class="flex flex-col gap-1">
+          <span class="font-label text-label-sm text-on-surface">Assigned Role</span>
+          <select class="px-3 py-2 bg-surface border border-outline-variant rounded font-body text-body-md">
+            <option>IR Drafter (Drafts only)</option>
+            <option>Compliance Approver</option>
+            <option>Read-Only Analyst</option>
+          </select>
+        </label>
+        <div class="flex justify-end gap-gutter-sm pt-2">
+          <button type="button" onclick="document.getElementById(&#39;invite-modal&#39;).hidden = true" class="px-4 py-2 bg-surface border border-outline-variant rounded font-label text-label-md">Cancel</button>
+          <button type="submit" class="px-4 py-2 bg-secondary text-on-secondary hover:opacity-90 rounded font-label text-label-md">Send Invite (Demo)</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var mq = window.matchMedia('(prefers-color-scheme: dark)');
+      function applyTheme(mode) {
+        var isDark = mode === 'dark' || (mode === 'system' && mq.matches);
+        document.documentElement.classList.toggle('dark', isDark);
+        document.querySelectorAll('[data-theme-option]').forEach(function (btn) {
+          btn.setAttribute('aria-pressed', btn.getAttribute('data-theme-option') === mode ? 'true' : 'false');
+        });
+      }
+      var current = localStorage.getItem('askholder-theme') || 'light';
+      applyTheme(current);
+      document.querySelectorAll('[data-theme-option]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          current = btn.getAttribute('data-theme-option');
+          localStorage.setItem('askholder-theme', current);
+          applyTheme(current);
+        });
+      });
+      mq.addEventListener('change', function () {
+        if ((localStorage.getItem('askholder-theme') || 'light') === 'system') applyTheme('system');
+      });
+    })();
+  </script>
+
+
+</body></html>

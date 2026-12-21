@@ -1,0 +1,811 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Question Details &amp; Voting — ASKHolder</title>
+  <link rel="icon" type="image/png" href="../../images/brand/favicon-32.png">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'investor-navy': 'rgb(var(--color-investor-navy) / <alpha-value>)',
+        'signal-amber': 'rgb(var(--color-signal-amber) / <alpha-value>)',
+        'slate-grey': 'rgb(var(--color-slate-grey) / <alpha-value>)',
+        'pure-white': 'rgb(var(--color-pure-white) / <alpha-value>)',
+        'primary': 'rgb(var(--color-primary) / <alpha-value>)',
+        'on-primary': 'rgb(var(--color-on-primary) / <alpha-value>)',
+        'primary-container': 'rgb(var(--color-primary-container) / <alpha-value>)',
+        'on-primary-container': 'rgb(var(--color-on-primary-container) / <alpha-value>)',
+        'secondary': 'rgb(var(--color-secondary) / <alpha-value>)',
+        'on-secondary': 'rgb(var(--color-on-secondary) / <alpha-value>)',
+        'secondary-container': 'rgb(var(--color-secondary-container) / <alpha-value>)',
+        'on-secondary-container': 'rgb(var(--color-on-secondary-container) / <alpha-value>)',
+        'surface': 'rgb(var(--color-surface) / <alpha-value>)',
+        'surface-dim': 'rgb(var(--color-surface-dim) / <alpha-value>)',
+        'surface-container-lowest': 'rgb(var(--color-surface-container-lowest) / <alpha-value>)',
+        'surface-container-low': 'rgb(var(--color-surface-container-low) / <alpha-value>)',
+        'surface-container': 'rgb(var(--color-surface-container) / <alpha-value>)',
+        'surface-container-high': 'rgb(var(--color-surface-container-high) / <alpha-value>)',
+        'on-surface': 'rgb(var(--color-on-surface) / <alpha-value>)',
+        'on-surface-variant': 'rgb(var(--color-on-surface-variant) / <alpha-value>)',
+        'outline': 'rgb(var(--color-outline) / <alpha-value>)',
+        'outline-variant': 'rgb(var(--color-outline-variant) / <alpha-value>)',
+        'success': 'rgb(var(--color-success) / <alpha-value>)',
+        'on-success': 'rgb(var(--color-on-success) / <alpha-value>)',
+        'success-container': 'rgb(var(--color-success-container) / <alpha-value>)',
+        'on-success-container': 'rgb(var(--color-on-success-container) / <alpha-value>)',
+        'error': 'rgb(var(--color-error) / <alpha-value>)',
+        'on-error': 'rgb(var(--color-on-error) / <alpha-value>)',
+        'error-container': 'rgb(var(--color-error-container) / <alpha-value>)',
+        'on-error-container': 'rgb(var(--color-on-error-container) / <alpha-value>)',
+        'info': 'rgb(var(--color-info) / <alpha-value>)',
+        'on-info': 'rgb(var(--color-on-info) / <alpha-value>)',
+        'info-container': 'rgb(var(--color-info-container) / <alpha-value>)',
+        'on-info-container': 'rgb(var(--color-on-info-container) / <alpha-value>)',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'body': ['"Manrope"', 'sans-serif'],
+        'label': ['"Manrope"', 'sans-serif'],
+        'tagline': ['"Manrope"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.8px', fontWeight: '800' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-md': ['36px', { lineHeight: '42px', letterSpacing: '-0.6px', fontWeight: '800' }],
+        'display-md-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '800' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'tagline': ['12px', { lineHeight: '16px', letterSpacing: '2.4px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <style>/* ASKHolder Theme Tokens — Light (Approved Default) & Monochrome Dark Mode */
+:root {
+  color-scheme: light;
+  --color-investor-navy: 1 25 62;
+  --color-signal-amber: 243 165 61;
+  --color-slate-grey: 100 103 111;
+  --color-pure-white: 255 255 255;
+
+  --color-primary: 1 25 62;
+  --color-on-primary: 255 255 255;
+  --color-primary-container: 216 226 255;
+  --color-on-primary-container: 1 25 62;
+
+  --color-secondary: 243 165 61;
+  --color-on-secondary: 1 25 62;
+  --color-secondary-container: 255 243 224;
+  --color-on-secondary-container: 1 25 62;
+
+  --color-surface: 255 255 255;
+  --color-surface-dim: 238 240 250;
+  --color-surface-container-lowest: 255 255 255;
+  --color-surface-container-low: 248 249 252;
+  --color-surface-container: 238 240 250;
+  --color-surface-container-high: 224 226 235;
+
+  --color-on-surface: 1 25 62;
+  --color-on-surface-variant: 100 103 111;
+  --color-outline: 100 103 111;
+  --color-outline-variant: 224 226 235;
+
+  --color-success: 0 109 48;
+  --color-on-success: 255 255 255;
+  --color-success-container: 197 255 202;
+  --color-on-success-container: 0 33 10;
+
+  --color-error: 186 26 26;
+  --color-on-error: 255 255 255;
+  --color-error-container: 255 218 214;
+  --color-on-error-container: 65 0 2;
+
+  --color-info: 0 57 181;
+  --color-on-info: 255 255 255;
+  --color-info-container: 220 225 255;
+  --color-on-info-container: 0 21 81;
+}
+
+html.dark {
+  color-scheme: dark;
+  --color-investor-navy: 0 0 0;
+  --color-signal-amber: 243 165 61;
+  --color-slate-grey: 184 184 184;
+  --color-pure-white: 255 255 255;
+
+  --color-primary: 255 255 255;
+  --color-on-primary: 0 0 0;
+  --color-primary-container: 21 21 21;
+  --color-on-primary-container: 255 255 255;
+
+  --color-secondary: 243 165 61;
+  --color-on-secondary: 0 0 0;
+  --color-secondary-container: 38 26 8;
+  --color-on-secondary-container: 243 165 61;
+
+  --color-surface: 0 0 0;
+  --color-surface-dim: 21 21 21;
+  --color-surface-container-lowest: 0 0 0;
+  --color-surface-container-low: 21 21 21;
+  --color-surface-container: 21 21 21;
+  --color-surface-container-high: 38 38 38;
+
+  --color-on-surface: 255 255 255;
+  --color-on-surface-variant: 184 184 184;
+  --color-outline: 140 140 140;
+  --color-outline-variant: 48 48 48;
+
+  --color-success: 74 222 128;
+  --color-on-success: 0 0 0;
+  --color-success-container: 12 36 20;
+  --color-on-success-container: 134 239 172;
+
+  --color-error: 248 113 113;
+  --color-on-error: 0 0 0;
+  --color-error-container: 43 15 15;
+  --color-on-error-container: 252 165 165;
+
+  --color-info: 184 184 184;
+  --color-on-info: 0 0 0;
+  --color-info-container: 21 21 21;
+  --color-on-info-container: 255 255 255;
+}
+
+/* Logo switching for light/dark headers */
+.logo-dark {
+  display: none;
+}
+html.dark .logo-light {
+  display: none;
+}
+html.dark .logo-dark {
+  display: block;
+}
+
+/* Global Amber (#F3A53D) Focus & Selection Accents */
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: #F3A53D !important;
+  outline: 2px solid #F3A53D;
+  outline-offset: 0px;
+}
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid #F3A53D;
+  outline-offset: 2px;
+}
+input[type="checkbox"]:checked,
+input[type="radio"]:checked {
+  background-color: #F3A53D !important;
+  border-color: #F3A53D !important;
+  color: #01193E !important;
+}
+aside nav a[class*="bg-on-primary/15"] {
+  border-left: 3px solid #F3A53D;
+}
+
+/* Dark mode structural overrides for dark-navy sidebars & footers */
+html.dark aside.bg-primary,
+html.dark footer.bg-primary {
+  background-color: #000000 !important;
+  color: #FFFFFF !important;
+}
+html.dark aside.bg-primary {
+  border-right: 1px solid #303030;
+}
+html.dark footer.bg-primary {
+  border-top: 1px solid #303030;
+}
+html.dark aside.bg-primary .text-primary-container,
+html.dark footer.bg-primary .text-primary-container {
+  color: #B8B8B8 !important;
+}
+html.dark aside.bg-primary .text-primary-container:hover,
+html.dark footer.bg-primary .text-primary-container:hover {
+  color: #FFFFFF !important;
+}
+html.dark aside.bg-primary .text-on-primary,
+html.dark footer.bg-primary .text-on-primary {
+  color: #FFFFFF !important;
+}
+html.dark aside.bg-primary [class*="bg-on-primary/"] {
+  background-color: #151515 !important;
+}
+html.dark aside.bg-primary [class*="border-on-primary/"] {
+  border-color: #303030 !important;
+}
+
+/* Dark mode form controls */
+html.dark input[type="text"],
+html.dark input[type="search"],
+html.dark input[type="email"],
+html.dark input[type="password"],
+html.dark select,
+html.dark textarea {
+  background-color: #151515;
+  color: #FFFFFF;
+  border-color: #303030;
+}
+html.dark input[type="checkbox"],
+html.dark input[type="radio"] {
+  background-color: #151515;
+  border-color: #484848;
+}
+html.dark input[type="checkbox"]:checked,
+html.dark input[type="radio"]:checked {
+  background-color: #F3A53D !important;
+  border-color: #F3A53D !important;
+  color: #000000 !important;
+}
+
+/* Theme switcher active state — Amber #F3A53D */
+.theme-switch-btn[aria-pressed="true"] {
+  background-color: #F3A53D;
+  color: #01193E;
+  font-weight: 700;
+}
+html.dark .theme-switch-btn[aria-pressed="true"] {
+  background-color: #F3A53D;
+  color: #000000;
+}
+.theme-switch-btn[aria-pressed="false"] {
+  color: rgb(var(--color-on-surface-variant));
+}
+.theme-switch-btn[aria-pressed="false"]:hover {
+  color: rgb(var(--color-on-surface));
+}
+
+/* ==========================================================================
+   ASKHolder YouTube-Style Monochrome Skeleton Loading System
+   ========================================================================== */
+:root {
+  --skeleton-bg: #E6E8EF;
+  --skeleton-bg-alt: #F1F3F8;
+}
+html.dark {
+  --skeleton-bg: #252525;
+  --skeleton-bg-alt: #151515;
+}
+
+@keyframes ask-skeleton-pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}
+
+.ask-skel {
+  background-color: var(--skeleton-bg);
+  border-radius: 6px;
+  animation: ask-skeleton-pulse 1.6s ease-in-out infinite;
+  pointer-events: none;
+  user-select: none;
+}
+
+.ask-skel-surface {
+  background-color: var(--skeleton-bg-alt);
+}
+
+.ask-skel-circle {
+  border-radius: 9999px;
+}
+
+.ask-skel-pill {
+  border-radius: 9999px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ask-skel {
+    animation: none !important;
+    opacity: 0.85;
+  }
+}
+
+/* ==========================================================================
+   ASKHolder Global Smooth Scrolling & Anchor Offset
+   ========================================================================== */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 96px;
+  -webkit-overflow-scrolling: touch;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+}
+
+
+</style>
+  <script>
+    (function () {
+      var saved = localStorage.getItem('askholder-theme') || 'light';
+      var isDark = saved === 'dark' || (saved === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      if (isDark) document.documentElement.classList.add('dark');
+    })();
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body id="top" class="bg-surface text-on-surface font-body min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Sample Data Disclosure Bar -->
+  <div class="bg-surface-container-low border-b border-outline-variant py-2 px-gutter-lg">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm">
+        <span class="inline-block w-2 h-2 rounded-full bg-secondary" aria-hidden="true"></span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Sample Data Environment · Fictional NSE/BSE investor engagement records for demonstration</span>
+      </div>
+      <div class="flex flex-wrap items-center gap-gutter-md">
+        <div role="group" aria-label="Theme preference" class="inline-flex items-center p-0.5 rounded bg-surface border border-outline-variant">
+          <button type="button" data-theme-option="light" aria-pressed="false" class="theme-switch-btn inline-flex items-center gap-1 px-2 py-0.5 rounded-sm font-label text-label-sm transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-body-sm" aria-hidden="true">light_mode</span>
+            <span>Light</span>
+          </button>
+          <button type="button" data-theme-option="dark" aria-pressed="false" class="theme-switch-btn inline-flex items-center gap-1 px-2 py-0.5 rounded-sm font-label text-label-sm transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-body-sm" aria-hidden="true">dark_mode</span>
+            <span>Dark</span>
+          </button>
+          <button type="button" data-theme-option="system" aria-pressed="false" class="theme-switch-btn inline-flex items-center gap-1 px-2 py-0.5 rounded-sm font-label text-label-sm transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-body-sm" aria-hidden="true">contrast</span>
+            <span>System</span>
+          </button>
+        </div>
+        <a href="../company-rep-dashboard/CompanyRepDashboard.html" class="font-label text-label-sm text-primary hover:underline" data-design-text-token="label-sm">Company IR Portal</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Shared Public Header -->
+  <header class="sticky top-0 z-30 bg-surface border-b border-outline-variant">
+    <div class="max-w-7xl mx-auto px-gutter-lg h-16 flex items-center justify-between gap-gutter-lg">
+      <div class="flex items-center gap-gutter-xl">
+        <a href="../public-homepage/PublicHomepage.html" class="flex items-center py-2 shrink-0" aria-label="ASKHolder Home">
+          <img src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNTE2IiBoZWlnaHQ9IjQwMiIgdmlld0JveD0iMCAwIDE1MTYgNDAyIj4KICA8dGl0bGU+QVNLSG9sZGVyIGxvZ288L3RpdGxlPgogIDxkZXNjPkN1c3RvbSBBU0tIb2xkZXIgbG9nbywgdmVjdG9yLXRyYWNlZCBmcm9tIGFwcHJvdmVkIGFydHdvcmsuIFRleHQgaXMgb3V0bGluZWQgYXMgcGF0aHMuPC9kZXNjPgogIDxwYXRoIGQ9Ik0gMTQ4MyAxNTkgTCAxNDczIDE1NiBMIDE0NjQgMTU2IEwgMTQ1MiAxNTkgTCAxNDQxIDE2NSBMIDE0MzIgMTc0IEwgMTQyOSAxODAgTCAxNDI3IDE3OSBMIDE0MjcgMTcwIEwgMTQyNCAxNjQgTCAxNDE3IDE1OSBMIDE0MDMgMTU4IEwgMTM5NCAxNjMgTCAxMzkxIDE3MCBMIDEzOTEgMjg2IEwgMTM5NCAyOTQgTCAxMzk5IDI5OSBMIDE0MDEgMjk4IEwgMTQwMiAzMDAgTCAxNDA1IDI5OSBMIDE0MjEgMzAwIEwgMTQyOSAyOTQgTCAxNDMxIDI5MCBMIDE0MzEgMjE5IEwgMTQzMyAyMTAgTCAxNDM4IDIwMiBMIDE0NDggMTk1IEwgMTQ1NiAxOTMgTCAxNDc5IDE5MyBMIDE0ODQgMTkxIEwgMTQ4OCAxODcgTCAxNDkwIDE4MyBMIDE0OTAgMTY4IEwgMTQ4OCAxNjQgWiBNIDEyODggMTU5IEwgMTI3NSAxNjQgTCAxMjY3IDE2OSBMIDEyNTQgMTgyIEwgMTI0NSAxOTggTCAxMjQwIDIxNyBMIDEyNDAgMjQyIEwgMTI0NiAyNjMgTCAxMjU1IDI3OCBMIDEyNjYgMjg5IEwgMTI4NCAyOTkgTCAxMzAwIDMwMyBMIDEzMjMgMzAzIEwgMTMzNSAzMDEgTCAxMzQ3IDI5NyBMIDEzNjMgMjg4IEwgMTM2OSAyODIgTCAxMzcxIDI3OCBMIDEzNzEgMjY4IEwgMTM2NSAyNjAgTCAxMzU5IDI1NyBMIDEzNTAgMjU3IEwgMTMzNiAyNjcgTCAxMzI5IDI3MCBMIDEzMjEgMjcyIEwgMTMwNyAyNzIgTCAxMjk2IDI2OCBMIDEyODQgMjU3IEwgMTI4MCAyNDcgTCAxMjgwIDI0MiBMIDEyODEgMjQxIEwgMTM2OCAyNDEgTCAxMzcxIDI0MCBMIDEzNzcgMjMzIEwgMTM3NyAyMTUgTCAxMzcyIDE5NyBMIDEzNjcgMTg3IEwgMTM1OSAxNzYgTCAxMzUxIDE2OSBMIDEzMzkgMTYyIEwgMTMyNyAxNTggTCAxMzE1IDE1NiBMIDEzMDQgMTU2IFogTSAxMjc4IDIxNCBMIDEyNzkgMjEzIEwgMTI4MCAyMTQgTCAxMjc5IDIxNSBaIE0gMTI4MCAyMTAgTCAxMjg1IDE5OSBMIDEyOTUgMTkwIEwgMTMwNCAxODcgTCAxMzE2IDE4NyBMIDEzMjQgMTkwIEwgMTMzNCAxOTkgTCAxMzM4IDIwNyBMIDEzMzkgMjE1IEwgMTMzOCAyMTYgTCAxMjgxIDIxNiBaIE0gOTM2IDE1NyBMIDkyNCAxNjAgTCA5MTEgMTY2IEwgOTA0IDE3MSBMIDg5MCAxODcgTCA4ODQgMTk5IEwgODgwIDIxNCBMIDg3OSAyMzkgTCA4ODEgMjUwIEwgODg0IDI2MCBMIDg5MiAyNzUgTCA5MDQgMjg4IEwgOTExIDI5MyBMIDkyMSAyOTggTCA5MzkgMzAzIEwgOTY3IDMwMiBMIDk4MCAyOTggTCA5OTMgMjkxIEwgMTAwNSAyODAgTCAxMDEwIDI3MyBMIDEwMTYgMjYxIEwgMTAyMCAyNDcgTCAxMDIxIDI0MCBMIDEwMjAgMjE1IEwgMTAxMiAxOTIgTCAxMDA1IDE4MSBMIDk5NSAxNzEgTCA5ODIgMTYzIEwgOTY4IDE1OCBMIDk1NSAxNTYgWiBNIDkxOCAyNDAgTCA5MTkgMjM5IEwgOTIwIDI0MCBMIDkxOSAyNDEgWiBNIDkxNyAyMjUgTCA5MTggMjI0IEwgOTE5IDIyNSBMIDkxOCAyMjYgWiBNIDk0MyAxOTAgTCA5NTcgMTkwIEwgOTY2IDE5NCBMIDk3NCAyMDIgTCA5NzcgMjA3IEwgOTgxIDIyMSBMIDk4MSAyMzkgTCA5NzcgMjUyIEwgOTY5IDI2MyBMIDk2MyAyNjcgTCA5NTcgMjY5IEwgOTQ0IDI2OSBMIDkzNCAyNjUgTCA5MjQgMjU0IEwgOTE5IDIzOCBMIDkxOSAyMjAgTCA5MjIgMjA5IEwgOTMwIDE5NyBMIDkzNyAxOTIgWiBNIDcyMCAxMTUgTCA3MTYgMTE5IEwgNzE0IDEyNCBMIDcxNCAyODggTCA3MTcgMjk0IEwgNzI1IDMwMCBMIDc0NCAzMDAgTCA3NTIgMjk0IEwgNzU1IDI4NyBMIDc1NSAyMjIgTCA3NTYgMjIxIEwgODE2IDIyMSBMIDgyMyAyMjAgTCA4MjUgMjIyIEwgODI1IDI4NyBMIDgyOCAyOTQgTCA4MzYgMzAwIEwgODQ1IDMwMCBMIDg0NiAyOTkgTCA4NTUgMzAwIEwgODU5IDI5OCBMIDg2MyAyOTQgTCA4NjYgMjg2IEwgODY2IDEyNyBMIDg2MiAxMTcgTCA4NTQgMTEyIEwgODM3IDExMiBMIDgzMSAxMTUgTCA4MjYgMTIxIEwgODI1IDEyNCBMIDgyNSAxODQgTCA4MjQgMTg1IEwgNzU2IDE4NSBMIDc1NSAxODQgTCA3NTUgMTI2IEwgNzUzIDEyMCBMIDc0NyAxMTQgTCA3NDIgMTEyIEwgNzI2IDExMiBaIE0gODY0IDI1OCBMIDg2NSAyNTcgTCA4NjYgMjU4IEwgODY1IDI1OSBaIE0gODY0IDIzOCBMIDg2NSAyMzcgTCA4NjYgMjM5IEwgODY1IDI0MCBaIE0gODY0IDIxNCBMIDg2NSAyMTMgTCA4NjYgMjE0IEwgODY1IDIxNSBaIE0gMTIxOCAxMDYgTCAxMjAwIDEwNSBMIDExOTMgMTA5IEwgMTE4OSAxMTcgTCAxMTg5IDE3MiBMIDExODggMTczIEwgMTE3NiAxNjMgTCAxMTY0IDE1OCBMIDExNTUgMTU2IEwgMTEzNCAxNTcgTCAxMTI1IDE2MCBMIDExMTEgMTY4IEwgMTEwMSAxNzggTCAxMDkyIDE5MyBMIDEwODcgMjA4IEwgMTA4NSAyMjIgTCAxMDg2IDI0MyBMIDEwOTEgMjYyIEwgMTEwMiAyODEgTCAxMTE1IDI5MyBMIDExMjggMzAwIEwgMTE0MCAzMDMgTCAxMTYxIDMwMiBMIDExNzYgMjk1IEwgMTE4NiAyODYgTCAxMTkwIDI4MCBMIDExOTEgMjg3IEwgMTE5NCAyOTQgTCAxMjAxIDMwMCBMIDEyMTggMzAwIEwgMTIyMyAyOTcgTCAxMjI2IDI5MyBMIDEyMjcgMjkwIEwgMTIyNyAxMTkgTCAxMjIzIDExMCBaIE0gMTEzOSAzMDIgTCAxMTQwIDMwMSBMIDExNDEgMzAyIEwgMTE0MCAzMDMgWiBNIDExMjUgMjEzIEwgMTEyNiAyMTIgTCAxMTI3IDIxMyBMIDExMjYgMjE0IFogTSAxMTUxIDE4OCBMIDExNjUgMTg4IEwgMTE3NiAxOTMgTCAxMTg1IDIwMyBMIDExOTAgMjE3IEwgMTE5MCAyMzkgTCAxMTg1IDI1MyBMIDExNzYgMjYzIEwgMTE2OSAyNjcgTCAxMTYxIDI2OSBMIDExNDkgMjY4IEwgMTEzOSAyNjMgTCAxMTMwIDI1MyBMIDExMjUgMjM4IEwgMTEyNSAyMTkgTCAxMTI3IDIxMSBMIDExMzIgMjAxIEwgMTE0MCAxOTMgWiBNIDEwNDUgMTA1IEwgMTAzNyAxMTAgTCAxMDM0IDExNyBMIDEwMzQgMjg3IEwgMTAzNiAyOTMgTCAxMDQxIDI5OCBMIDEwNDUgMzAwIEwgMTA0NyAyOTkgTCAxMDYzIDMwMCBMIDEwNzAgMjk1IEwgMTA3MyAyODggTCAxMDczIDI2NCBMIDEwNzIgMjYzIEwgMTA3MiAxMjAgTCAxMDY5IDExMiBMIDEwNjIgMTA2IFogTSA2ODYgNDAgTCA2NzcgMzYgTCA2NjUgMzYgTCA2NTIgNDIgTCA1NTQgMTM4IEwgNTUzIDEzNyBMIDU1MyA1OSBMIDU0OSA0OSBMIDU0MiA0MiBMIDUzNiAzOSBMIDUyNCAzOCBMIDUxMiA0MyBMIDUwNiA1MCBMIDUwMyA1OCBMIDUwMyAyOTkgTCA1MDYgMzA4IEwgNTE0IDMxNiBMIDUyMCAzMTkgTCA1MjYgMzIwIEwgNTM4IDMxOCBMIDU0OSAzMDkgTCA1NTMgMjk5IEwgNTUzIDIzNCBMIDU1NCAyMzMgTCA2NDEgMzE2IEwgNjQ4IDMxOSBMIDY2MiAzMTkgTCA2NzEgMzE1IEwgNjc4IDMwOCBMIDY4MSAzMDAgTCA2ODEgMjg4IEwgNjc1IDI3NyBMIDU4NCAxOTAgTCA2OTUgODEgTCA3MDAgNzAgTCA3MDAgNTkgTCA2OTUgNDggWiBNIDUyNiAzMTkgTCA1MjcgMzE4IEwgNTMwIDMxOSBMIDUyOSAzMjAgWiBNIDUzNCAzMTggTCA1MzUgMzE3IEwgNTM2IDMxOCBMIDUzNSAzMTkgWiBNIDY4MSA5MyBMIDY4MiA5MiBMIDY4MyA5MyBMIDY4MiA5NCBaIE0gNjkzIDgxIEwgNjk0IDgwIEwgNjk1IDgxIEwgNjk0IDgyIFogTSA2OTggNjAgTCA2OTkgNTkgTCA3MDAgNjEgTCA2OTkgNjIgWiBNIDY4NiA2MCBMIDY4NiA3MCBMIDY4NCA3NCBMIDYwMiAxNTQgTCA1OTcgMTU2IEwgNTkwIDE1NiBMIDU4MSAxNTEgTCA1NzcgMTQzIEwgNTc5IDEzNCBMIDY2MSA1MiBMIDY2OCA0OSBMIDY3MyA0OSBMIDY4MCA1MiBaIE0gMjcgMzAyIEwgMzEgMzEyIEwgMzcgMzE4IEwgNDUgMzIyIEwgNTYgMzIzIEwgNjEgMzIyIEwgNjkgMzE4IEwgNzYgMzExIEwgMTA3IDI0OCBMIDEwNyAyNDYgTCAxMTMgMjM2IEwgMTE4IDI0MCBMIDI0OCAyNDAgTCAyNTQgMjM2IEwgMjkxIDMxMSBMIDI5NiAzMTcgTCAzMDUgMzIyIEwgMzE3IDMyMyBMIDMyOCAzMTkgTCAzMzcgMzA5IEwgMzM4IDMwMyBMIDM0MCAzMDAgTCAzNDUgMzAzIEwgMzY3IDMxMSBMIDM4OSAzMTUgTCA0MTMgMzE1IEwgNDMxIDMxMSBMIDQ0NCAzMDYgTCA0NTYgMjk5IEwgNDcxIDI4NiBMIDQ3OSAyNzUgTCA0ODUgMjYzIEwgNDg5IDI0OSBMIDQ5MCAyMzMgTCA0ODggMjIwIEwgNDg0IDIwOCBMIDQ3NSAxOTQgTCA0NjggMTg3IEwgNDU0IDE3NyBMIDQzMCAxNjYgTCAzODUgMTUxIEwgMzcxIDE0NCBMIDM2NiAxMzcgTCAzNjYgMTI5IEwgMzcxIDEyMSBMIDM3OCAxMTYgTCAzODUgMTEzIEwgMzkzIDExMSBMIDQxNCAxMTEgTCA0MzIgMTE2IEwgNDQ2IDEyMyBMIDQ1OCAxMzEgTCA0NzEgMTMyIEwgNDgwIDEyNyBMIDQ4NiAxMTggTCA0ODcgMTA2IEwgNDg1IDEwMCBMIDQ4MCA5MyBMIDQ3MyA4NyBMIDQ1NCA3NiBMIDQzNSA2OSBMIDQxMyA2NSBMIDM5MiA2NSBMIDM3NiA2OCBMIDM1NyA3NSBMIDM0MSA4NSBMIDMyOSA5NyBMIDMyMyAxMDYgTCAzMTkgMTE0IEwgMzE1IDEyNyBMIDMxNSAxMzUgTCAzMTQgMTM2IEwgMzE1IDE0OCBMIDMxOCAxNTkgTCAzMjMgMTY4IEwgMzMwIDE3NiBMIDMzOSAxODMgTCAzNTQgMTkxIEwgNDA3IDIxMCBMIDQyMyAyMTcgTCA0MjkgMjIxIEwgNDM4IDIzMSBMIDQzOSAyNDUgTCA0MzUgMjU0IEwgNDI3IDI2MiBMIDQxNiAyNjggTCA0MDAgMjcxIEwgMzg2IDI3MCBMIDM3MSAyNjYgTCAzNjEgMjYxIEwgMzQ1IDI1MCBMIDMzMyAyNTAgTCAzMjYgMjU0IEwgMzIyIDI1OSBMIDMyMCAyNTcgTCAzMDMgMjIzIEwgMzAzIDIyMSBMIDIxMiA0MSBMIDIwMiAzMiBMIDE4OSAyNyBMIDE3NyAyNyBMIDE2NyAzMCBMIDE2MCAzNCBMIDE1MCA0NSBMIDE0MiA2MyBMIDMyIDI4MyBMIDI4IDI4OSBaIE0gMzg4IDMxNCBMIDM4OSAzMTMgTCAzOTAgMzE0IEwgMzg5IDMxNSBaIE0gMzY2IDMxMCBMIDM2NyAzMDkgTCAzNjggMzEwIEwgMzY3IDMxMSBaIE0gMzYzIDMwOSBMIDM2NCAzMDggTCAzNjUgMzA5IEwgMzY0IDMxMCBaIE0gNDgwIDI2OSBMIDQ4MSAyNjggTCA0ODIgMjY5IEwgNDgxIDI3MCBaIE0gNDgxIDI2NyBMIDQ4MiAyNjYgTCA0ODMgMjY3IEwgNDgyIDI2OCBaIE0gNDgyIDI2NSBMIDQ4MyAyNjQgTCA0ODQgMjY1IEwgNDgzIDI2NiBaIE0gMjQ4IDExNiBMIDI0OSAxMTUgTCAyNTAgMTE2IEwgMjQ5IDExNyBaIE0gMTgyIDkxIEwgMTk2IDExNiBMIDIwOSAxNDQgTCAyMTUgMTQ1IEwgMjIxIDE0OCBMIDIyOCAxNTggTCAyMjkgMTY0IEwgMjI4IDE3MCBMIDIyNSAxNzYgTCAyMzcgMTk5IEwgMjM2IDIwMSBMIDEzMSAyMDEgTCAxMzAgMjAwIEwgMTM4IDE4MyBMIDEzMSAxODAgTCAxMjYgMTc1IEwgMTIzIDE2OCBMIDEyNCAxNTggTCAxMjYgMTU0IEwgMTMyIDE0OCBMIDEzNiAxNDYgTCAxNTcgMTQzIFoiIGZpbGw9IiMwMTE5M0UiIGZpbGwtcnVsZT0iZXZlbm9kZCIvPiA8cGF0aCBkPSJNIDEyNSAxNjAgTCAxMjYgMTcyIEwgMTMyIDE3OSBMIDE0MyAxODMgTCAxNjEgMTgzIEwgMTYyIDE4NCBMIDE2MiAxOTUgTCAxNjggMTkxIEwgMTc2IDE4MyBMIDIwOSAxODMgTCAyMTcgMTgxIEwgMjI0IDE3NSBMIDIyNyAxNjcgTCAyMjYgMTU3IEwgMjIzIDE1MiBMIDIxOCAxNDggTCAyMDYgMTQ1IEwgMTk5IDE0NSBMIDE5OCAxNDYgTCAxOTYgMTQ1IEwgMTQyIDE0NiBMIDEzMiAxNTAgTCAxMjggMTU0IFogTSAxOTYgMTU5IEwgMTk5IDE1OSBMIDIwMyAxNjQgTCAyMDMgMTY2IEwgMTk5IDE3MCBMIDE5NiAxNzAgTCAxOTIgMTY3IEwgMTkyIDE2MyBaIE0gMTcyIDE2MiBMIDE3NiAxNTkgTCAxNzkgMTU5IEwgMTgyIDE2MSBMIDE4MyAxNjYgTCAxODEgMTY5IEwgMTc2IDE3MCBMIDE3MiAxNjcgWiBNIDE1NSAxNTkgTCAxNTkgMTU5IEwgMTYzIDE2NCBMIDE2MiAxNjcgTCAxNTggMTcwIEwgMTU0IDE2OSBMIDE1MiAxNjYgTCAxNTIgMTYzIFogTSA2ODEgNTUgTCA2NzQgNTEgTCA2NjcgNTEgTCA2NjEgNTQgTCA2MzUgODEgTCA1ODMgMTMxIEwgNTc5IDEzOCBMIDU3OSAxNDUgTCA1ODEgMTQ5IEwgNTg5IDE1NCBMIDU5OCAxNTQgTCA2MDggMTQ3IEwgNjgyIDc0IEwgNjg1IDY0IFoiIGZpbGw9IiNGM0E1M0QiIGZpbGwtcnVsZT0iZXZlbm9kZCIvPiA8cGF0aCBkPSJNIDEzNDEgMzcwIEwgMTMzOCAzNjggTCAxMzM1IDM3MCBMIDEzMzUgMzczIEwgMTMzOSAzNzQgTCAxMzQxIDM3MiBaIE0gNzAwIDM2OCBMIDY5OCAzNzAgTCA2OTggMzczIEwgNzAzIDM3NCBMIDcwNCAzNzAgWiBNIDY5OCAzNzAgTCA2OTkgMzY5IEwgNzAwIDM3MCBMIDY5OSAzNzEgWiBNIDY1NiAzNDUgTCA2NTQgMzQ3IEwgNjU0IDM3MiBMIDY1NiAzNzQgTCA2NzQgMzc0IEwgNjc1IDM3MCBMIDY2MCAzNzAgTCA2NTkgMzY5IEwgNjU5IDM2MyBMIDY2MSAzNjEgTCA2NzIgMzYxIEwgNjczIDM1OSBMIDY3MSAzNTcgTCA2NjAgMzU3IEwgNjU5IDM1MSBMIDY2MSAzNDkgTCA2NzQgMzQ5IEwgNjc1IDM0NiBMIDY3NCAzNDUgWiBNIDY3MyAzNzMgTCA2NzQgMzcyIEwgNjc1IDM3MyBMIDY3NCAzNzQgWiBNIDY3MyAzNDYgTCA2NzQgMzQ1IEwgNjc1IDM0NiBMIDY3NCAzNDcgWiBNIDYxNCAzNDYgTCA2MDkgMzUwIEwgNjA2IDM1OCBMIDYwNyAzNjUgTCA2MDkgMzY5IEwgNjE2IDM3NCBMIDYyNiAzNzQgTCA2MzIgMzcwIEwgNjMyIDM2OCBMIDYyOSAzNjYgTCA2MjQgMzcwIEwgNjE5IDM3MCBMIDYxNSAzNjggTCA2MTIgMzY0IEwgNjEyIDM1NSBMIDYxOSAzNDkgTCA2MjMgMzQ5IEwgNjI4IDM1MiBMIDYzMCAzNTIgTCA2MzIgMzQ5IEwgNjI2IDM0NSBaIE0gNTgwIDM0NSBMIDU3OSAzNDcgTCA1NzkgMzcyIEwgNTgwIDM3NCBMIDU4MyAzNzQgTCA1ODUgMzcyIEwgNTg1IDM0NyBMIDU4MyAzNDUgWiBNIDUzOCAzNDUgTCA1MzQgMzQ3IEwgNTI5IDM1MyBMIDUyOCAzNTYgTCA1MjkgMzY2IEwgNTM0IDM3MiBMIDUzOCAzNzQgTCA1NDggMzc0IEwgNTUyIDM3MiBMIDU1NyAzNjYgTCA1NTggMzYyIEwgNTU3IDM1MyBMIDU1MiAzNDcgTCA1NDggMzQ1IFogTSA1MjkgMzUzIEwgNTMwIDM1MiBMIDUzMSAzNTMgTCA1MzAgMzU0IFogTSA1NDEgMzQ5IEwgNTQ1IDM0OSBMIDU0OSAzNTEgTCA1NTIgMzU1IEwgNTUzIDM1OSBMIDU1MSAzNjYgTCA1NDUgMzcwIEwgNTM4IDM2OSBMIDUzMyAzNjIgTCA1MzMgMzU3IEwgNTM1IDM1MyBaIE0gNTMxIDM1MCBMIDUzMiAzNDkgTCA1MzMgMzUwIEwgNTMyIDM1MSBaIE0gNTMyIDM0OSBMIDUzMyAzNDggTCA1MzQgMzQ5IEwgNTMzIDM1MCBaIE0gNDgzIDM0NSBMIDQ4MiAzNDggTCA0OTMgMzczIEwgNDk4IDM3NCBMIDUxMCAzNDcgTCA1MDggMzQ1IEwgNTA2IDM0NSBMIDUwNCAzNDcgTCA1MDMgMzUyIEwgNDk2IDM2NiBMIDQ5NCAzNjQgTCA0ODcgMzQ2IFogTSA0ODYgMzU3IEwgNDg3IDM1NiBMIDQ4OCAzNTcgTCA0ODcgMzU4IFogTSA0ODUgMzQ2IEwgNDg2IDM0NSBMIDQ4NyAzNDYgTCA0ODYgMzQ3IFogTSA0ODIgMzQ2IEwgNDgzIDM0NSBMIDQ4NCAzNDcgTCA0ODMgMzQ4IFogTSA0MTQgMzQ1IEwgNDEzIDM0NiBMIDQxMyAzNzMgTCA0MTcgMzc0IEwgNDE4IDM3MyBMIDQxOCAzNjQgTCA0MjQgMzYzIEwgNDMyIDM3NCBMIDQzNiAzNzQgTCA0MzcgMzcyIEwgNDMxIDM2MyBMIDQzNiAzNTcgTCA0MzUgMzQ5IEwgNDI5IDM0NSBaIE0gNDM0IDM3MyBMIDQzNSAzNzIgTCA0MzYgMzczIEwgNDM1IDM3NCBaIE0gNDE2IDM3MyBMIDQxNyAzNzIgTCA0MTggMzczIEwgNDE3IDM3NCBaIE0gNDM1IDM3MiBMIDQzNiAzNzEgTCA0MzcgMzcyIEwgNDM2IDM3MyBaIE0gNDM0IDM3MCBMIDQzNSAzNjkgTCA0MzYgMzcwIEwgNDM1IDM3MSBaIE0gNDMzIDM2OSBMIDQzNCAzNjggTCA0MzUgMzY5IEwgNDM0IDM3MCBaIE0gNDMyIDM2NyBMIDQzMyAzNjYgTCA0MzQgMzY3IEwgNDMzIDM2OCBaIE0gNDMzIDM1OSBMIDQzNCAzNTggTCA0MzUgMzU5IEwgNDM0IDM2MCBaIE0gNDM0IDM1NiBMIDQzNSAzNTUgTCA0MzYgMzU3IEwgNDM1IDM1OCBaIE0gNDE4IDM1MCBMIDQxOSAzNDkgTCA0MjcgMzQ5IEwgNDMwIDM1MSBMIDQzMSAzNTUgTCA0MjggMzU5IEwgNDE5IDM1OSBMIDQxOCAzNTggWiBNIDM2NyAzNDUgTCAzNjYgMzQ3IEwgMzY2IDM2MyBMIDM2OCAzNzAgTCAzNzMgMzc0IEwgMzg2IDM3MyBMIDM4OSAzNzAgTCAzOTEgMzY1IEwgMzkxIDM0NyBMIDM5MCAzNDUgTCAzODYgMzQ2IEwgMzg2IDM2NSBMIDM4MSAzNzAgTCAzNzcgMzcwIEwgMzcyIDM2NiBMIDM3MSAzNDUgWiBNIDM2OCAzNzAgTCAzNjkgMzY5IEwgMzcwIDM3MCBMIDM2OSAzNzEgWiBNIDM3MCAzNTUgTCAzNzEgMzU0IEwgMzcyIDM1NiBMIDM3MSAzNTcgWiBNIDM4NiAzNDYgTCAzODcgMzQ1IEwgMzg4IDM0NiBMIDM4NyAzNDcgWiBNIDM2OSAzNDYgTCAzNzAgMzQ1IEwgMzcxIDM0NiBMIDM3MCAzNDcgWiBNIDMyMyAzNDYgTCAzMTkgMzQ5IEwgMzE2IDM1NCBMIDMxNSAzNTkgTCAzMTcgMzY3IEwgMzIxIDM3MiBMIDMyNSAzNzQgTCAzMzggMzczIEwgMzQxIDM3MSBMIDM0NSAzNjUgTCAzNDYgMzU4IEwgMzQ0IDM1MiBMIDM0MSAzNDggTCAzMzUgMzQ1IFogTSAzMjkgMzQ5IEwgMzM1IDM1MCBMIDM0MCAzNTYgTCAzNDAgMzYzIEwgMzMzIDM3MCBMIDMyNiAzNjkgTCAzMjEgMzYzIEwgMzIyIDM1NCBMIDMyNiAzNTAgWiBNIDI3MyAzNDUgTCAyNzIgMzQ4IEwgMjgxIDM2MSBMIDI4MiAzNzMgTCAyODUgMzc0IEwgMjg3IDM3MiBMIDI4NyAzNjEgTCAyOTcgMzQ3IEwgMjk1IDM0NSBMIDI5MyAzNDUgTCAyODQgMzU3IEwgMjc3IDM0NiBaIE0gMjcyIDM0NiBMIDI3MyAzNDUgTCAyNzQgMzQ2IEwgMjczIDM0NyBaIE0gMTI0NCAzNDQgTCAxMjQzIDM0NSBMIDEyNDMgMzczIEwgMTI0NCAzNzQgTCAxMjQ4IDM3MyBMIDEyNDggMzY0IEwgMTI0OSAzNjMgTCAxMjU1IDM2MyBMIDEyNjMgMzc0IEwgMTI2NiAzNzQgTCAxMjY3IDM3MSBMIDEyNjIgMzYzIEwgMTI2NyAzNTcgTCAxMjY2IDM0NyBMIDEyNjEgMzQ0IFogTSAxMjQ2IDM3MyBMIDEyNDcgMzcyIEwgMTI0OCAzNzMgTCAxMjQ3IDM3NCBaIE0gMTI0OCAzNTAgTCAxMjUwIDM0OCBMIDEyNTggMzQ4IEwgMTI2MiAzNTEgTCAxMjYyIDM1NSBMIDEyNTcgMzU5IEwgMTI1MCAzNTkgTCAxMjQ4IDM1NyBaIE0gMTE5OCAzNDQgTCAxMTk3IDM0NSBMIDExOTcgMzczIEwgMTE5OCAzNzQgTCAxMjE4IDM3NCBMIDEyMTkgMzcwIEwgMTIxNyAzNjkgTCAxMjA1IDM2OSBMIDEyMDQgMzcwIEwgMTIwMiAzNjggTCAxMjAzIDM2MSBMIDEyMTUgMzYxIEwgMTIxNiAzNjAgTCAxMjE1IDM1NiBMIDEyMDMgMzU2IEwgMTIwMiAzNDkgTCAxMjAzIDM0OCBMIDEyMTggMzQ4IEwgMTIxOSAzNDUgTCAxMjE4IDM0NCBaIE0gOTE1IDM0NCBMIDkxNCAzNDUgTCA5MTQgMzczIEwgOTE1IDM3NCBMIDkxOSAzNzMgTCA5MTkgMzY0IEwgOTIwIDM2MyBMIDkyNiAzNjMgTCA5MzEgMzcxIEwgOTM0IDM3NCBMIDkzNyAzNzQgTCA5MzggMzcxIEwgOTMyIDM2MiBMIDkzNyAzNTcgTCA5MzggMzU0IEwgOTM3IDM0OCBMIDkzMiAzNDQgWiBNIDkzMyAzNzMgTCA5MzQgMzcyIEwgOTM1IDM3MyBMIDkzNCAzNzQgWiBNIDkzMiAzNzIgTCA5MzMgMzcxIEwgOTM0IDM3MiBMIDkzMyAzNzMgWiBNIDkxNyAzNzIgTCA5MTggMzcxIEwgOTE5IDM3MyBMIDkxOCAzNzQgWiBNIDkxOSAzNDkgTCA5MjAgMzQ4IEwgOTI5IDM0OCBMIDkzMyAzNTIgTCA5MzMgMzU0IEwgOTMwIDM1OCBMIDkyMSAzNTkgTCA5MTkgMzU3IFogTSA4ODYgMzQ0IEwgODg1IDM0NSBMIDg4NSAzNzMgTCA4ODkgMzc0IEwgODkwIDM3MyBMIDg5MCAzNDQgWiBNIDg4NSAzNDUgTCA4ODYgMzQ0IEwgODg3IDM0NSBMIDg4NiAzNDYgWiBNIDg0MiAzNDQgTCA4NDEgMzQ1IEwgODQxIDM3MyBMIDg0MiAzNzQgTCA4NjEgMzc0IEwgODYyIDM3MCBMIDg0NyAzNzAgTCA4NDYgMzY5IEwgODQ2IDM2MiBMIDg0NyAzNjEgTCA4NTkgMzYxIEwgODYwIDM2MCBMIDg2MCAzNTcgTCA4NTggMzU2IEwgODU3IDM1NyBMIDg1NiAzNTYgTCA4NDkgMzU2IEwgODQ4IDM1NyBMIDg0NiAzNTUgTCA4NDYgMzQ5IEwgODQ3IDM0OCBMIDg2MSAzNDggTCA4NjIgMzQ1IEwgODYxIDM0NCBaIE0gODYwIDM0NyBMIDg2MSAzNDYgTCA4NjIgMzQ3IEwgODYxIDM0OCBaIE0gNzk1IDM0NCBMIDc5NCAzNDUgTCA3OTQgMzczIEwgNzk1IDM3NCBMIDc5OSAzNzMgTCA3OTkgMzYyIEwgODAwIDM2MSBMIDgxMiAzNjEgTCA4MTMgMzYyIEwgODEzIDM3MiBMIDgxNSAzNzQgTCA4MTcgMzc0IEwgODE5IDM3MSBMIDgxOCAzNzAgTCA4MTggMzQ1IEwgODE3IDM0NCBMIDgxMyAzNDUgTCA4MTMgMzU1IEwgODExIDM1NyBMIDgxMCAzNTYgTCA4MDEgMzU3IEwgNzk5IDM1NSBMIDc5OSAzNDUgWiBNIDc1MSAzNDQgTCA3NTAgMzQ1IEwgNzUxIDM0OCBMIDc1OCAzNDggTCA3NTkgMzQ5IEwgNzU5IDM3MyBMIDc2MyAzNzQgTCA3NjQgMzczIEwgNzY0IDM1MCBMIDc2NiAzNDggTCA3NzMgMzQ4IEwgNzc0IDM0NiBMIDc3MyAzNDQgWiBNIDc2MiAzNzMgTCA3NjMgMzcyIEwgNzY0IDM3MyBMIDc2MyAzNzQgWiBNIDc1MCAzNDcgTCA3NTEgMzQ2IEwgNzUyIDM0NyBMIDc1MSAzNDggWiBNIDc1MCAzNDUgTCA3NTEgMzQ0IEwgNzUyIDM0NSBMIDc1MSAzNDYgWiBNIDEyOTkgMzQzIEwgMTI5NCAzNDUgTCAxMjkxIDM0OCBMIDEyOTEgMzU2IEwgMTI5NyAzNjAgTCAxMzA1IDM2MiBMIDEzMDggMzY1IEwgMTMwOCAzNjcgTCAxMzA1IDM3MCBMIDEyOTggMzcwIEwgMTI5MiAzNjYgTCAxMjkwIDM2NyBMIDEyOTAgMzcwIEwgMTI5NiAzNzQgTCAxMzA2IDM3NCBMIDEzMTEgMzcxIEwgMTMxMyAzNjcgTCAxMzEzIDM2MyBMIDEzMDkgMzU4IEwgMTI5OCAzNTUgTCAxMjk2IDM1MyBMIDEyOTYgMzUwIEwgMTMwMSAzNDcgTCAxMzA4IDM1MCBMIDEzMTEgMzUwIEwgMTMxMiAzNDcgTCAxMzA3IDM0NCBaIE0gMTE3NSAzNDUgTCAxMTcyIDM0MyBMIDExNzAgMzQ0IEwgMTE2NSAzNTkgTCAxMTYyIDM2NCBMIDExNTggMzU2IEwgMTE1NSAzNDUgTCAxMTUyIDM0MyBMIDExNTAgMzQ0IEwgMTE0NCAzNjIgTCAxMTQyIDM2NCBMIDExMzUgMzQ1IEwgMTEzMSAzNDQgTCAxMTMwIDM0OCBMIDExMzYgMzYyIEwgMTEzOSAzNzMgTCAxMTQzIDM3NCBMIDExNDUgMzcyIEwgMTE1MCAzNTcgTCAxMTUyIDM1NSBMIDExNTQgMzU3IEwgMTE2MCAzNzQgTCAxMTY0IDM3NCBaIE0gMTE2MyAzNzMgTCAxMTY0IDM3MiBMIDExNjUgMzczIEwgMTE2NCAzNzQgWiBNIDExNDIgMzczIEwgMTE0MyAzNzIgTCAxMTQ0IDM3MyBMIDExNDMgMzc0IFogTSAxMTU5IDM3MiBMIDExNjAgMzcxIEwgMTE2MSAzNzIgTCAxMTYwIDM3MyBaIE0gMTE0MyAzNzIgTCAxMTQ0IDM3MSBMIDExNDUgMzcyIEwgMTE0NCAzNzMgWiBNIDExNjMgMzYzIEwgMTE2NCAzNjIgTCAxMTY1IDM2MyBMIDExNjQgMzY0IFogTSAxMTMzIDM1NiBMIDExMzQgMzU1IEwgMTEzNSAzNTYgTCAxMTM0IDM1NyBaIE0gMTEzMyAzNDUgTCAxMTM0IDM0NCBMIDExMzUgMzQ1IEwgMTEzNCAzNDYgWiBNIDEwOTQgMzQzIEwgMTA4NyAzNDggTCAxMDg2IDM1MSBMIDEwODcgMzU2IEwgMTA5MyAzNjAgTCAxMTAxIDM2MiBMIDExMDQgMzY2IEwgMTEwMCAzNzAgTCAxMDk1IDM3MCBMIDEwODggMzY2IEwgMTA4NiAzNjggTCAxMDg2IDM3MCBMIDEwOTIgMzc0IEwgMTEwMiAzNzQgTCAxMTA4IDM3MCBMIDExMDkgMzYyIEwgMTEwMyAzNTcgTCAxMDk0IDM1NSBMIDEwOTIgMzUzIEwgMTA5MiAzNTAgTCAxMDk3IDM0NyBMIDExMDYgMzUwIEwgMTEwNyAzNDYgTCAxMTAwIDM0MyBaIE0gMTA5MyAzNzAgTCAxMDk0IDM2OSBMIDEwOTUgMzcwIEwgMTA5NCAzNzEgWiBNIDEwODcgMzY3IEwgMTA4OCAzNjYgTCAxMDkwIDM2NyBMIDEwODkgMzY4IFogTSAxMDM3IDM0NCBMIDEwMzcgMzY2IEwgMTAzNiAzNjcgTCAxMDM3IDM3MyBMIDEwNDAgMzc0IEwgMTA0MiAzNzIgTCAxMDQyIDM1NSBMIDEwNDMgMzU0IEwgMTA1NSAzNzAgTCAxMDU5IDM3NCBMIDEwNjEgMzc0IEwgMTA2MyAzNzIgTCAxMDYzIDM0NiBMIDEwNjIgMzQ0IEwgMTA1OCAzNDQgTCAxMDU3IDM2MiBMIDEwNTYgMzYzIEwgMTA0MiAzNDQgTCAxMDQwIDM0MyBaIE0gMTA2MSAzNzIgTCAxMDYyIDM3MSBMIDEwNjMgMzcyIEwgMTA2MiAzNzMgWiBNIDEwNjIgMzUzIEwgMTA2MyAzNTQgTCAxMDYyIDM1OCBMIDEwNjEgMzU3IFogTSA5OTkgMzQzIEwgOTk3IDM0NSBMIDk4OCAzNjUgTCA5ODYgMzczIEwgOTg5IDM3NCBMIDk5MyAzNjcgTCAxMDA3IDM2NyBMIDEwMTAgMzczIEwgMTAxMyAzNzQgTCAxMDE1IDM3MyBMIDEwMTUgMzcxIEwgMTAwMyAzNDQgWiBNIDEwMDAgMzUxIEwgMTAwNSAzNjAgTCAxMDA0IDM2MiBMIDk5NiAzNjIgTCA5OTUgMzYxIFoiIGZpbGw9IiM2NDY3NkYiIGZpbGwtcnVsZT0iZXZlbm9kZCIvPgo8L3N2Zz4K" alt="ASKHolder" class="h-8 w-auto min-w-[160px] logo-light">
+          <img src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNTE2IiBoZWlnaHQ9IjQwMiIgdmlld0JveD0iMCAwIDE1MTYgNDAyIj4KICA8dGl0bGU+QVNLSG9sZGVyIGxvZ288L3RpdGxlPgogIDxkZXNjPkN1c3RvbSBBU0tIb2xkZXIgbG9nbywgdmVjdG9yLXRyYWNlZCBmcm9tIGFwcHJvdmVkIGFydHdvcmsuIFRleHQgaXMgb3V0bGluZWQgYXMgcGF0aHMuPC9kZXNjPgogIDxwYXRoIGQ9Ik0gMTM0MSAzNzAgTCAxMzM4IDM2OCBMIDEzMzUgMzcwIEwgMTMzNSAzNzMgTCAxMzM5IDM3NCBMIDEzNDEgMzcyIFogTSA3MDAgMzY4IEwgNjk4IDM3MCBMIDY5OCAzNzMgTCA3MDMgMzc0IEwgNzA0IDM3MCBaIE0gNjU2IDM0NSBMIDY1NCAzNDcgTCA2NTQgMzcyIEwgNjU2IDM3NCBMIDY3NCAzNzQgTCA2NzUgMzcwIEwgNjYwIDM3MCBMIDY1OSAzNjkgTCA2NTkgMzYzIEwgNjYxIDM2MSBMIDY3MiAzNjEgTCA2NzMgMzU5IEwgNjcxIDM1NyBMIDY2MCAzNTcgTCA2NTkgMzUxIEwgNjYxIDM0OSBMIDY3NCAzNDkgTCA2NzUgMzQ2IEwgNjc0IDM0NSBaIE0gNjE0IDM0NiBMIDYwOSAzNTAgTCA2MDYgMzU4IEwgNjA3IDM2NSBMIDYwOSAzNjkgTCA2MTYgMzc0IEwgNjI2IDM3NCBMIDYzMiAzNzAgTCA2MzIgMzY4IEwgNjI5IDM2NiBMIDYyNCAzNzAgTCA2MTkgMzcwIEwgNjE1IDM2OCBMIDYxMiAzNjQgTCA2MTIgMzU1IEwgNjE5IDM0OSBMIDYyMyAzNDkgTCA2MjggMzUyIEwgNjMwIDM1MiBMIDYzMiAzNDkgTCA2MjYgMzQ1IFogTSA1ODAgMzQ1IEwgNTc5IDM0NyBMIDU3OSAzNzIgTCA1ODAgMzc0IEwgNTgzIDM3NCBMIDU4NSAzNzIgTCA1ODUgMzQ3IEwgNTgzIDM0NSBaIE0gNTM4IDM0NSBMIDUzNCAzNDcgTCA1MjkgMzUzIEwgNTI4IDM1NiBMIDUyOSAzNjYgTCA1MzQgMzcyIEwgNTM4IDM3NCBMIDU0OCAzNzQgTCA1NTIgMzcyIEwgNTU3IDM2NiBMIDU1OCAzNjIgTCA1NTcgMzUzIEwgNTUyIDM0NyBMIDU0OCAzNDUgWiBNIDU0MSAzNDkgTCA1NDUgMzQ5IEwgNTQ5IDM1MSBMIDU1MiAzNTUgTCA1NTMgMzU5IEwgNTUxIDM2NiBMIDU0NSAzNzAgTCA1MzggMzY5IEwgNTMzIDM2MiBMIDUzMyAzNTcgTCA1MzUgMzUzIFogTSA0ODMgMzQ1IEwgNDgyIDM0OCBMIDQ5MyAzNzMgTCA0OTggMzc0IEwgNTEwIDM0NyBMIDUwOCAzNDUgTCA1MDYgMzQ1IEwgNTA0IDM0NyBMIDUwMyAzNTIgTCA0OTYgMzY2IEwgNDk0IDM2NCBMIDQ4NyAzNDYgWiBNIDQxNCAzNDUgTCA0MTMgMzQ2IEwgNDEzIDM3MyBMIDQxNyAzNzQgTCA0MTggMzczIEwgNDE4IDM2NCBMIDQyNCAzNjMgTCA0MzIgMzc0IEwgNDM2IDM3NCBMIDQzNyAzNzIgTCA0MzEgMzYzIEwgNDM2IDM1NyBMIDQzNSAzNDkgTCA0MjkgMzQ1IFogTSA0MTggMzUwIEwgNDE5IDM0OSBMIDQyNyAzNDkgTCA0MzAgMzUxIEwgNDMxIDM1NSBMIDQyOCAzNTkgTCA0MTkgMzU5IEwgNDE4IDM1OCBaIE0gMzY3IDM0NSBMIDM2NiAzNDcgTCAzNjYgMzYzIEwgMzY4IDM3MCBMIDM3MyAzNzQgTCAzODYgMzczIEwgMzg5IDM3MCBMIDM5MSAzNjUgTCAzOTEgMzQ3IEwgMzkwIDM0NSBMIDM4NiAzNDYgTCAzODYgMzY1IEwgMzgxIDM3MCBMIDM3NyAzNzAgTCAzNzIgMzY2IEwgMzcxIDM0NSBaIE0gMzIzIDM0NiBMIDMxOSAzNDkgTCAzMTYgMzU0IEwgMzE1IDM1OSBMIDMxNyAzNjcgTCAzMjEgMzcyIEwgMzI1IDM3NCBMIDMzOCAzNzMgTCAzNDEgMzcxIEwgMzQ1IDM2NSBMIDM0NiAzNTggTCAzNDQgMzUyIEwgMzQxIDM0OCBMIDMzNSAzNDUgWiBNIDMyOSAzNDkgTCAzMzUgMzUwIEwgMzQwIDM1NiBMIDM0MCAzNjMgTCAzMzMgMzcwIEwgMzI2IDM2OSBMIDMyMSAzNjMgTCAzMjIgMzU0IEwgMzI2IDM1MCBaIE0gMjczIDM0NSBMIDI3MiAzNDggTCAyODEgMzYxIEwgMjgyIDM3MyBMIDI4NSAzNzQgTCAyODcgMzcyIEwgMjg3IDM2MSBMIDI5NyAzNDcgTCAyOTUgMzQ1IEwgMjkzIDM0NSBMIDI4NCAzNTcgTCAyNzcgMzQ2IFogTSAxMjQ0IDM0NCBMIDEyNDMgMzQ1IEwgMTI0MyAzNzMgTCAxMjQ0IDM3NCBMIDEyNDggMzczIEwgMTI0OCAzNjQgTCAxMjQ5IDM2MyBMIDEyNTUgMzYzIEwgMTI2MyAzNzQgTCAxMjY2IDM3NCBMIDEyNjcgMzcxIEwgMTI2MiAzNjMgTCAxMjY3IDM1NyBMIDEyNjYgMzQ3IEwgMTI2MSAzNDQgWiBNIDEyNDggMzUwIEwgMTI1MCAzNDggTCAxMjU4IDM0OCBMIDEyNjIgMzUxIEwgMTI2MiAzNTUgTCAxMjU3IDM1OSBMIDEyNTAgMzU5IEwgMTI0OCAzNTcgWiBNIDExOTggMzQ0IEwgMTE5NyAzNDUgTCAxMTk3IDM3MyBMIDExOTggMzc0IEwgMTIxOCAzNzQgTCAxMjE5IDM3MCBMIDEyMTcgMzY5IEwgMTIwNSAzNjkgTCAxMjA0IDM3MCBMIDEyMDIgMzY4IEwgMTIwMyAzNjEgTCAxMjE1IDM2MSBMIDEyMTYgMzYwIEwgMTIxNSAzNTYgTCAxMjAzIDM1NiBMIDEyMDIgMzQ5IEwgMTIwMyAzNDggTCAxMjE4IDM0OCBMIDEyMTkgMzQ1IEwgMTIxOCAzNDQgWiBNIDkxNSAzNDQgTCA5MTQgMzQ1IEwgOTE0IDM3MyBMIDkxNSAzNzQgTCA5MTkgMzczIEwgOTE5IDM2NCBMIDkyMCAzNjMgTCA5MjYgMzYzIEwgOTMxIDM3MSBMIDkzNCAzNzQgTCA5MzcgMzc0IEwgOTM4IDM3MSBMIDkzMiAzNjIgTCA5MzcgMzU3IEwgOTM4IDM1NCBMIDkzNyAzNDggTCA5MzIgMzQ0IFogTSA5MTkgMzQ5IEwgOTIwIDM0OCBMIDkyOSAzNDggTCA5MzMgMzUyIEwgOTMzIDM1NCBMIDkzMCAzNTggTCA5MjEgMzU5IEwgOTE5IDM1NyBaIE0gODg2IDM0NCBMIDg4NSAzNDUgTCA4ODUgMzczIEwgODg5IDM3NCBMIDg5MCAzNzMgTCA4OTAgMzQ0IFogTSA4NDIgMzQ0IEwgODQxIDM0NSBMIDg0MSAzNzMgTCA4NDIgMzc0IEwgODYxIDM3NCBMIDg2MiAzNzAgTCA4NDcgMzcwIEwgODQ2IDM2OSBMIDg0NiAzNjIgTCA4NDcgMzYxIEwgODU5IDM2MSBMIDg2MCAzNjAgTCA4NjAgMzU3IEwgODU4IDM1NiBMIDg1NyAzNTcgTCA4NTYgMzU2IEwgODQ5IDM1NiBMIDg0OCAzNTcgTCA4NDYgMzU1IEwgODQ2IDM0OSBMIDg0NyAzNDggTCA4NjEgMzQ4IEwgODYyIDM0NSBMIDg2MSAzNDQgWiBNIDc5NSAzNDQgTCA3OTQgMzQ1IEwgNzk0IDM3MyBMIDc5NSAzNzQgTCA3OTkgMzczIEwgNzk5IDM2MiBMIDgwMCAzNjEgTCA4MTIgMzYxIEwgODEzIDM2MiBMIDgxMyAzNzIgTCA4MTUgMzc0IEwgODE3IDM3NCBMIDgxOSAzNzEgTCA4MTggMzcwIEwgODE4IDM0NSBMIDgxNyAzNDQgTCA4MTMgMzQ1IEwgODEzIDM1NSBMIDgxMSAzNTcgTCA4MTAgMzU2IEwgODAxIDM1NyBMIDc5OSAzNTUgTCA3OTkgMzQ1IFogTSA3NTEgMzQ0IEwgNzUwIDM0NSBMIDc1MSAzNDggTCA3NTggMzQ4IEwgNzU5IDM0OSBMIDc1OSAzNzMgTCA3NjMgMzc0IEwgNzY0IDM3MyBMIDc2NCAzNTAgTCA3NjYgMzQ4IEwgNzczIDM0OCBMIDc3NCAzNDYgTCA3NzMgMzQ0IFogTSAxMjk5IDM0MyBMIDEyOTQgMzQ1IEwgMTI5MSAzNDggTCAxMjkxIDM1NiBMIDEyOTcgMzYwIEwgMTMwNSAzNjIgTCAxMzA4IDM2NSBMIDEzMDggMzY3IEwgMTMwNSAzNzAgTCAxMjk4IDM3MCBMIDEyOTIgMzY2IEwgMTI5MCAzNjcgTCAxMjkwIDM3MCBMIDEyOTYgMzc0IEwgMTMwNiAzNzQgTCAxMzExIDM3MSBMIDEzMTMgMzY3IEwgMTMxMyAzNjMgTCAxMzA5IDM1OCBMIDEyOTggMzU1IEwgMTI5NiAzNTMgTCAxMjk2IDM1MCBMIDEzMDEgMzQ3IEwgMTMwOCAzNTAgTCAxMzExIDM1MCBMIDEzMTIgMzQ3IEwgMTMwNyAzNDQgWiBNIDExNzUgMzQ1IEwgMTE3MiAzNDMgTCAxMTcwIDM0NCBMIDExNjUgMzU5IEwgMTE2MiAzNjQgTCAxMTU4IDM1NiBMIDExNTUgMzQ1IEwgMTE1MiAzNDMgTCAxMTUwIDM0NCBMIDExNDQgMzYyIEwgMTE0MiAzNjQgTCAxMTM1IDM0NSBMIDExMzEgMzQ0IEwgMTEzMCAzNDggTCAxMTM2IDM2MiBMIDExMzkgMzczIEwgMTE0MyAzNzQgTCAxMTQ1IDM3MiBMIDExNTAgMzU3IEwgMTE1MiAzNTUgTCAxMTU0IDM1NyBMIDExNjAgMzc0IEwgMTE2NCAzNzQgWiBNIDEwOTQgMzQzIEwgMTA4NyAzNDggTCAxMDg2IDM1MSBMIDEwODcgMzU2IEwgMTA5MyAzNjAgTCAxMTAxIDM2MiBMIDExMDQgMzY2IEwgMTEwMCAzNzAgTCAxMDk1IDM3MCBMIDEwODggMzY2IEwgMTA4NiAzNjggTCAxMDg2IDM3MCBMIDEwOTIgMzc0IEwgMTEwMiAzNzQgTCAxMTA4IDM3MCBMIDExMDkgMzYyIEwgMTEwMyAzNTcgTCAxMDk0IDM1NSBMIDEwOTIgMzUzIEwgMTA5MiAzNTAgTCAxMDk3IDM0NyBMIDExMDYgMzUwIEwgMTEwNyAzNDYgTCAxMTAwIDM0MyBaIE0gMTAzNyAzNDQgTCAxMDM3IDM2NiBMIDEwMzYgMzY3IEwgMTAzNyAzNzMgTCAxMDQwIDM3NCBMIDEwNDIgMzcyIEwgMTA0MiAzNTUgTCAxMDQzIDM1NCBMIDEwNTUgMzcwIEwgMTA1OSAzNzQgTCAxMDYxIDM3NCBMIDEwNjMgMzcyIEwgMTA2MyAzNDYgTCAxMDYyIDM0NCBMIDEwNTggMzQ0IEwgMTA1NyAzNjIgTCAxMDU2IDM2MyBMIDEwNDIgMzQ0IEwgMTA0MCAzNDMgWiBNIDk5OSAzNDMgTCA5OTcgMzQ1IEwgOTg4IDM2NSBMIDk4NiAzNzMgTCA5ODkgMzc0IEwgOTkzIDM2NyBMIDEwMDcgMzY3IEwgMTAxMCAzNzMgTCAxMDEzIDM3NCBMIDEwMTUgMzczIEwgMTAxNSAzNzEgTCAxMDAzIDM0NCBaIE0gMTAwMCAzNTEgTCAxMDA1IDM2MCBMIDEwMDQgMzYyIEwgOTk2IDM2MiBMIDk5NSAzNjEgWiBNIDE0ODMgMTU5IEwgMTQ3MyAxNTYgTCAxNDY0IDE1NiBMIDE0NTIgMTU5IEwgMTQ0MSAxNjUgTCAxNDMyIDE3NCBMIDE0MjkgMTgwIEwgMTQyNyAxNzkgTCAxNDI3IDE3MCBMIDE0MjQgMTY0IEwgMTQxNyAxNTkgTCAxNDAzIDE1OCBMIDEzOTQgMTYzIEwgMTM5MSAxNzAgTCAxMzkxIDI4NiBMIDEzOTQgMjk0IEwgMTM5OSAyOTkgTCAxNDAxIDI5OCBMIDE0MDIgMzAwIEwgMTQwNSAyOTkgTCAxNDIxIDMwMCBMIDE0MjkgMjk0IEwgMTQzMSAyOTAgTCAxNDMxIDIxOSBMIDE0MzMgMjEwIEwgMTQzOCAyMDIgTCAxNDQ4IDE5NSBMIDE0NTYgMTkzIEwgMTQ3OSAxOTMgTCAxNDg0IDE5MSBMIDE0ODggMTg3IEwgMTQ5MCAxODMgTCAxNDkwIDE2OCBMIDE0ODggMTY0IFogTSAxMjg4IDE1OSBMIDEyNzUgMTY0IEwgMTI2NyAxNjkgTCAxMjU0IDE4MiBMIDEyNDUgMTk4IEwgMTI0MCAyMTcgTCAxMjQwIDI0MiBMIDEyNDYgMjYzIEwgMTI1NSAyNzggTCAxMjY2IDI4OSBMIDEyODQgMjk5IEwgMTMwMCAzMDMgTCAxMzIzIDMwMyBMIDEzMzUgMzAxIEwgMTM0NyAyOTcgTCAxMzYzIDI4OCBMIDEzNjkgMjgyIEwgMTM3MSAyNzggTCAxMzcxIDI2OCBMIDEzNjUgMjYwIEwgMTM1OSAyNTcgTCAxMzUwIDI1NyBMIDEzMzYgMjY3IEwgMTMyOSAyNzAgTCAxMzIxIDI3MiBMIDEzMDcgMjcyIEwgMTI5NiAyNjggTCAxMjg0IDI1NyBMIDEyODAgMjQ3IEwgMTI4MCAyNDIgTCAxMjgxIDI0MSBMIDEzNjggMjQxIEwgMTM3MSAyNDAgTCAxMzc3IDIzMyBMIDEzNzcgMjE1IEwgMTM3MiAxOTcgTCAxMzY3IDE4NyBMIDEzNTkgMTc2IEwgMTM1MSAxNjkgTCAxMzM5IDE2MiBMIDEzMjcgMTU4IEwgMTMxNSAxNTYgTCAxMzA0IDE1NiBaIE0gMTI3OCAyMTQgTCAxMjc5IDIxMyBMIDEyODAgMjE0IEwgMTI3OSAyMTUgWiBNIDEyODAgMjEwIEwgMTI4NSAxOTkgTCAxMjk1IDE5MCBMIDEzMDQgMTg3IEwgMTMxNiAxODcgTCAxMzI0IDE5MCBMIDEzMzQgMTk5IEwgMTMzOCAyMDcgTCAxMzM5IDIxNSBMIDEzMzggMjE2IEwgMTI4MSAyMTYgWiBNIDkzNiAxNTcgTCA5MjQgMTYwIEwgOTExIDE2NiBMIDkwNCAxNzEgTCA4OTAgMTg3IEwgODg0IDE5OSBMIDg4MCAyMTQgTCA4NzkgMjM5IEwgODgxIDI1MCBMIDg4NCAyNjAgTCA4OTIgMjc1IEwgOTA0IDI4OCBMIDkxMSAyOTMgTCA5MjEgMjk4IEwgOTM5IDMwMyBMIDk2NyAzMDIgTCA5ODAgMjk4IEwgOTkzIDI5MSBMIDEwMDUgMjgwIEwgMTAxMCAyNzMgTCAxMDE2IDI2MSBMIDEwMjAgMjQ3IEwgMTAyMSAyNDAgTCAxMDIwIDIxNSBMIDEwMTIgMTkyIEwgMTAwNSAxODEgTCA5OTUgMTcxIEwgOTgyIDE2MyBMIDk2OCAxNTggTCA5NTUgMTU2IFogTSA5MTggMjQwIEwgOTE5IDIzOSBMIDkyMCAyNDAgTCA5MTkgMjQxIFogTSA5MTcgMjI1IEwgOTE4IDIyNCBMIDkxOSAyMjUgTCA5MTggMjI2IFogTSA5NDMgMTkwIEwgOTU3IDE5MCBMIDk2NiAxOTQgTCA5NzQgMjAyIEwgOTc3IDIwNyBMIDk4MSAyMjEgTCA5ODEgMjM5IEwgOTc3IDI1MiBMIDk2OSAyNjMgTCA5NjMgMjY3IEwgOTU3IDI2OSBMIDk0NCAyNjkgTCA5MzQgMjY1IEwgOTI0IDI1NCBMIDkxOSAyMzggTCA5MTkgMjIwIEwgOTIyIDIwOSBMIDkzMCAxOTcgTCA5MzcgMTkyIFogTSA3MjAgMTE1IEwgNzE2IDExOSBMIDcxNCAxMjQgTCA3MTQgMjg4IEwgNzE3IDI5NCBMIDcyNSAzMDAgTCA3NDQgMzAwIEwgNzUyIDI5NCBMIDc1NSAyODcgTCA3NTUgMjIyIEwgNzU2IDIyMSBMIDgxNiAyMjEgTCA4MjMgMjIwIEwgODI1IDIyMiBMIDgyNSAyODcgTCA4MjggMjk0IEwgODM2IDMwMCBMIDg0NSAzMDAgTCA4NDYgMjk5IEwgODU1IDMwMCBMIDg1OSAyOTggTCA4NjMgMjk0IEwgODY2IDI4NiBMIDg2NiAxMjcgTCA4NjIgMTE3IEwgODU0IDExMiBMIDgzNyAxMTIgTCA4MzEgMTE1IEwgODI2IDEyMSBMIDgyNSAxMjQgTCA4MjUgMTg0IEwgODI0IDE4NSBMIDc1NiAxODUgTCA3NTUgMTg0IEwgNzU1IDEyNiBMIDc1MyAxMjAgTCA3NDcgMTE0IEwgNzQyIDExMiBMIDcyNiAxMTIgWiBNIDg2NCAyNTggTCA4NjUgMjU3IEwgODY2IDI1OCBMIDg2NSAyNTkgWiBNIDg2NCAyMzggTCA4NjUgMjM3IEwgODY2IDIzOSBMIDg2NSAyNDAgWiBNIDg2NCAyMTQgTCA4NjUgMjEzIEwgODY2IDIxNCBMIDg2NSAyMTUgWiBNIDEyMTggMTA2IEwgMTIwMCAxMDUgTCAxMTkzIDEwOSBMIDExODkgMTE3IEwgMTE4OSAxNzIgTCAxMTg4IDE3MyBMIDExNzYgMTYzIEwgMTE2NCAxNTggTCAxMTU1IDE1NiBMIDExMzQgMTU3IEwgMTEyNSAxNjAgTCAxMTExIDE2OCBMIDExMDEgMTc4IEwgMTA5MiAxOTMgTCAxMDg3IDIwOCBMIDEwODUgMjIyIEwgMTA4NiAyNDMgTCAxMDkxIDI2MiBMIDExMDIgMjgxIEwgMTExNSAyOTMgTCAxMTI4IDMwMCBMIDExNDAgMzAzIEwgMTE2MSAzMDIgTCAxMTc2IDI5NSBMIDExODYgMjg2IEwgMTE5MCAyODAgTCAxMTkxIDI4NyBMIDExOTQgMjk0IEwgMTIwMSAzMDAgTCAxMjE4IDMwMCBMIDEyMjMgMjk3IEwgMTIyNiAyOTMgTCAxMjI3IDI5MCBMIDEyMjcgMTE5IEwgMTIyMyAxMTAgWiBNIDExMzkgMzAyIEwgMTE0MCAzMDEgTCAxMTQxIDMwMiBMIDExNDAgMzAzIFogTSAxMTI1IDIxMyBMIDExMjYgMjEyIEwgMTEyNyAyMTMgTCAxMTI2IDIxNCBaIE0gMTE1MSAxODggTCAxMTY1IDE4OCBMIDExNzYgMTkzIEwgMTE4NSAyMDMgTCAxMTkwIDIxNyBMIDExOTAgMjM5IEwgMTE4NSAyNTMgTCAxMTc2IDI2MyBMIDExNjkgMjY3IEwgMTE2MSAyNjkgTCAxMTQ5IDI2OCBMIDExMzkgMjYzIEwgMTEzMCAyNTMgTCAxMTI1IDIzOCBMIDExMjUgMjE5IEwgMTEyNyAyMTEgTCAxMTMyIDIwMSBMIDExNDAgMTkzIFogTSAxMDQ1IDEwNSBMIDEwMzcgMTEwIEwgMTAzNCAxMTcgTCAxMDM0IDI4NyBMIDEwMzYgMjkzIEwgMTA0MSAyOTggTCAxMDQ1IDMwMCBMIDEwNDcgMjk5IEwgMTA2MyAzMDAgTCAxMDcwIDI5NSBMIDEwNzMgMjg4IEwgMTA3MyAyNjQgTCAxMDcyIDI2MyBMIDEwNzIgMTIwIEwgMTA2OSAxMTIgTCAxMDYyIDEwNiBaIE0gNjg2IDQwIEwgNjc3IDM2IEwgNjY1IDM2IEwgNjUyIDQyIEwgNTU0IDEzOCBMIDU1MyAxMzcgTCA1NTMgNTkgTCA1NDkgNDkgTCA1NDIgNDIgTCA1MzYgMzkgTCA1MjQgMzggTCA1MTIgNDMgTCA1MDYgNTAgTCA1MDMgNTggTCA1MDMgMjk5IEwgNTA2IDMwOCBMIDUxNCAzMTYgTCA1MjAgMzE5IEwgNTI2IDMyMCBMIDUzOCAzMTggTCA1NDkgMzA5IEwgNTUzIDI5OSBMIDU1MyAyMzQgTCA1NTQgMjMzIEwgNjQxIDMxNiBMIDY0OCAzMTkgTCA2NjIgMzE5IEwgNjcxIDMxNSBMIDY3OCAzMDggTCA2ODEgMzAwIEwgNjgxIDI4OCBMIDY3NSAyNzcgTCA1ODQgMTkwIEwgNjk1IDgxIEwgNzAwIDcwIEwgNzAwIDU5IEwgNjk1IDQ4IFogTSA1MjYgMzE5IEwgNTI3IDMxOCBMIDUzMCAzMTkgTCA1MjkgMzIwIFogTSA1MzQgMzE4IEwgNTM1IDMxNyBMIDUzNiAzMTggTCA1MzUgMzE5IFogTSA2ODEgOTMgTCA2ODIgOTIgTCA2ODMgOTMgTCA2ODIgOTQgWiBNIDY5MyA4MSBMIDY5NCA4MCBMIDY5NSA4MSBMIDY5NCA4MiBaIE0gNjk4IDYwIEwgNjk5IDU5IEwgNzAwIDYxIEwgNjk5IDYyIFogTSA2ODYgNjAgTCA2ODYgNzAgTCA2ODQgNzQgTCA2MDIgMTU0IEwgNTk3IDE1NiBMIDU5MCAxNTYgTCA1ODEgMTUxIEwgNTc3IDE0MyBMIDU3OSAxMzQgTCA2NjEgNTIgTCA2NjggNDkgTCA2NzMgNDkgTCA2ODAgNTIgWiBNIDI3IDMwMiBMIDMxIDMxMiBMIDM3IDMxOCBMIDQ1IDMyMiBMIDU2IDMyMyBMIDYxIDMyMiBMIDY5IDMxOCBMIDc2IDMxMSBMIDEwNyAyNDggTCAxMDcgMjQ2IEwgMTEzIDIzNiBMIDExOCAyNDAgTCAyNDggMjQwIEwgMjU0IDIzNiBMIDI5MSAzMTEgTCAyOTYgMzE3IEwgMzA1IDMyMiBMIDMxNyAzMjMgTCAzMjggMzE5IEwgMzM3IDMwOSBMIDMzOCAzMDMgTCAzNDAgMzAwIEwgMzQ1IDMwMyBMIDM2NyAzMTEgTCAzODkgMzE1IEwgNDEzIDMxNSBMIDQzMSAzMTEgTCA0NDQgMzA2IEwgNDU2IDI5OSBMIDQ3MSAyODYgTCA0NzkgMjc1IEwgNDg1IDI2MyBMIDQ4OSAyNDkgTCA0OTAgMjMzIEwgNDg4IDIyMCBMIDQ4NCAyMDggTCA0NzUgMTk0IEwgNDY4IDE4NyBMIDQ1NCAxNzcgTCA0MzAgMTY2IEwgMzg1IDE1MSBMIDM3MSAxNDQgTCAzNjYgMTM3IEwgMzY2IDEyOSBMIDM3MSAxMjEgTCAzNzggMTE2IEwgMzg1IDExMyBMIDM5MyAxMTEgTCA0MTQgMTExIEwgNDMyIDExNiBMIDQ0NiAxMjMgTCA0NTggMTMxIEwgNDcxIDEzMiBMIDQ4MCAxMjcgTCA0ODYgMTE4IEwgNDg3IDEwNiBMIDQ4NSAxMDAgTCA0ODAgOTMgTCA0NzMgODcgTCA0NTQgNzYgTCA0MzUgNjkgTCA0MTMgNjUgTCAzOTIgNjUgTCAzNzYgNjggTCAzNTcgNzUgTCAzNDEgODUgTCAzMjkgOTcgTCAzMjMgMTA2IEwgMzE5IDExNCBMIDMxNSAxMjcgTCAzMTUgMTM1IEwgMzE0IDEzNiBMIDMxNSAxNDggTCAzMTggMTU5IEwgMzIzIDE2OCBMIDMzMCAxNzYgTCAzMzkgMTgzIEwgMzU0IDE5MSBMIDQwNyAyMTAgTCA0MjMgMjE3IEwgNDI5IDIyMSBMIDQzOCAyMzEgTCA0MzkgMjQ1IEwgNDM1IDI1NCBMIDQyNyAyNjIgTCA0MTYgMjY4IEwgNDAwIDI3MSBMIDM4NiAyNzAgTCAzNzEgMjY2IEwgMzYxIDI2MSBMIDM0NSAyNTAgTCAzMzMgMjUwIEwgMzI2IDI1NCBMIDMyMiAyNTkgTCAzMjAgMjU3IEwgMzAzIDIyMyBMIDMwMyAyMjEgTCAyMTIgNDEgTCAyMDIgMzIgTCAxODkgMjcgTCAxNzcgMjcgTCAxNjcgMzAgTCAxNjAgMzQgTCAxNTAgNDUgTCAxNDIgNjMgTCAzMiAyODMgTCAyOCAyODkgWiBNIDM4OCAzMTQgTCAzODkgMzEzIEwgMzkwIDMxNCBMIDM4OSAzMTUgWiBNIDM2NiAzMTAgTCAzNjcgMzA5IEwgMzY4IDMxMCBMIDM2NyAzMTEgWiBNIDM2MyAzMDkgTCAzNjQgMzA4IEwgMzY1IDMwOSBMIDM2NCAzMTAgWiBNIDQ4MCAyNjkgTCA0ODEgMjY4IEwgNDgyIDI2OSBMIDQ4MSAyNzAgWiBNIDQ4MSAyNjcgTCA0ODIgMjY2IEwgNDgzIDI2NyBMIDQ4MiAyNjggWiBNIDQ4MiAyNjUgTCA0ODMgMjY0IEwgNDg0IDI2NSBMIDQ4MyAyNjYgWiBNIDI0OCAxMTYgTCAyNDkgMTE1IEwgMjUwIDExNiBMIDI0OSAxMTcgWiBNIDE4MiA5MSBMIDE5NiAxMTYgTCAyMDkgMTQ0IEwgMjE1IDE0NSBMIDIyMSAxNDggTCAyMjggMTU4IEwgMjI5IDE2NCBMIDIyOCAxNzAgTCAyMjUgMTc2IEwgMjM3IDE5OSBMIDIzNiAyMDEgTCAxMzEgMjAxIEwgMTMwIDIwMCBMIDEzOCAxODMgTCAxMzEgMTgwIEwgMTI2IDE3NSBMIDEyMyAxNjggTCAxMjQgMTU4IEwgMTI2IDE1NCBMIDEzMiAxNDggTCAxMzYgMTQ2IEwgMTU3IDE0MyBaIiBmaWxsPSIjRkZGRkZGIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiLz4gPHBhdGggZD0iTSAxMjUgMTYwIEwgMTI2IDE3MiBMIDEzMiAxNzkgTCAxNDMgMTgzIEwgMTYxIDE4MyBMIDE2MiAxODQgTCAxNjIgMTk1IEwgMTY4IDE5MSBMIDE3NiAxODMgTCAyMDkgMTgzIEwgMjE3IDE4MSBMIDIyNCAxNzUgTCAyMjcgMTY3IEwgMjI2IDE1NyBMIDIyMyAxNTIgTCAyMTggMTQ4IEwgMjA2IDE0NSBMIDE5OSAxNDUgTCAxOTggMTQ2IEwgMTk2IDE0NSBMIDE0MiAxNDYgTCAxMzIgMTUwIEwgMTI4IDE1NCBaIE0gMTk2IDE1OSBMIDE5OSAxNTkgTCAyMDMgMTY0IEwgMjAzIDE2NiBMIDE5OSAxNzAgTCAxOTYgMTcwIEwgMTkyIDE2NyBMIDE5MiAxNjMgWiBNIDE3MiAxNjIgTCAxNzYgMTU5IEwgMTc5IDE1OSBMIDE4MiAxNjEgTCAxODMgMTY2IEwgMTgxIDE2OSBMIDE3NiAxNzAgTCAxNzIgMTY3IFogTSAxNTUgMTU5IEwgMTU5IDE1OSBMIDE2MyAxNjQgTCAxNjIgMTY3IEwgMTU4IDE3MCBMIDE1NCAxNjkgTCAxNTIgMTY2IEwgMTUyIDE2MyBaIE0gNjgxIDU1IEwgNjc0IDUxIEwgNjY3IDUxIEwgNjYxIDU0IEwgNjM1IDgxIEwgNTgzIDEzMSBMIDU3OSAxMzggTCA1NzkgMTQ1IEwgNTgxIDE0OSBMIDU4OSAxNTQgTCA1OTggMTU0IEwgNjA4IDE0NyBMIDY4MiA3NCBMIDY4NSA2NCBaIiBmaWxsPSIjRjNBNTNEIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiLz4KPC9zdmc+Cg==" alt="ASKHolder" class="h-8 w-auto min-w-[160px] logo-dark">
+        </a>
+        <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-gutter-lg">
+          <a href="../public-homepage/PublicHomepage.html" class="font-label text-label-lg text-on-surface-variant hover:text-primary py-5 transition-colors duration-state-change" data-design-text-token="label-lg">Overview</a>
+          <a href="../discover-companies/DiscoverCompanies.html" class="font-label text-label-lg text-on-surface-variant hover:text-primary py-5 transition-colors duration-state-change" data-design-text-token="label-lg">Listed Companies</a>
+          <a href="../questions-feed/QuestionsFeed.html" class="font-label text-label-lg text-on-surface font-semibold border-b-2 border-secondary py-5" data-design-text-token="label-lg">Questions Feed</a>
+          <a href="../insights-homepage/InsightsHomepage.html" class="font-label text-label-lg text-on-surface-variant hover:text-primary py-5 transition-colors duration-state-change" data-design-text-token="label-lg">Insights</a>
+          <a href="../investor-dashboard/InvestorDashboard.html" class="font-label text-label-lg text-on-surface-variant hover:text-primary py-5 transition-colors duration-state-change" data-design-text-token="label-lg">Investor Workspace</a>
+        </nav>
+      </div>
+
+      <div class="flex items-center gap-gutter-sm">
+        <a href="../discover-companies/DiscoverCompanies.html" class="hidden sm:inline-flex items-center gap-gutter-xs px-gutter-md py-2 bg-surface text-on-surface border border-outline-variant rounded font-label text-label-lg hover:border-secondary transition-colors duration-state-change" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary">
+          <span class="material-symbols-outlined text-title-md text-secondary" aria-hidden="true">search</span>
+          <span data-design-text-token="label-lg">Find Company</span>
+        </a>
+        <a href="../auth-portal/AuthPortal.html" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-2 bg-secondary text-on-secondary rounded font-label text-label-lg hover:opacity-90 transition-colors duration-state-change" data-component-id="button-primary" data-component-type="button" data-component-variant="primary">
+          <span data-design-text-token="label-lg">Investor Sign In</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 bg-surface-container-low py-gutter-xl px-gutter-lg">
+    <div class="max-w-5xl mx-auto flex flex-col gap-gutter-lg">
+      <!-- Breadcrumb -->
+      <nav aria-label="Breadcrumb" class="flex items-center gap-gutter-xs font-label text-label-md text-on-surface-variant">
+        <a href="../company-profile/CompanyProfile.html" class="hover:text-primary">Tata Consultancy Services Ltd (NSE: TCS)</a>
+        <span>/</span>
+        <span class="text-on-surface">Question #Q-4821</span>
+      </nav>
+
+      <!-- Question Detail Card -->
+      <section class="bg-surface border border-outline-variant rounded-lg p-gutter-xl flex flex-col gap-gutter-lg">
+        <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <span class="font-mono text-mono-sm text-primary bg-primary-container px-2.5 py-0.5 rounded">NSE: TCS (Demo)</span>
+              <span class="px-2.5 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm">Status: Under Review (Demo)</span>
+              <span class="px-2.5 py-1 rounded-full bg-surface-container text-on-surface-variant font-label text-label-sm">Illustrative Demo · Company Not Joined</span>
+            </div>
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface text-balance">
+              FY27 GenAI deal pipeline conversion and operating margin corridor
+            </h1>
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <span class="font-label text-label-md text-on-surface">Canonical Collective Question</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-surface-container text-on-surface-variant font-label text-label-sm">Fictional Demo Record</span>
+              <span class="font-body text-body-sm text-on-surface-variant">Submitted 14 Dec 2026 · <strong id="joined-investor-count" class="text-on-surface tabular-nums">42</strong> distinct investors joined</span>
+            </div>
+          </div>
+
+          <!-- Separate Upvote Widget -->
+          <button type="button" id="detail-upvote" onclick="toggleDetailVote()" class="inline-flex flex-col items-center justify-center px-gutter-lg py-3 bg-surface-container-low border border-outline-variant rounded-lg text-on-surface hover:border-secondary shrink-0">
+            <span class="material-symbols-outlined text-headline-sm text-secondary" aria-hidden="true">arrow_upward</span>
+            <span id="detail-vote-count" class="font-headline text-headline-sm tabular-nums">248</span>
+            <span id="detail-vote-label" class="font-label text-label-sm">Separate Upvote</span>
+          </button>
+        </div>
+
+        <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant max-w-prose text-pretty">
+          Illustrative sample question: Management outlined ₹4,200 Cr capex in Q2 for cloud and AI infrastructure. Could the Investor Relations team clarify the expected payback period, deal conversion velocity from pilot to production, and whether the 26%–28% EBIT margin corridor remains intact for FY27?
+        </p>
+
+        <!-- Collective Question Action Bar (Join vs Upvote vs Follow) -->
+        <div class="flex flex-wrap items-center justify-between gap-gutter-sm p-gutter-md bg-surface-container-low border border-outline-variant rounded-lg">
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <button type="button" id="join-question-btn" onclick="toggleJoinQuestion()" class="inline-flex items-center gap-1.5 px-gutter-md py-2 bg-secondary text-on-secondary hover:opacity-90 rounded font-label text-label-md">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">group_add</span>
+              <span id="join-question-label">Join Collective Question (1 per account)</span>
+            </button>
+            <button type="button" id="follow-question-btn" onclick="toggleFollowQuestion()" class="inline-flex items-center gap-1.5 px-gutter-md py-2 bg-surface border border-outline-variant rounded font-label text-label-md text-on-surface hover:border-secondary">
+              <span class="material-symbols-outlined text-body-md text-secondary" aria-hidden="true">notifications</span>
+              <span id="follow-question-label">Follow Question</span>
+            </button>
+          </div>
+          <span class="font-body text-body-sm text-on-surface-variant">Joining counts your investor account once; upvotes &amp; follows are tracked separately.</span>
+        </div>
+
+        <!-- Consolidated Investor Variations & Consolidation History -->
+        <div class="bg-surface-container-low border border-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-sm">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm border-b border-outline-variant pb-gutter-xs">
+            <span class="font-label text-label-md text-on-surface flex items-center gap-1.5">
+              <span class="material-symbols-outlined text-body-md text-secondary" aria-hidden="true">merge_type</span>
+              <span>Consolidated Investor Submissions (2 Original Variations Preserved)</span>
+            </span>
+            <span class="font-label text-label-sm text-on-surface-variant">Confirmed by Moderator · 16 Dec 2026</span>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-sm">
+            <div class="bg-surface border border-outline-variant rounded p-3 flex flex-col gap-1">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-label text-label-sm text-on-surface">Meera Krishnan · Sample Investor</span>
+                <span class="font-body text-body-sm text-on-surface-variant">14 Dec 2026</span>
+              </div>
+              <p class="font-body text-body-sm text-on-surface-variant">“What is the expected payback horizon on ₹4,200 Cr AI cloud capex and impact on FY27 EBIT margins?”</p>
+            </div>
+            <div class="bg-surface border border-outline-variant rounded p-3 flex flex-col gap-1">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-label text-label-sm text-on-surface">Rohan Kulkarni · Sample Institutional</span>
+                <span class="font-body text-body-sm text-on-surface-variant">15 Dec 2026</span>
+              </div>
+              <p class="font-body text-body-sm text-on-surface-variant">“Can management quantify GenAI pilot-to-production conversion velocity within the 26%–28% corridor?”</p>
+            </div>
+          </div>
+          <p class="font-body text-body-sm text-on-surface-variant">
+            Consolidation audit: Original wording and attribution are preserved. Materially different time periods or financial topics are never auto-merged.
+          </p>
+        </div>
+
+        <!-- Official Company Response Container (Empty State for Unjoined Company) -->
+        <div class="bg-surface-container-low border-2 border-primary rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm border-b border-outline-variant pb-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">gavel</span>
+                <span>Official Company Response</span>
+              </span>
+              <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-surface-container text-on-surface-variant font-label text-label-sm">
+                <span class="material-symbols-outlined text-body-sm text-outline" aria-hidden="true">domain_disabled</span>
+                <span>Company Not Joined · Empty State</span>
+              </span>
+            </div>
+            <span class="font-body text-body-sm text-on-surface-variant">No official IR statement published</span>
+          </div>
+
+          <div class="flex flex-col gap-gutter-sm">
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface text-pretty">
+              Tata Consultancy Services Ltd has not joined ASKHolder yet. No official Investor Relations response has been published for this sample question.
+            </p>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+              Format preview: Once an authorized company representative joins ASKHolder, one official response is published here with signatory identity, publication timestamp, and version history, notifying all 42 participating and following investors.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm pt-gutter-xs border-t border-outline-variant">
+            <span class="font-label text-label-sm text-on-surface-variant">Authorized Rep: Pending Onboarding · Version History: None</span>
+            <span class="font-label text-label-sm text-on-surface-variant">Notification Scope: All joined &amp; following investors</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Follow-Up Questions & Community Discussion Section -->
+      <section class="bg-surface border border-outline-variant rounded-lg p-gutter-xl flex flex-col gap-gutter-md">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-sm border-b border-outline-variant pb-gutter-sm">
+          <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Follow-Up Questions &amp; Discussion (Sample)</h2>
+          <span class="font-label text-label-sm text-on-surface-variant">Investor-generated commentary (not official company guidance)</span>
+        </div>
+
+        <div class="flex flex-col gap-gutter-md">
+          <!-- Follow-up with Spin-off option -->
+          <div class="p-gutter-md bg-surface-container-low rounded-lg border border-outline-variant flex flex-col gap-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-gutter-xs">
+                <span class="px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm">Follow-Up Question</span>
+                <span class="font-label text-label-md text-on-surface">Meera Krishnan</span>
+                <span class="font-body text-body-sm text-on-surface-variant">· 17 Dec 2026</span>
+              </div>
+              <button type="button" onclick="spinOffFollowUp(this)" class="px-2.5 py-1 bg-surface border border-outline-variant rounded font-label text-label-sm text-primary hover:border-primary">Spin off as separate question</button>
+            </div>
+            <p class="font-body text-body-md text-on-surface-variant">Follow-up: Can management break out FY28–FY29 sovereign cloud depreciation schedules separately from FY27 margin guidance?</p>
+          </div>
+
+          <div class="p-gutter-md bg-surface-container-low rounded-lg border border-outline-variant flex flex-col gap-1.5">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-gutter-xs">
+                <span class="font-label text-label-md text-on-surface">Arjun Nair</span>
+                <span class="px-2 py-0.5 rounded-full bg-surface-container text-on-surface-variant font-label text-label-sm">Sample Retail Investor (Demo)</span>
+              </div>
+              <span class="font-body text-body-sm text-on-surface-variant">17 Dec 2026</span>
+            </div>
+            <p class="font-body text-body-md text-on-surface-variant">Illustrative note: Interested in how internal accruals will fund sovereign AI cloud capex.</p>
+          </div>
+        </div>
+
+        <form onsubmit="event.preventDefault(); this.reset();" class="flex flex-col sm:flex-row gap-gutter-sm pt-gutter-sm">
+          <input type="text" placeholder="Add a follow-up question or shareholder comment..." class="flex-1 px-3.5 py-2.5 bg-surface border border-outline-variant rounded font-body text-body-md">
+          <button type="submit" class="px-gutter-lg py-2.5 bg-secondary text-on-secondary hover:opacity-90 rounded font-label text-label-lg">Post Follow-Up</button>
+        </form>
+      </section>
+
+      <!-- Related Questions -->
+      <section class="bg-surface border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+        <h2 class="font-headline text-headline-sm text-on-surface">Related Questions (Same Company)</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+          <a href="../question-detail/QuestionDetail.html" class="border border-outline-variant rounded-lg p-gutter-md hover:border-secondary transition-colors flex flex-col gap-1.5">
+            <span class="font-label text-label-sm text-on-surface-variant">Margins &amp; Guidance · 19 investors joined</span>
+            <span class="font-title text-title-md text-on-surface">UK &amp; Continental Europe discretionary IT spend recovery indicators</span>
+          </a>
+          <a href="../question-detail/QuestionDetail.html" class="border border-outline-variant rounded-lg p-gutter-md hover:border-secondary transition-colors flex flex-col gap-1.5">
+            <span class="font-label text-label-sm text-on-surface-variant">Capital Allocation · 14 investors joined</span>
+            <span class="font-title text-title-md text-on-surface">FY27 share buyback vs special dividend payout framework</span>
+          </a>
+        </div>
+      </section>
+      </div>
+
+      <!-- YouTube-Style Question Detail & Company Response Skeletons -->
+      <div id="qdetail-loading" hidden role="status" aria-label="Loading question details" class="flex flex-col gap-gutter-lg">
+        <div class="bg-surface border border-outline-variant rounded-lg p-gutter-xl flex flex-col gap-gutter-lg">
+          <div class="flex justify-between items-start gap-gutter-md">
+            <div class="flex-1 flex flex-col gap-3">
+              <div class="flex gap-2"><div class="ask-skel h-5 w-28"></div><div class="ask-skel ask-skel-pill h-6 w-36"></div></div>
+              <div class="ask-skel h-8 w-4/5"></div>
+              <div class="flex items-center gap-3"><div class="ask-skel ask-skel-circle w-7 h-7"></div><div class="ask-skel h-4 w-64"></div></div>
+            </div>
+            <div class="ask-skel w-24 h-20 rounded-lg shrink-0"></div>
+          </div>
+          <div class="flex flex-col gap-2"><div class="ask-skel h-4 w-full"></div><div class="ask-skel h-4 w-5/6"></div></div>
+          <div class="bg-surface-container-low border border-outline-variant rounded-lg p-gutter-md flex gap-2">
+            <div class="ask-skel h-9 w-52"></div><div class="ask-skel h-9 w-32"></div><div class="ask-skel h-9 w-28"></div>
+          </div>
+        </div>
+        <div class="bg-surface border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="ask-skel ask-skel-pill h-5 w-44"></div>
+          <div class="ask-skel h-4 w-full"></div>
+          <div class="ask-skel h-4 w-3/4"></div>
+        </div>
+      </div>
+
+      <!-- Error State -->
+      <section id="qdetail-error" hidden class="bg-surface border border-outline-variant rounded-lg p-gutter-xl text-center flex flex-col items-center gap-gutter-md">
+        <span class="material-symbols-outlined text-display-md text-error" aria-hidden="true">error_outline</span>
+        <div><h2 class="font-headline text-headline-sm text-on-surface">Unable to load question thread</h2><p class="font-body text-body-md text-on-surface-variant mt-1">We couldn&#39;t fetch this question&#39;s collective votes and responses.</p></div>
+        <button type="button" onclick="retryDetailLoad()" class="inline-flex items-center gap-2 px-gutter-lg py-2.5 bg-secondary text-on-secondary hover:opacity-90 rounded font-label text-label-lg"><span class="material-symbols-outlined text-body-md">refresh</span><span>Retry</span></button>
+      </section>
+
+      <!-- Empty State -->
+      <section id="qdetail-empty" hidden class="bg-surface border border-outline-variant rounded-lg p-gutter-xl text-center flex flex-col items-center gap-gutter-md">
+        <span class="material-symbols-outlined text-display-md text-outline" aria-hidden="true">forum</span>
+        <div><h2 class="font-headline text-headline-sm text-on-surface">No responses or follow-ups yet</h2><p class="font-body text-body-md text-on-surface-variant mt-1">This thread is awaiting company IR review.</p></div>
+        <button type="button" onclick="setDetailState(&#39;loaded&#39;)" class="px-gutter-lg py-2.5 bg-secondary text-on-secondary hover:opacity-90 rounded font-label text-label-lg">Restore Thread</button>
+      </section>
+
+      <!-- Offline State -->
+      <section id="qdetail-offline" hidden class="bg-surface border border-outline-variant rounded-lg p-gutter-xl text-center flex flex-col items-center gap-gutter-md">
+        <span class="material-symbols-outlined text-display-md text-outline" aria-hidden="true">wifi_off</span>
+        <div><h2 class="font-headline text-headline-sm text-on-surface">Offline — Thread unavailable</h2><p class="font-body text-body-md text-on-surface-variant mt-1">Reconnect to join, upvote, or post follow-ups.</p></div>
+        <button type="button" onclick="retryDetailLoad()" class="inline-flex items-center gap-2 px-gutter-lg py-2.5 bg-secondary text-on-secondary hover:opacity-90 rounded font-label text-label-lg"><span class="material-symbols-outlined text-body-md">refresh</span><span>Retry Connection</span></button>
+      </section>
+    
+  </main>
+
+  <!-- Report Modal & Toast -->
+  <div id="detail-report-modal" hidden class="fixed inset-0 z-50 bg-primary/40 flex items-center justify-center p-gutter-md">
+    <div class="bg-surface border border-outline-variant rounded-xl max-w-md w-full p-gutter-lg flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between border-b border-outline-variant pb-gutter-sm">
+        <h2 class="font-headline text-headline-sm text-on-surface">Report Content</h2>
+        <button type="button" onclick="document.getElementById(&#39;detail-report-modal&#39;).hidden = true" class="text-on-surface-variant hover:text-primary"><span class="material-symbols-outlined">close</span></button>
+      </div>
+      <form onsubmit="event.preventDefault(); document.getElementById(&#39;detail-report-modal&#39;).hidden = true; showDetailToast(&#39;Report logged for moderation review (Demo).&#39;);" class="flex flex-col gap-gutter-md">
+        <label class="flex flex-col gap-1.5">
+          <span class="font-label text-label-md text-on-surface">Moderation Reason</span>
+          <select class="px-3 py-2 bg-surface border border-outline-variant rounded font-body text-body-sm">
+            <option>Spam or promotional solicitation</option>
+            <option>Duplicate question</option>
+            <option>Abusive language</option>
+          </select>
+        </label>
+        <div class="flex justify-end gap-2">
+          <button type="button" onclick="document.getElementById(&#39;detail-report-modal&#39;).hidden = true" class="px-4 py-2 bg-surface border border-outline-variant rounded font-label text-label-md text-on-surface">Cancel</button>
+          <button type="submit" class="px-4 py-2 bg-error text-on-error rounded font-label text-label-md">Submit Report</button>
+        </div>
+      </form>
+    </div>
+  </div>
+  <div id="detail-toast" hidden role="status" class="fixed bottom-6 right-6 z-50 bg-primary text-on-primary px-gutter-lg py-3 rounded-lg flex items-center gap-gutter-sm">
+    <span class="material-symbols-outlined text-secondary">check_circle</span>
+    <span id="detail-toast-text" class="font-label text-label-md"></span>
+  </div>
+
+  <!-- Subtle Back to Top Control -->
+  <div class="fixed bottom-6 right-6 z-20">
+    <a href="#top" aria-label="Back to top" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-full bg-surface border border-outline-variant text-on-surface hover:border-secondary font-label text-label-sm shadow-sm">
+      <span class="material-symbols-outlined text-body-md text-secondary" aria-hidden="true">arrow_upward</span>
+      <span>Top</span>
+    </a>
+  </div>
+
+  <!-- Shared Footer -->
+  <footer class="bg-primary text-on-primary py-gutter-xl px-gutter-lg mt-auto">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-start md:items-center justify-between gap-gutter-lg">
+      <div class="flex flex-col gap-gutter-xs">
+        <img src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNTE2IiBoZWlnaHQ9IjQwMiIgdmlld0JveD0iMCAwIDE1MTYgNDAyIj4KICA8dGl0bGU+QVNLSG9sZGVyIGxvZ288L3RpdGxlPgogIDxkZXNjPkN1c3RvbSBBU0tIb2xkZXIgbG9nbywgdmVjdG9yLXRyYWNlZCBmcm9tIGFwcHJvdmVkIGFydHdvcmsuIFRleHQgaXMgb3V0bGluZWQgYXMgcGF0aHMuPC9kZXNjPgogIDxwYXRoIGQ9Ik0gMTM0MSAzNzAgTCAxMzM4IDM2OCBMIDEzMzUgMzcwIEwgMTMzNSAzNzMgTCAxMzM5IDM3NCBMIDEzNDEgMzcyIFogTSA3MDAgMzY4IEwgNjk4IDM3MCBMIDY5OCAzNzMgTCA3MDMgMzc0IEwgNzA0IDM3MCBaIE0gNjU2IDM0NSBMIDY1NCAzNDcgTCA2NTQgMzcyIEwgNjU2IDM3NCBMIDY3NCAzNzQgTCA2NzUgMzcwIEwgNjYwIDM3MCBMIDY1OSAzNjkgTCA2NTkgMzYzIEwgNjYxIDM2MSBMIDY3MiAzNjEgTCA2NzMgMzU5IEwgNjcxIDM1NyBMIDY2MCAzNTcgTCA2NTkgMzUxIEwgNjYxIDM0OSBMIDY3NCAzNDkgTCA2NzUgMzQ2IEwgNjc0IDM0NSBaIE0gNjE0IDM0NiBMIDYwOSAzNTAgTCA2MDYgMzU4IEwgNjA3IDM2NSBMIDYwOSAzNjkgTCA2MTYgMzc0IEwgNjI2IDM3NCBMIDYzMiAzNzAgTCA2MzIgMzY4IEwgNjI5IDM2NiBMIDYyNCAzNzAgTCA2MTkgMzcwIEwgNjE1IDM2OCBMIDYxMiAzNjQgTCA2MTIgMzU1IEwgNjE5IDM0OSBMIDYyMyAzNDkgTCA2MjggMzUyIEwgNjMwIDM1MiBMIDYzMiAzNDkgTCA2MjYgMzQ1IFogTSA1ODAgMzQ1IEwgNTc5IDM0NyBMIDU3OSAzNzIgTCA1ODAgMzc0IEwgNTgzIDM3NCBMIDU4NSAzNzIgTCA1ODUgMzQ3IEwgNTgzIDM0NSBaIE0gNTM4IDM0NSBMIDUzNCAzNDcgTCA1MjkgMzUzIEwgNTI4IDM1NiBMIDUyOSAzNjYgTCA1MzQgMzcyIEwgNTM4IDM3NCBMIDU0OCAzNzQgTCA1NTIgMzcyIEwgNTU3IDM2NiBMIDU1OCAzNjIgTCA1NTcgMzUzIEwgNTUyIDM0NyBMIDU0OCAzNDUgWiBNIDU0MSAzNDkgTCA1NDUgMzQ5IEwgNTQ5IDM1MSBMIDU1MiAzNTUgTCA1NTMgMzU5IEwgNTUxIDM2NiBMIDU0NSAzNzAgTCA1MzggMzY5IEwgNTMzIDM2MiBMIDUzMyAzNTcgTCA1MzUgMzUzIFogTSA0ODMgMzQ1IEwgNDgyIDM0OCBMIDQ5MyAzNzMgTCA0OTggMzc0IEwgNTEwIDM0NyBMIDUwOCAzNDUgTCA1MDYgMzQ1IEwgNTA0IDM0NyBMIDUwMyAzNTIgTCA0OTYgMzY2IEwgNDk0IDM2NCBMIDQ4NyAzNDYgWiBNIDQxNCAzNDUgTCA0MTMgMzQ2IEwgNDEzIDM3MyBMIDQxNyAzNzQgTCA0MTggMzczIEwgNDE4IDM2NCBMIDQyNCAzNjMgTCA0MzIgMzc0IEwgNDM2IDM3NCBMIDQzNyAzNzIgTCA0MzEgMzYzIEwgNDM2IDM1NyBMIDQzNSAzNDkgTCA0MjkgMzQ1IFogTSA0MTggMzUwIEwgNDE5IDM0OSBMIDQyNyAzNDkgTCA0MzAgMzUxIEwgNDMxIDM1NSBMIDQyOCAzNTkgTCA0MTkgMzU5IEwgNDE4IDM1OCBaIE0gMzY3IDM0NSBMIDM2NiAzNDcgTCAzNjYgMzYzIEwgMzY4IDM3MCBMIDM3MyAzNzQgTCAzODYgMzczIEwgMzg5IDM3MCBMIDM5MSAzNjUgTCAzOTEgMzQ3IEwgMzkwIDM0NSBMIDM4NiAzNDYgTCAzODYgMzY1IEwgMzgxIDM3MCBMIDM3NyAzNzAgTCAzNzIgMzY2IEwgMzcxIDM0NSBaIE0gMzIzIDM0NiBMIDMxOSAzNDkgTCAzMTYgMzU0IEwgMzE1IDM1OSBMIDMxNyAzNjcgTCAzMjEgMzcyIEwgMzI1IDM3NCBMIDMzOCAzNzMgTCAzNDEgMzcxIEwgMzQ1IDM2NSBMIDM0NiAzNTggTCAzNDQgMzUyIEwgMzQxIDM0OCBMIDMzNSAzNDUgWiBNIDMyOSAzNDkgTCAzMzUgMzUwIEwgMzQwIDM1NiBMIDM0MCAzNjMgTCAzMzMgMzcwIEwgMzI2IDM2OSBMIDMyMSAzNjMgTCAzMjIgMzU0IEwgMzI2IDM1MCBaIE0gMjczIDM0NSBMIDI3MiAzNDggTCAyODEgMzYxIEwgMjgyIDM3MyBMIDI4NSAzNzQgTCAyODcgMzcyIEwgMjg3IDM2MSBMIDI5NyAzNDcgTCAyOTUgMzQ1IEwgMjkzIDM0NSBMIDI4NCAzNTcgTCAyNzcgMzQ2IFogTSAxMjQ0IDM0NCBMIDEyNDMgMzQ1IEwgMTI0MyAzNzMgTCAxMjQ0IDM3NCBMIDEyNDggMzczIEwgMTI0OCAzNjQgTCAxMjQ5IDM2MyBMIDEyNTUgMzYzIEwgMTI2MyAzNzQgTCAxMjY2IDM3NCBMIDEyNjcgMzcxIEwgMTI2MiAzNjMgTCAxMjY3IDM1NyBMIDEyNjYgMzQ3IEwgMTI2MSAzNDQgWiBNIDEyNDggMzUwIEwgMTI1MCAzNDggTCAxMjU4IDM0OCBMIDEyNjIgMzUxIEwgMTI2MiAzNTUgTCAxMjU3IDM1OSBMIDEyNTAgMzU5IEwgMTI0OCAzNTcgWiBNIDExOTggMzQ0IEwgMTE5NyAzNDUgTCAxMTk3IDM3MyBMIDExOTggMzc0IEwgMTIxOCAzNzQgTCAxMjE5IDM3MCBMIDEyMTcgMzY5IEwgMTIwNSAzNjkgTCAxMjA0IDM3MCBMIDEyMDIgMzY4IEwgMTIwMyAzNjEgTCAxMjE1IDM2MSBMIDEyMTYgMzYwIEwgMTIxNSAzNTYgTCAxMjAzIDM1NiBMIDEyMDIgMzQ5IEwgMTIwMyAzNDggTCAxMjE4IDM0OCBMIDEyMTkgMzQ1IEwgMTIxOCAzNDQgWiBNIDkxNSAzNDQgTCA5MTQgMzQ1IEwgOTE0IDM3MyBMIDkxNSAzNzQgTCA5MTkgMzczIEwgOTE5IDM2NCBMIDkyMCAzNjMgTCA5MjYgMzYzIEwgOTMxIDM3MSBMIDkzNCAzNzQgTCA5MzcgMzc0IEwgOTM4IDM3MSBMIDkzMiAzNjIgTCA5MzcgMzU3IEwgOTM4IDM1NCBMIDkzNyAzNDggTCA5MzIgMzQ0IFogTSA5MTkgMzQ5IEwgOTIwIDM0OCBMIDkyOSAzNDggTCA5MzMgMzUyIEwgOTMzIDM1NCBMIDkzMCAzNTggTCA5MjEgMzU5IEwgOTE5IDM1NyBaIE0gODg2IDM0NCBMIDg4NSAzNDUgTCA4ODUgMzczIEwgODg5IDM3NCBMIDg5MCAzNzMgTCA4OTAgMzQ0IFogTSA4NDIgMzQ0IEwgODQxIDM0NSBMIDg0MSAzNzMgTCA4NDIgMzc0IEwgODYxIDM3NCBMIDg2MiAzNzAgTCA4NDcgMzcwIEwgODQ2IDM2OSBMIDg0NiAzNjIgTCA4NDcgMzYxIEwgODU5IDM2MSBMIDg2MCAzNjAgTCA4NjAgMzU3IEwgODU4IDM1NiBMIDg1NyAzNTcgTCA4NTYgMzU2IEwgODQ5IDM1NiBMIDg0OCAzNTcgTCA4NDYgMzU1IEwgODQ2IDM0OSBMIDg0NyAzNDggTCA4NjEgMzQ4IEwgODYyIDM0NSBMIDg2MSAzNDQgWiBNIDc5NSAzNDQgTCA3OTQgMzQ1IEwgNzk0IDM3MyBMIDc5NSAzNzQgTCA3OTkgMzczIEwgNzk5IDM2MiBMIDgwMCAzNjEgTCA4MTIgMzYxIEwgODEzIDM2MiBMIDgxMyAzNzIgTCA4MTUgMzc0IEwgODE3IDM3NCBMIDgxOSAzNzEgTCA4MTggMzcwIEwgODE4IDM0NSBMIDgxNyAzNDQgTCA4MTMgMzQ1IEwgODEzIDM1NSBMIDgxMSAzNTcgTCA4MTAgMzU2IEwgODAxIDM1NyBMIDc5OSAzNTUgTCA3OTkgMzQ1IFogTSA3NTEgMzQ0IEwgNzUwIDM0NSBMIDc1MSAzNDggTCA3NTggMzQ4IEwgNzU5IDM0OSBMIDc1OSAzNzMgTCA3NjMgMzc0IEwgNzY0IDM3MyBMIDc2NCAzNTAgTCA3NjYgMzQ4IEwgNzczIDM0OCBMIDc3NCAzNDYgTCA3NzMgMzQ0IFogTSAxMjk5IDM0MyBMIDEyOTQgMzQ1IEwgMTI5MSAzNDggTCAxMjkxIDM1NiBMIDEyOTcgMzYwIEwgMTMwNSAzNjIgTCAxMzA4IDM2NSBMIDEzMDggMzY3IEwgMTMwNSAzNzAgTCAxMjk4IDM3MCBMIDEyOTIgMzY2IEwgMTI5MCAzNjcgTCAxMjkwIDM3MCBMIDEyOTYgMzc0IEwgMTMwNiAzNzQgTCAxMzExIDM3MSBMIDEzMTMgMzY3IEwgMTMxMyAzNjMgTCAxMzA5IDM1OCBMIDEyOTggMzU1IEwgMTI5NiAzNTMgTCAxMjk2IDM1MCBMIDEzMDEgMzQ3IEwgMTMwOCAzNTAgTCAxMzExIDM1MCBMIDEzMTIgMzQ3IEwgMTMwNyAzNDQgWiBNIDExNzUgMzQ1IEwgMTE3MiAzNDMgTCAxMTcwIDM0NCBMIDExNjUgMzU5IEwgMTE2MiAzNjQgTCAxMTU4IDM1NiBMIDExNTUgMzQ1IEwgMTE1MiAzNDMgTCAxMTUwIDM0NCBMIDExNDQgMzYyIEwgMTE0MiAzNjQgTCAxMTM1IDM0NSBMIDExMzEgMzQ0IEwgMTEzMCAzNDggTCAxMTM2IDM2MiBMIDExMzkgMzczIEwgMTE0MyAzNzQgTCAxMTQ1IDM3MiBMIDExNTAgMzU3IEwgMTE1MiAzNTUgTCAxMTU0IDM1NyBMIDExNjAgMzc0IEwgMTE2NCAzNzQgWiBNIDEwOTQgMzQzIEwgMTA4NyAzNDggTCAxMDg2IDM1MSBMIDEwODcgMzU2IEwgMTA5MyAzNjAgTCAxMTAxIDM2MiBMIDExMDQgMzY2IEwgMTEwMCAzNzAgTCAxMDk1IDM3MCBMIDEwODggMzY2IEwgMTA4NiAzNjggTCAxMDg2IDM3MCBMIDEwOTIgMzc0IEwgMTEwMiAzNzQgTCAxMTA4IDM3MCBMIDExMDkgMzYyIEwgMTEwMyAzNTcgTCAxMDk0IDM1NSBMIDEwOTIgMzUzIEwgMTA5MiAzNTAgTCAxMDk3IDM0NyBMIDExMDYgMzUwIEwgMTEwNyAzNDYgTCAxMTAwIDM0MyBaIE0gMTAzNyAzNDQgTCAxMDM3IDM2NiBMIDEwMzYgMzY3IEwgMTAzNyAzNzMgTCAxMDQwIDM3NCBMIDEwNDIgMzcyIEwgMTA0MiAzNTUgTCAxMDQzIDM1NCBMIDEwNTUgMzcwIEwgMTA1OSAzNzQgTCAxMDYxIDM3NCBMIDEwNjMgMzcyIEwgMTA2MyAzNDYgTCAxMDYyIDM0NCBMIDEwNTggMzQ0IEwgMTA1NyAzNjIgTCAxMDU2IDM2MyBMIDEwNDIgMzQ0IEwgMTA0MCAzNDMgWiBNIDk5OSAzNDMgTCA5OTcgMzQ1IEwgOTg4IDM2NSBMIDk4NiAzNzMgTCA5ODkgMzc0IEwgOTkzIDM2NyBMIDEwMDcgMzY3IEwgMTAxMCAzNzMgTCAxMDEzIDM3NCBMIDEwMTUgMzczIEwgMTAxNSAzNzEgTCAxMDAzIDM0NCBaIE0gMTAwMCAzNTEgTCAxMDA1IDM2MCBMIDEwMDQgMzYyIEwgOTk2IDM2MiBMIDk5NSAzNjEgWiBNIDE0ODMgMTU5IEwgMTQ3MyAxNTYgTCAxNDY0IDE1NiBMIDE0NTIgMTU5IEwgMTQ0MSAxNjUgTCAxNDMyIDE3NCBMIDE0MjkgMTgwIEwgMTQyNyAxNzkgTCAxNDI3IDE3MCBMIDE0MjQgMTY0IEwgMTQxNyAxNTkgTCAxNDAzIDE1OCBMIDEzOTQgMTYzIEwgMTM5MSAxNzAgTCAxMzkxIDI4NiBMIDEzOTQgMjk0IEwgMTM5OSAyOTkgTCAxNDAxIDI5OCBMIDE0MDIgMzAwIEwgMTQwNSAyOTkgTCAxNDIxIDMwMCBMIDE0MjkgMjk0IEwgMTQzMSAyOTAgTCAxNDMxIDIxOSBMIDE0MzMgMjEwIEwgMTQzOCAyMDIgTCAxNDQ4IDE5NSBMIDE0NTYgMTkzIEwgMTQ3OSAxOTMgTCAxNDg0IDE5MSBMIDE0ODggMTg3IEwgMTQ5MCAxODMgTCAxNDkwIDE2OCBMIDE0ODggMTY0IFogTSAxMjg4IDE1OSBMIDEyNzUgMTY0IEwgMTI2NyAxNjkgTCAxMjU0IDE4MiBMIDEyNDUgMTk4IEwgMTI0MCAyMTcgTCAxMjQwIDI0MiBMIDEyNDYgMjYzIEwgMTI1NSAyNzggTCAxMjY2IDI4OSBMIDEyODQgMjk5IEwgMTMwMCAzMDMgTCAxMzIzIDMwMyBMIDEzMzUgMzAxIEwgMTM0NyAyOTcgTCAxMzYzIDI4OCBMIDEzNjkgMjgyIEwgMTM3MSAyNzggTCAxMzcxIDI2OCBMIDEzNjUgMjYwIEwgMTM1OSAyNTcgTCAxMzUwIDI1NyBMIDEzMzYgMjY3IEwgMTMyOSAyNzAgTCAxMzIxIDI3MiBMIDEzMDcgMjcyIEwgMTI5NiAyNjggTCAxMjg0IDI1NyBMIDEyODAgMjQ3IEwgMTI4MCAyNDIgTCAxMjgxIDI0MSBMIDEzNjggMjQxIEwgMTM3MSAyNDAgTCAxMzc3IDIzMyBMIDEzNzcgMjE1IEwgMTM3MiAxOTcgTCAxMzY3IDE4NyBMIDEzNTkgMTc2IEwgMTM1MSAxNjkgTCAxMzM5IDE2MiBMIDEzMjcgMTU4IEwgMTMxNSAxNTYgTCAxMzA0IDE1NiBaIE0gMTI3OCAyMTQgTCAxMjc5IDIxMyBMIDEyODAgMjE0IEwgMTI3OSAyMTUgWiBNIDEyODAgMjEwIEwgMTI4NSAxOTkgTCAxMjk1IDE5MCBMIDEzMDQgMTg3IEwgMTMxNiAxODcgTCAxMzI0IDE5MCBMIDEzMzQgMTk5IEwgMTMzOCAyMDcgTCAxMzM5IDIxNSBMIDEzMzggMjE2IEwgMTI4MSAyMTYgWiBNIDkzNiAxNTcgTCA5MjQgMTYwIEwgOTExIDE2NiBMIDkwNCAxNzEgTCA4OTAgMTg3IEwgODg0IDE5OSBMIDg4MCAyMTQgTCA4NzkgMjM5IEwgODgxIDI1MCBMIDg4NCAyNjAgTCA4OTIgMjc1IEwgOTA0IDI4OCBMIDkxMSAyOTMgTCA5MjEgMjk4IEwgOTM5IDMwMyBMIDk2NyAzMDIgTCA5ODAgMjk4IEwgOTkzIDI5MSBMIDEwMDUgMjgwIEwgMTAxMCAyNzMgTCAxMDE2IDI2MSBMIDEwMjAgMjQ3IEwgMTAyMSAyNDAgTCAxMDIwIDIxNSBMIDEwMTIgMTkyIEwgMTAwNSAxODEgTCA5OTUgMTcxIEwgOTgyIDE2MyBMIDk2OCAxNTggTCA5NTUgMTU2IFogTSA5MTggMjQwIEwgOTE5IDIzOSBMIDkyMCAyNDAgTCA5MTkgMjQxIFogTSA5MTcgMjI1IEwgOTE4IDIyNCBMIDkxOSAyMjUgTCA5MTggMjI2IFogTSA5NDMgMTkwIEwgOTU3IDE5MCBMIDk2NiAxOTQgTCA5NzQgMjAyIEwgOTc3IDIwNyBMIDk4MSAyMjEgTCA5ODEgMjM5IEwgOTc3IDI1MiBMIDk2OSAyNjMgTCA5NjMgMjY3IEwgOTU3IDI2OSBMIDk0NCAyNjkgTCA5MzQgMjY1IEwgOTI0IDI1NCBMIDkxOSAyMzggTCA5MTkgMjIwIEwgOTIyIDIwOSBMIDkzMCAxOTcgTCA5MzcgMTkyIFogTSA3MjAgMTE1IEwgNzE2IDExOSBMIDcxNCAxMjQgTCA3MTQgMjg4IEwgNzE3IDI5NCBMIDcyNSAzMDAgTCA3NDQgMzAwIEwgNzUyIDI5NCBMIDc1NSAyODcgTCA3NTUgMjIyIEwgNzU2IDIyMSBMIDgxNiAyMjEgTCA4MjMgMjIwIEwgODI1IDIyMiBMIDgyNSAyODcgTCA4MjggMjk0IEwgODM2IDMwMCBMIDg0NSAzMDAgTCA4NDYgMjk5IEwgODU1IDMwMCBMIDg1OSAyOTggTCA4NjMgMjk0IEwgODY2IDI4NiBMIDg2NiAxMjcgTCA4NjIgMTE3IEwgODU0IDExMiBMIDgzNyAxMTIgTCA4MzEgMTE1IEwgODI2IDEyMSBMIDgyNSAxMjQgTCA4MjUgMTg0IEwgODI0IDE4NSBMIDc1NiAxODUgTCA3NTUgMTg0IEwgNzU1IDEyNiBMIDc1MyAxMjAgTCA3NDcgMTE0IEwgNzQyIDExMiBMIDcyNiAxMTIgWiBNIDg2NCAyNTggTCA4NjUgMjU3IEwgODY2IDI1OCBMIDg2NSAyNTkgWiBNIDg2NCAyMzggTCA4NjUgMjM3IEwgODY2IDIzOSBMIDg2NSAyNDAgWiBNIDg2NCAyMTQgTCA4NjUgMjEzIEwgODY2IDIxNCBMIDg2NSAyMTUgWiBNIDEyMTggMTA2IEwgMTIwMCAxMDUgTCAxMTkzIDEwOSBMIDExODkgMTE3IEwgMTE4OSAxNzIgTCAxMTg4IDE3MyBMIDExNzYgMTYzIEwgMTE2NCAxNTggTCAxMTU1IDE1NiBMIDExMzQgMTU3IEwgMTEyNSAxNjAgTCAxMTExIDE2OCBMIDExMDEgMTc4IEwgMTA5MiAxOTMgTCAxMDg3IDIwOCBMIDEwODUgMjIyIEwgMTA4NiAyNDMgTCAxMDkxIDI2MiBMIDExMDIgMjgxIEwgMTExNSAyOTMgTCAxMTI4IDMwMCBMIDExNDAgMzAzIEwgMTE2MSAzMDIgTCAxMTc2IDI5NSBMIDExODYgMjg2IEwgMTE5MCAyODAgTCAxMTkxIDI4NyBMIDExOTQgMjk0IEwgMTIwMSAzMDAgTCAxMjE4IDMwMCBMIDEyMjMgMjk3IEwgMTIyNiAyOTMgTCAxMjI3IDI5MCBMIDEyMjcgMTE5IEwgMTIyMyAxMTAgWiBNIDExMzkgMzAyIEwgMTE0MCAzMDEgTCAxMTQxIDMwMiBMIDExNDAgMzAzIFogTSAxMTI1IDIxMyBMIDExMjYgMjEyIEwgMTEyNyAyMTMgTCAxMTI2IDIxNCBaIE0gMTE1MSAxODggTCAxMTY1IDE4OCBMIDExNzYgMTkzIEwgMTE4NSAyMDMgTCAxMTkwIDIxNyBMIDExOTAgMjM5IEwgMTE4NSAyNTMgTCAxMTc2IDI2MyBMIDExNjkgMjY3IEwgMTE2MSAyNjkgTCAxMTQ5IDI2OCBMIDExMzkgMjYzIEwgMTEzMCAyNTMgTCAxMTI1IDIzOCBMIDExMjUgMjE5IEwgMTEyNyAyMTEgTCAxMTMyIDIwMSBMIDExNDAgMTkzIFogTSAxMDQ1IDEwNSBMIDEwMzcgMTEwIEwgMTAzNCAxMTcgTCAxMDM0IDI4NyBMIDEwMzYgMjkzIEwgMTA0MSAyOTggTCAxMDQ1IDMwMCBMIDEwNDcgMjk5IEwgMTA2MyAzMDAgTCAxMDcwIDI5NSBMIDEwNzMgMjg4IEwgMTA3MyAyNjQgTCAxMDcyIDI2MyBMIDEwNzIgMTIwIEwgMTA2OSAxMTIgTCAxMDYyIDEwNiBaIE0gNjg2IDQwIEwgNjc3IDM2IEwgNjY1IDM2IEwgNjUyIDQyIEwgNTU0IDEzOCBMIDU1MyAxMzcgTCA1NTMgNTkgTCA1NDkgNDkgTCA1NDIgNDIgTCA1MzYgMzkgTCA1MjQgMzggTCA1MTIgNDMgTCA1MDYgNTAgTCA1MDMgNTggTCA1MDMgMjk5IEwgNTA2IDMwOCBMIDUxNCAzMTYgTCA1MjAgMzE5IEwgNTI2IDMyMCBMIDUzOCAzMTggTCA1NDkgMzA5IEwgNTUzIDI5OSBMIDU1MyAyMzQgTCA1NTQgMjMzIEwgNjQxIDMxNiBMIDY0OCAzMTkgTCA2NjIgMzE5IEwgNjcxIDMxNSBMIDY3OCAzMDggTCA2ODEgMzAwIEwgNjgxIDI4OCBMIDY3NSAyNzcgTCA1ODQgMTkwIEwgNjk1IDgxIEwgNzAwIDcwIEwgNzAwIDU5IEwgNjk1IDQ4IFogTSA1MjYgMzE5IEwgNTI3IDMxOCBMIDUzMCAzMTkgTCA1MjkgMzIwIFogTSA1MzQgMzE4IEwgNTM1IDMxNyBMIDUzNiAzMTggTCA1MzUgMzE5IFogTSA2ODEgOTMgTCA2ODIgOTIgTCA2ODMgOTMgTCA2ODIgOTQgWiBNIDY5MyA4MSBMIDY5NCA4MCBMIDY5NSA4MSBMIDY5NCA4MiBaIE0gNjk4IDYwIEwgNjk5IDU5IEwgNzAwIDYxIEwgNjk5IDYyIFogTSA2ODYgNjAgTCA2ODYgNzAgTCA2ODQgNzQgTCA2MDIgMTU0IEwgNTk3IDE1NiBMIDU5MCAxNTYgTCA1ODEgMTUxIEwgNTc3IDE0MyBMIDU3OSAxMzQgTCA2NjEgNTIgTCA2NjggNDkgTCA2NzMgNDkgTCA2ODAgNTIgWiBNIDI3IDMwMiBMIDMxIDMxMiBMIDM3IDMxOCBMIDQ1IDMyMiBMIDU2IDMyMyBMIDYxIDMyMiBMIDY5IDMxOCBMIDc2IDMxMSBMIDEwNyAyNDggTCAxMDcgMjQ2IEwgMTEzIDIzNiBMIDExOCAyNDAgTCAyNDggMjQwIEwgMjU0IDIzNiBMIDI5MSAzMTEgTCAyOTYgMzE3IEwgMzA1IDMyMiBMIDMxNyAzMjMgTCAzMjggMzE5IEwgMzM3IDMwOSBMIDMzOCAzMDMgTCAzNDAgMzAwIEwgMzQ1IDMwMyBMIDM2NyAzMTEgTCAzODkgMzE1IEwgNDEzIDMxNSBMIDQzMSAzMTEgTCA0NDQgMzA2IEwgNDU2IDI5OSBMIDQ3MSAyODYgTCA0NzkgMjc1IEwgNDg1IDI2MyBMIDQ4OSAyNDkgTCA0OTAgMjMzIEwgNDg4IDIyMCBMIDQ4NCAyMDggTCA0NzUgMTk0IEwgNDY4IDE4NyBMIDQ1NCAxNzcgTCA0MzAgMTY2IEwgMzg1IDE1MSBMIDM3MSAxNDQgTCAzNjYgMTM3IEwgMzY2IDEyOSBMIDM3MSAxMjEgTCAzNzggMTE2IEwgMzg1IDExMyBMIDM5MyAxMTEgTCA0MTQgMTExIEwgNDMyIDExNiBMIDQ0NiAxMjMgTCA0NTggMTMxIEwgNDcxIDEzMiBMIDQ4MCAxMjcgTCA0ODYgMTE4IEwgNDg3IDEwNiBMIDQ4NSAxMDAgTCA0ODAgOTMgTCA0NzMgODcgTCA0NTQgNzYgTCA0MzUgNjkgTCA0MTMgNjUgTCAzOTIgNjUgTCAzNzYgNjggTCAzNTcgNzUgTCAzNDEgODUgTCAzMjkgOTcgTCAzMjMgMTA2IEwgMzE5IDExNCBMIDMxNSAxMjcgTCAzMTUgMTM1IEwgMzE0IDEzNiBMIDMxNSAxNDggTCAzMTggMTU5IEwgMzIzIDE2OCBMIDMzMCAxNzYgTCAzMzkgMTgzIEwgMzU0IDE5MSBMIDQwNyAyMTAgTCA0MjMgMjE3IEwgNDI5IDIyMSBMIDQzOCAyMzEgTCA0MzkgMjQ1IEwgNDM1IDI1NCBMIDQyNyAyNjIgTCA0MTYgMjY4IEwgNDAwIDI3MSBMIDM4NiAyNzAgTCAzNzEgMjY2IEwgMzYxIDI2MSBMIDM0NSAyNTAgTCAzMzMgMjUwIEwgMzI2IDI1NCBMIDMyMiAyNTkgTCAzMjAgMjU3IEwgMzAzIDIyMyBMIDMwMyAyMjEgTCAyMTIgNDEgTCAyMDIgMzIgTCAxODkgMjcgTCAxNzcgMjcgTCAxNjcgMzAgTCAxNjAgMzQgTCAxNTAgNDUgTCAxNDIgNjMgTCAzMiAyODMgTCAyOCAyODkgWiBNIDM4OCAzMTQgTCAzODkgMzEzIEwgMzkwIDMxNCBMIDM4OSAzMTUgWiBNIDM2NiAzMTAgTCAzNjcgMzA5IEwgMzY4IDMxMCBMIDM2NyAzMTEgWiBNIDM2MyAzMDkgTCAzNjQgMzA4IEwgMzY1IDMwOSBMIDM2NCAzMTAgWiBNIDQ4MCAyNjkgTCA0ODEgMjY4IEwgNDgyIDI2OSBMIDQ4MSAyNzAgWiBNIDQ4MSAyNjcgTCA0ODIgMjY2IEwgNDgzIDI2NyBMIDQ4MiAyNjggWiBNIDQ4MiAyNjUgTCA0ODMgMjY0IEwgNDg0IDI2NSBMIDQ4MyAyNjYgWiBNIDI0OCAxMTYgTCAyNDkgMTE1IEwgMjUwIDExNiBMIDI0OSAxMTcgWiBNIDE4MiA5MSBMIDE5NiAxMTYgTCAyMDkgMTQ0IEwgMjE1IDE0NSBMIDIyMSAxNDggTCAyMjggMTU4IEwgMjI5IDE2NCBMIDIyOCAxNzAgTCAyMjUgMTc2IEwgMjM3IDE5OSBMIDIzNiAyMDEgTCAxMzEgMjAxIEwgMTMwIDIwMCBMIDEzOCAxODMgTCAxMzEgMTgwIEwgMTI2IDE3NSBMIDEyMyAxNjggTCAxMjQgMTU4IEwgMTI2IDE1NCBMIDEzMiAxNDggTCAxMzYgMTQ2IEwgMTU3IDE0MyBaIiBmaWxsPSIjRkZGRkZGIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiLz4gPHBhdGggZD0iTSAxMjUgMTYwIEwgMTI2IDE3MiBMIDEzMiAxNzkgTCAxNDMgMTgzIEwgMTYxIDE4MyBMIDE2MiAxODQgTCAxNjIgMTk1IEwgMTY4IDE5MSBMIDE3NiAxODMgTCAyMDkgMTgzIEwgMjE3IDE4MSBMIDIyNCAxNzUgTCAyMjcgMTY3IEwgMjI2IDE1NyBMIDIyMyAxNTIgTCAyMTggMTQ4IEwgMjA2IDE0NSBMIDE5OSAxNDUgTCAxOTggMTQ2IEwgMTk2IDE0NSBMIDE0MiAxNDYgTCAxMzIgMTUwIEwgMTI4IDE1NCBaIE0gMTk2IDE1OSBMIDE5OSAxNTkgTCAyMDMgMTY0IEwgMjAzIDE2NiBMIDE5OSAxNzAgTCAxOTYgMTcwIEwgMTkyIDE2NyBMIDE5MiAxNjMgWiBNIDE3MiAxNjIgTCAxNzYgMTU5IEwgMTc5IDE1OSBMIDE4MiAxNjEgTCAxODMgMTY2IEwgMTgxIDE2OSBMIDE3NiAxNzAgTCAxNzIgMTY3IFogTSAxNTUgMTU5IEwgMTU5IDE1OSBMIDE2MyAxNjQgTCAxNjIgMTY3IEwgMTU4IDE3MCBMIDE1NCAxNjkgTCAxNTIgMTY2IEwgMTUyIDE2MyBaIE0gNjgxIDU1IEwgNjc0IDUxIEwgNjY3IDUxIEwgNjYxIDU0IEwgNjM1IDgxIEwgNTgzIDEzMSBMIDU3OSAxMzggTCA1NzkgMTQ1IEwgNTgxIDE0OSBMIDU4OSAxNTQgTCA1OTggMTU0IEwgNjA4IDE0NyBMIDY4MiA3NCBMIDY4NSA2NCBaIiBmaWxsPSIjRjNBNTNEIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiLz4KPC9zdmc+Cg==" alt="ASKHolder" class="h-8 w-auto min-w-[160px]">
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-primary-container">Institutional shareholder engagement for Indian listed equities. Sample Data.</p>
+      </div>
+      <div class="flex flex-wrap items-center gap-gutter-lg">
+        <a href="../discover-companies/DiscoverCompanies.html" class="font-label text-label-md text-on-primary hover:text-secondary">Companies</a>
+        <a href="../questions-feed/QuestionsFeed.html" class="font-label text-label-md text-on-primary hover:text-secondary">Q&amp;A Feed</a>
+        <a href="../insights-homepage/InsightsHomepage.html" class="font-label text-label-md text-on-primary hover:text-secondary">Insights</a>
+        <a href="../investor-dashboard/InvestorDashboard.html" class="font-label text-label-md text-on-primary hover:text-secondary">Investor Portal</a>
+        <a href="../company-rep-dashboard/CompanyRepDashboard.html" class="font-label text-label-md text-on-primary hover:text-secondary">Company IR</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function setDetailState(state) {
+      ['loaded', 'loading', 'error', 'empty', 'offline'].forEach(function (s) {
+        var el = document.getElementById('qdetail-' + s);
+        if (el) el.hidden = s !== state;
+      });
+      document.querySelectorAll('[data-dstate-btn]').forEach(function (btn) {
+        var active = btn.getAttribute('data-dstate-btn') === state;
+        btn.className = active
+          ? 'px-2 py-1 rounded-sm bg-secondary text-on-secondary font-label text-label-sm'
+          : 'px-2 py-1 rounded-sm text-on-surface-variant hover:text-primary font-label text-label-sm';
+      });
+    }
+    var _detailTimer = null;
+    function retryDetailLoad() {
+      clearTimeout(_detailTimer);
+      setDetailState('loading');
+      _detailTimer = setTimeout(function () { setDetailState('loaded'); }, 450);
+    }
+    function toggleDetailBookmark() {
+      var btn = document.getElementById('bookmark-question-btn');
+      var lbl = document.getElementById('bookmark-question-label');
+      var saved = btn.dataset.saved === '1';
+      btn.dataset.saved = saved ? '0' : '1';
+      btn.querySelector('.material-symbols-outlined').textContent = saved ? 'bookmark_border' : 'bookmark';
+      lbl.textContent = saved ? 'Bookmark' : 'Bookmarked';
+      showDetailToast(saved ? 'Bookmark removed (Demo).' : 'Question bookmarked (Demo).');
+    }
+    function showDetailToast(msg) {
+      var t = document.getElementById('detail-toast');
+      document.getElementById('detail-toast-text').textContent = msg;
+      t.hidden = false;
+      setTimeout(function () { t.hidden = true; }, 2600);
+    }
+    function toggleDetailVote() {
+      var btn = document.getElementById('detail-upvote');
+      var count = document.getElementById('detail-vote-count');
+      var label = document.getElementById('detail-vote-label');
+      var voted = btn.dataset.voted === '1';
+      btn.dataset.voted = voted ? '0' : '1';
+      count.textContent = voted ? '248' : '249';
+      label.textContent = voted ? 'Separate Upvote' : 'Upvoted';
+      btn.className = voted
+        ? 'inline-flex flex-col items-center justify-center px-gutter-lg py-3 bg-surface-container-low border border-outline-variant rounded-lg text-on-surface hover:border-secondary shrink-0'
+        : 'inline-flex flex-col items-center justify-center px-gutter-lg py-3 bg-secondary border border-secondary rounded-lg text-on-secondary shrink-0';
+    }
+    function toggleJoinQuestion() {
+      var btn = document.getElementById('join-question-btn');
+      var lbl = document.getElementById('join-question-label');
+      var cnt = document.getElementById('joined-investor-count');
+      var joined = btn.dataset.joined === '1';
+      btn.dataset.joined = joined ? '0' : '1';
+      cnt.textContent = joined ? '42' : '43';
+      lbl.textContent = joined ? 'Join Collective Question (1 per account)' : 'Joined (1 Account Counted)';
+      btn.className = joined
+        ? 'inline-flex items-center gap-1.5 px-gutter-md py-2 bg-secondary text-on-secondary hover:opacity-90 rounded font-label text-label-md'
+        : 'inline-flex items-center gap-1.5 px-gutter-md py-2 bg-primary text-on-primary rounded font-label text-label-md';
+    }
+    function toggleFollowQuestion() {
+      var btn = document.getElementById('follow-question-btn');
+      var lbl = document.getElementById('follow-question-label');
+      var following = btn.dataset.following === '1';
+      btn.dataset.following = following ? '0' : '1';
+      lbl.textContent = following ? 'Follow Question' : 'Following (Notifications On)';
+    }
+    function spinOffFollowUp(btn) {
+      btn.textContent = 'Spun Off as Separate Question (Demo)';
+      btn.disabled = true;
+    }
+  </script>
+  <script>
+    (function () {
+      var mq = window.matchMedia('(prefers-color-scheme: dark)');
+      function applyTheme(mode) {
+        var isDark = mode === 'dark' || (mode === 'system' && mq.matches);
+        document.documentElement.classList.toggle('dark', isDark);
+        document.querySelectorAll('[data-theme-option]').forEach(function (btn) {
+          btn.setAttribute('aria-pressed', btn.getAttribute('data-theme-option') === mode ? 'true' : 'false');
+        });
+      }
+      var current = localStorage.getItem('askholder-theme') || 'light';
+      applyTheme(current);
+      document.querySelectorAll('[data-theme-option]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          current = btn.getAttribute('data-theme-option');
+          localStorage.setItem('askholder-theme', current);
+          applyTheme(current);
+        });
+      });
+      mq.addEventListener('change', function () {
+        if ((localStorage.getItem('askholder-theme') || 'light') === 'system') applyTheme('system');
+      });
+    })();
+  </script>
+
+
+</body></html>
