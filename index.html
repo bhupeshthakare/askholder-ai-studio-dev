@@ -1,17 +1,34 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Investor engagement platform prototype featuring 19 connected screens and brand assets.">
-  <meta property="og:title" content="ASKHolder — Your Voice. Their Answers.">
-  <meta property="og:description" content="Investor engagement platform prototype featuring 19 connected screens and brand assets.">
-  <meta http-equiv="refresh" content="0; url=screens/public-homepage/PublicHomepage.html">
-  <link rel="icon" type="image/png" href="images/brand/favicon-32.png">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="ASKHolder — Institutional shareholder engagement platform connecting retail and institutional shareholders with Indian listed companies." />
+  <meta property="og:title" content="ASKHolder — Your Voice. Their Answers." />
+  <meta property="og:description" content="Institutional shareholder engagement platform connecting retail and institutional shareholders with Indian listed companies." />
+  <link rel="icon" type="image/png" href="/images/brand/favicon-32.png" />
+  <link rel="icon" href="/images/brand/ASKHolder_Favicon.ico" sizes="any" />
   <title>ASKHolder — Your Voice. Their Answers.</title>
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('askholder-theme') || 'light';
+        var isDark = saved === 'dark' || (saved === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.classList.toggle('dark', isDark);
+        document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';
+      } catch (_err) {
+        // Ignore storage errors in restricted contexts
+      }
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet" />
 </head>
-<body>
-  <p>Opening <a href="screens/public-homepage/PublicHomepage.html">ASKHolder Public Homepage</a>…</p>
-  <script>location.replace('screens/public-homepage/PublicHomepage.html');</script>
+<body id="top" class="bg-surface text-on-surface font-body antialiased min-h-screen">
+  <div id="root"></div>
+  <script type="module" src="/src/main.tsx"></script>
 </body>
 </html>

@@ -1,0 +1,412 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ==========================================================================
+   ASKHolder Institutional Design System — Light (Default) & Monochrome Dark
+   ========================================================================== */
+:root {
+  color-scheme: light;
+
+  --ask-investor-navy: #01193e;
+  --ask-signal-amber: #f3a53d;
+  --ask-slate-grey: #64676f;
+  --ask-pure-white: #ffffff;
+
+  --ask-primary: #01193e;
+  --ask-on-primary: #ffffff;
+  --ask-primary-container: #d8e2ff;
+  --ask-on-primary-container: #01193e;
+
+  --ask-secondary: #f3a53d;
+  --ask-on-secondary: #01193e;
+  --ask-secondary-container: #fff3e0;
+  --ask-on-secondary-container: #01193e;
+
+  --ask-surface: #ffffff;
+  --ask-surface-dim: #eef0fa;
+  --ask-surface-container-lowest: #ffffff;
+  --ask-surface-container-low: #f8f9fc;
+  --ask-surface-container: #eef0fa;
+  --ask-surface-container-high: #e0e2eb;
+
+  --ask-on-surface: #01193e;
+  --ask-on-surface-variant: #64676f;
+  --ask-outline: #64676f;
+  --ask-outline-variant: #e0e2eb;
+
+  --ask-success: #006d30;
+  --ask-on-success: #ffffff;
+  --ask-success-container: #c5ffca;
+  --ask-on-success-container: #00210a;
+
+  --ask-error: #ba1a1a;
+  --ask-on-error: #ffffff;
+  --ask-error-container: #ffdad6;
+  --ask-on-error-container: #410002;
+
+  --ask-info: #0039b5;
+  --ask-on-info: #ffffff;
+  --ask-info-container: #dce1ff;
+  --ask-on-info-container: #001551;
+
+  --skeleton-bg: #e6e8ef;
+  --skeleton-bg-alt: #f1f3f8;
+  --ask-modal-shadow: 0 8px 24px rgba(1, 25, 62, 0.08);
+}
+
+html.dark {
+  color-scheme: dark;
+
+  --ask-investor-navy: #000000;
+  --ask-signal-amber: #f3a53d;
+  --ask-slate-grey: #b8b8b8;
+  --ask-pure-white: #ffffff;
+
+  --ask-primary: #ffffff;
+  --ask-on-primary: #000000;
+  --ask-primary-container: #151515;
+  --ask-on-primary-container: #ffffff;
+
+  --ask-secondary: #f3a53d;
+  --ask-on-secondary: #000000;
+  --ask-secondary-container: #261a08;
+  --ask-on-secondary-container: #f3a53d;
+
+  --ask-surface: #000000;
+  --ask-surface-dim: #151515;
+  --ask-surface-container-lowest: #000000;
+  --ask-surface-container-low: #151515;
+  --ask-surface-container: #151515;
+  --ask-surface-container-high: #262626;
+
+  --ask-on-surface: #ffffff;
+  --ask-on-surface-variant: #b8b8b8;
+  --ask-outline: #8c8c8c;
+  --ask-outline-variant: #303030;
+
+  --ask-success: #4ade80;
+  --ask-on-success: #000000;
+  --ask-success-container: #0c2414;
+  --ask-on-success-container: #86efac;
+
+  --ask-error: #f87171;
+  --ask-on-error: #000000;
+  --ask-error-container: #2b0f0f;
+  --ask-on-error-container: #fca5a5;
+
+  --ask-info: #b8b8b8;
+  --ask-on-info: #000000;
+  --ask-info-container: #151515;
+  --ask-on-info-container: #ffffff;
+
+  --skeleton-bg: #252525;
+  --skeleton-bg-alt: #151515;
+  --ask-modal-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+}
+
+@theme inline {
+  --color-investor-navy: var(--ask-investor-navy);
+  --color-signal-amber: var(--ask-signal-amber);
+  --color-slate-grey: var(--ask-slate-grey);
+  --color-pure-white: var(--ask-pure-white);
+
+  --color-primary: var(--ask-primary);
+  --color-on-primary: var(--ask-on-primary);
+  --color-primary-container: var(--ask-primary-container);
+  --color-on-primary-container: var(--ask-on-primary-container);
+
+  --color-secondary: var(--ask-secondary);
+  --color-on-secondary: var(--ask-on-secondary);
+  --color-secondary-container: var(--ask-secondary-container);
+  --color-on-secondary-container: var(--ask-on-secondary-container);
+
+  --color-surface: var(--ask-surface);
+  --color-surface-dim: var(--ask-surface-dim);
+  --color-surface-container-lowest: var(--ask-surface-container-lowest);
+  --color-surface-container-low: var(--ask-surface-container-low);
+  --color-surface-container: var(--ask-surface-container);
+  --color-surface-container-high: var(--ask-surface-container-high);
+
+  --color-on-surface: var(--ask-on-surface);
+  --color-on-surface-variant: var(--ask-on-surface-variant);
+  --color-outline: var(--ask-outline);
+  --color-outline-variant: var(--ask-outline-variant);
+
+  --color-success: var(--ask-success);
+  --color-on-success: var(--ask-on-success);
+  --color-success-container: var(--ask-success-container);
+  --color-on-success-container: var(--ask-on-success-container);
+
+  --color-error: var(--ask-error);
+  --color-on-error: var(--ask-on-error);
+  --color-error-container: var(--ask-error-container);
+  --color-on-error-container: var(--ask-on-error-container);
+
+  --color-info: var(--ask-info);
+  --color-on-info: var(--ask-on-info);
+  --color-info-container: var(--ask-info-container);
+  --color-on-info-container: var(--ask-on-info-container);
+
+  --font-display: "Manrope", Arial, sans-serif;
+  --font-headline: "Manrope", Arial, sans-serif;
+  --font-title: "Manrope", Arial, sans-serif;
+  --font-body: "Manrope", Arial, sans-serif;
+  --font-label: "Manrope", Arial, sans-serif;
+  --font-tagline: "Manrope", Arial, sans-serif;
+  --font-mono: "Source Code Pro", monospace;
+
+  --text-display-lg: 44px;
+  --text-display-lg--line-height: 52px;
+  --text-display-lg--letter-spacing: -0.8px;
+  --text-display-lg--font-weight: 800;
+
+  --text-display-lg-mobile: 30px;
+  --text-display-lg-mobile--line-height: 36px;
+  --text-display-lg-mobile--letter-spacing: -0.5px;
+  --text-display-lg-mobile--font-weight: 800;
+
+  --text-display-md: 36px;
+  --text-display-md--line-height: 42px;
+  --text-display-md--letter-spacing: -0.6px;
+  --text-display-md--font-weight: 800;
+
+  --text-display-md-mobile: 26px;
+  --text-display-md-mobile--line-height: 32px;
+  --text-display-md-mobile--letter-spacing: -0.4px;
+  --text-display-md-mobile--font-weight: 800;
+
+  --text-headline-lg: 28px;
+  --text-headline-lg--line-height: 34px;
+  --text-headline-lg--letter-spacing: -0.4px;
+  --text-headline-lg--font-weight: 700;
+
+  --text-headline-md: 22px;
+  --text-headline-md--line-height: 28px;
+  --text-headline-md--letter-spacing: -0.25px;
+  --text-headline-md--font-weight: 700;
+
+  --text-headline-sm: 18px;
+  --text-headline-sm--line-height: 24px;
+  --text-headline-sm--letter-spacing: -0.15px;
+  --text-headline-sm--font-weight: 700;
+
+  --text-title-md: 16px;
+  --text-title-md--line-height: 22px;
+  --text-title-md--letter-spacing: 0px;
+  --text-title-md--font-weight: 700;
+
+  --text-body-lg: 16px;
+  --text-body-lg--line-height: 24px;
+  --text-body-lg--letter-spacing: 0px;
+  --text-body-lg--font-weight: 400;
+
+  --text-body-md: 14px;
+  --text-body-md--line-height: 21px;
+  --text-body-md--letter-spacing: 0px;
+  --text-body-md--font-weight: 400;
+
+  --text-body-sm: 12px;
+  --text-body-sm--line-height: 18px;
+  --text-body-sm--letter-spacing: 0.1px;
+  --text-body-sm--font-weight: 500;
+
+  --text-label-lg: 14px;
+  --text-label-lg--line-height: 20px;
+  --text-label-lg--letter-spacing: 0.1px;
+  --text-label-lg--font-weight: 600;
+
+  --text-label-md: 12px;
+  --text-label-md--line-height: 16px;
+  --text-label-md--letter-spacing: 0.2px;
+  --text-label-md--font-weight: 600;
+
+  --text-label-sm: 12px;
+  --text-label-sm--line-height: 14px;
+  --text-label-sm--letter-spacing: 0.4px;
+  --text-label-sm--font-weight: 600;
+
+  --text-tagline: 12px;
+  --text-tagline--line-height: 16px;
+  --text-tagline--letter-spacing: 2.4px;
+  --text-tagline--font-weight: 500;
+
+  --text-mono-sm: 12px;
+  --text-mono-sm--line-height: 16px;
+  --text-mono-sm--letter-spacing: 0.2px;
+  --text-mono-sm--font-weight: 500;
+
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 16px;
+  --spacing-gutter-lg: 24px;
+  --spacing-gutter-xl: 32px;
+  --spacing-section: 48px;
+  --spacing-page-margin: 24px;
+
+  --radius-sm: 4px;
+  --radius-md: 10px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-full: 9999px;
+}
+
+@layer utilities {
+  .duration-state-change {
+    transition-duration: 120ms;
+    transition-timing-function: ease-out;
+  }
+
+  .duration-surface-enter {
+    transition-duration: 220ms;
+    transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
+  }
+
+  .duration-surface-exit {
+    transition-duration: 150ms;
+    transition-timing-function: cubic-bezier(0.3, 0, 1, 1);
+  }
+}
+
+/* ==========================================================================
+   Global Accessibility, Amber (#F3A53D) Focus & Dark Mode Surface Rules
+   ========================================================================== */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 96px;
+  -webkit-overflow-scrolling: touch;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+}
+
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: #f3a53d !important;
+  outline: 2px solid #f3a53d;
+  outline-offset: 0px;
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid #f3a53d;
+  outline-offset: 2px;
+}
+
+input[type="checkbox"]:checked,
+input[type="radio"]:checked {
+  background-color: #f3a53d !important;
+  border-color: #f3a53d !important;
+  color: #01193e !important;
+}
+
+html.dark aside.ask-sidebar,
+html.dark footer.ask-footer {
+  background-color: #000000 !important;
+  color: #ffffff !important;
+}
+
+html.dark aside.ask-sidebar {
+  border-right: 1px solid #303030;
+}
+
+html.dark footer.ask-footer {
+  border-top: 1px solid #303030;
+}
+
+html.dark input[type="text"],
+html.dark input[type="search"],
+html.dark input[type="email"],
+html.dark input[type="password"],
+html.dark select,
+html.dark textarea {
+  background-color: #151515;
+  color: #ffffff;
+  border-color: #303030;
+}
+
+html.dark input[type="checkbox"],
+html.dark input[type="radio"] {
+  background-color: #151515;
+  border-color: #484848;
+}
+
+html.dark input[type="checkbox"]:checked,
+html.dark input[type="radio"]:checked {
+  background-color: #f3a53d !important;
+  border-color: #f3a53d !important;
+  color: #000000 !important;
+}
+
+/* Theme switcher active state — Signal Amber (#F3A53D) */
+.theme-switch-btn[aria-pressed="true"] {
+  background-color: #f3a53d;
+  color: #01193e;
+  font-weight: 700;
+}
+
+html.dark .theme-switch-btn[aria-pressed="true"] {
+  background-color: #f3a53d;
+  color: #000000;
+}
+
+.theme-switch-btn[aria-pressed="false"] {
+  color: var(--ask-on-surface-variant);
+}
+
+.theme-switch-btn[aria-pressed="false"]:hover {
+  color: var(--ask-on-surface);
+}
+
+/* ==========================================================================
+   ASKHolder Monochrome Skeleton Loading System
+   ========================================================================== */
+@keyframes ask-skeleton-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}
+
+.ask-skel {
+  background-color: var(--skeleton-bg);
+  border-radius: 6px;
+  animation: ask-skeleton-pulse 1.6s ease-in-out infinite;
+  pointer-events: none;
+  user-select: none;
+}
+
+.ask-skel-surface {
+  background-color: var(--skeleton-bg-alt);
+}
+
+.ask-skel-circle,
+.ask-skel-pill {
+  border-radius: 9999px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ask-skel {
+    animation: none !important;
+    opacity: 0.85;
+  }
+}
